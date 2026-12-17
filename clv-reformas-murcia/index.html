@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es-ES" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLV Reformas, S.L. | Reformas Integrales, Cocinas y Baños</title>
+  <meta name="description" content="Empresa de reformas integrales, cocinas y baños en Murcia. Calcula tu presupuesto orientativo en 30 segundos y solicita visita técnica gratuita por WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="ES-MC">
+  <meta name="geo.placename" content="Murcia">
+  <meta name="theme-color" content="#101418">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="CLV Reformas, S.L. | Reformas Integrales con Presupuesto Cerrado">
+  <meta property="og:description" content="Simula el coste de tu reforma en Murcia y recibe un presupuesto detallado por partidas sin compromiso.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80">
+
+  <!-- Schema.org JSON-LD HomeAndConstructionBusiness (España) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "CLV Reformas, S.L.",
+    "description": "Reformas integrales de viviendas, cocinas, baños, fontanería y electricidad en Murcia con presupuesto cerrado y garantía escrita.",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Murcia",
+      "addressLocality": "Murcia",
+      "addressRegion": "Región de Murcia",
+      "postalCode": "30009",
+      "addressCountry": "ES"
+    },
+    "areaServed": ["Murcia", "Molina de Segura", "Alcantarilla", "Cartagena"],
+    "priceRange": "€€",
+    "currenciesAccepted": "EUR",
+    "paymentAccepted": "Transferencia SEPA, Bizum, Financiación",
+    "telephone": "+34666138942",
+    "openingHours": "Mo-Fr 08:30-19:30, Sa 09:30-13:30",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "68"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              950: '#0D1014',
+              900: '#141920',
+              800: '#1E252F',
+              600: '#4B5563',
+              500: '#64748B'
+            },
+            stonewall: {
+              50: '#F6F7F5',
+              100: '#ECEEEB',
+              200: '#D8DDD7'
+            },
+            cobalt: {
+              600: '#1D4ED8',
+              500: '#2563EB',
+              400: '#60A5FA'
+            }
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-page: #F6F7F5;
+      --bg-ink: #0D1014;
+      --accent: #2563EB;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: #141920;
+    }
+    h1, h2, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .site-header {
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .site-header.scrolled {
+      background-color: rgba(13, 16, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn-primary {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:active { transform: scale(0.98); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    input[type="range"] { accent-color: #2563EB; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn-primary { transition: none; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt-600 selection:text-white">
+
+  <!-- Header Borderless sobre Hero (separa limpio al hacer scroll) -->
+  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+        CLV Reformas, S.L.
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/85">
+        <a href="#simulador" class="hover:text-white transition-colors duration-200">Simulador</a>
+        <a href="#obras" class="hover:text-white transition-colors duration-200">Obras en Murcia</a>
+        <a href="#proceso" class="hover:text-white transition-colors duration-200">Cómo trabajamos</a>
+        <a href="#contacto" class="hover:text-white transition-colors duration-200">Contacto</a>
+      </nav>
+
+      <a href="#simulador" class="btn-primary px-5 py-2.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white text-sm font-semibold">
+        Calcular precio
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Full-Bleed Architectural Takeover (y = 0, sin 50/50 ni barra de stats) -->
+  <section class="relative min-h-[90dvh] w-full flex items-end bg-ink-950 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Salón reformado con luz natural en Murcia por CLV Reformas, S.L." class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/60 to-ink-950/30"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pb-16 sm:pb-24 pt-32">
+      <h1 class="font-display text-white font-bold leading-[0.98] max-w-4xl" style="font-size: clamp(2.75rem, 6.4vw, 5.25rem);">
+        Reformas integrales en Murcia con plazo y precio cerrado.
+      </h1><p style="margin-top:14px;font:600 15px system-ui,sans-serif">★ 4,6 en Google · 57 reseñas</p>
+      <p class="mt-6 text-base sm:text-lg text-white/85 max-w-[56ch] leading-relaxed">
+        Cocinas, baños y viviendas completas sin sorpresas de última hora ni intermediarios. Calcula una estimación inmediata antes de la visita técnica.
+      </p>
+      <div class="mt-8">
+        <a href="#simulador" class="btn-primary inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-cobalt-600 hover:bg-cobalt-500 text-white text-base font-semibold shadow-xl shadow-cobalt-600/25">
+          <span>Simular presupuesto online</span>
+          <i class="fa-solid fa-arrow-down text-sm"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulador de Presupuesto Express (Motor B Core) -->
+  <section id="simulador" class="py-20 sm:py-28 px-5 sm:px-8 bg-stonewall-50 border-b border-stonewall-200">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="max-w-2xl mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-ink-950">Calcula el coste orientativo de tu obra</h2>
+        <p class="mt-3 text-base text-ink-600 leading-relaxed">
+          Ajusta el tipo de reforma, los metros cuadrados y las calidades. Recibirás el desglose listo para enviarlo por WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Controles del Simulador -->
+        <div class="lg:col-span-7 space-y-8 bg-white p-6 sm:p-8 rounded-2xl border border-stonewall-200">
+
+          <!-- Tipo de reforma (control segmentado) -->
+          <div>
+            <label class="block text-sm font-semibold text-ink-900 mb-3">Tipo de proyecto</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl bg-stonewall-100 border border-stonewall-200" role="radiogroup" aria-label="Tipo de proyecto">
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoObra" value="integral" checked onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Integral</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoObra" value="cocina" onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Cocina</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoObra" value="bano" onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Baño</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoObra" value="parcial" onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Pintura y suelos</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Superficie m2 -->
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label for="input-m2" class="text-sm font-semibold text-ink-900">Superficie aproximada</label>
+              <span class="font-display text-2xl font-bold text-ink-950 tabular"><span id="val-m2">75</span> m²</span>
+            </div>
+            <input type="range" id="input-m2" min="5" max="180" value="75" step="5" oninput="recalcular()" class="w-full h-2 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-sm text-ink-500 mt-1 tabular">
+              <span>5 m²</span>
+              <span>90 m²</span>
+              <span>180 m²</span>
+            </div>
+          </div>
+
+          <!-- Nivel de calidades -->
+          <div>
+            <label for="select-calidad" class="block text-sm font-semibold text-ink-900 mb-2">Nivel de materiales y acabados</label>
+            <select id="select-calidad" onchange="recalcular()" class="w-full px-4 py-3 rounded-xl bg-stonewall-50 border border-stonewall-200 text-base text-ink-900 focus:outline-none focus:border-cobalt-600">
+              <option value="estandar">Funcional y duradero (gama estándar)</option>
+              <option value="media" selected>Equilibrio diseño y calidad (gama media)</option>
+              <option value="alta">Acabados arquitectónicos (gama alta)</option>
+            </select>
+          </div>
+
+          <!-- Partidas adicionales -->
+          <div class="pt-4 border-t border-stonewall-200">
+            <p class="text-sm font-semibold text-ink-900 mb-3">Partidas opcionales</p>
+            <div class="divide-y divide-stonewall-200">
+              <label class="flex items-center justify-between py-3 cursor-pointer">
+                <span class="flex items-center gap-3 text-base text-ink-900">
+                  <input type="checkbox" value="2400" data-nombre="Instalación eléctrica y cuadro nuevo" onchange="recalcular()" class="extra-item w-4 h-4 rounded text-cobalt-600">
+                  <span>Electricidad y cuadro nuevo</span>
+                </span>
+                <span class="text-sm font-semibold text-ink-600 tabular">+2.400 €</span>
+              </label>
+              <label class="flex items-center justify-between py-3 cursor-pointer">
+                <span class="flex items-center gap-3 text-base text-ink-900">
+                  <input type="checkbox" value="1900" data-nombre="Renovación de fontanería completa" onchange="recalcular()" class="extra-item w-4 h-4 rounded text-cobalt-600">
+                  <span>Renovación de fontanería</span>
+                </span>
+                <span class="text-sm font-semibold text-ink-600 tabular">+1.900 €</span>
+              </label>
+              <label class="flex items-center justify-between py-3 cursor-pointer">
+                <span class="flex items-center gap-3 text-base text-ink-900">
+                  <input type="checkbox" value="3200" data-nombre="Carpintería exterior PVC Climalit" onchange="recalcular()" class="extra-item w-4 h-4 rounded text-cobalt-600">
+                  <span>Ventanas PVC con rotura térmica</span>
+                </span>
+                <span class="text-sm font-semibold text-ink-600 tabular">+3.200 €</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Resumen y Disparo a WhatsApp -->
+        <div class="lg:col-span-5 bg-ink-950 text-white p-6 sm:p-8 rounded-2xl sticky top-28 space-y-6">
+          <div>
+            <p class="text-sm text-white/70">Estimación orientativa (sin IVA)</p>
+            <p class="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular" id="precio-rango">
+              33.750 € a 39.200 €
+            </p>
+            <p class="mt-2 text-sm text-white/70" id="plazo-estimado">Plazo estimado de obra: 6 a 8 semanas</p>
+          </div>
+
+          <div class="pt-5 border-t border-white/15 space-y-3">
+            <div>
+              <label for="lead-zona" class="block text-sm text-white/80 mb-1.5">Barrio o municipio en Murcia</label>
+              <input type="text" id="lead-zona" placeholder="Ej. Vistalegre, El Carmen, Molina..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-base text-white placeholder-white/45 focus:outline-none focus:border-cobalt-400">
+            </div>
+            <div>
+              <label for="lead-nombre" class="block text-sm text-white/80 mb-1.5">Tu nombre</label>
+              <input type="text" id="lead-nombre" placeholder="Ej. Javier Serrano" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-base text-white placeholder-white/45 focus:outline-none focus:border-cobalt-400">
+            </div>
+          </div>
+
+          <button type="button" onclick="enviarPresupuestoWhatsApp()" class="btn-primary w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold flex items-center justify-center gap-2.5">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Solicitar presupuesto por WhatsApp</span>
+          </button>
+
+          <p class="text-sm text-white/65 leading-relaxed">
+            Cuéntanos qué quieres reformar y te responderemos por WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Obras Recientes en Murcia (Layout editorial asimétrico, sin badges encima de fotos) -->
+  <section id="obras" class="py-20 sm:py-28 px-5 sm:px-8 bg-white border-b border-stonewall-200">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-14 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-ink-950">Ejemplos de tipos de proyecto</h2>
+        <p class="mt-3 text-base text-ink-600 leading-relaxed">
+          Ejemplos de presentación para la web. Las fotos y obras reales se añaden con material del negocio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+        <article class="lg:col-span-7 group">
+          <div class="overflow-hidden rounded-2xl bg-stonewall-100 aspect-[16/10]">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Reforma integral de vivienda luminosa en Avenida de la Libertad, Murcia" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="text-base font-bold text-ink-950">Vivienda completa (ejemplo)</h3>
+            <span class="text-sm text-ink-500 tabular">95 m² · 7 semanas</span>
+          </div>
+          <p class="mt-2 text-base text-ink-600 max-w-[60ch]">
+            Redistribución de tabiquería para abrir la cocina al salón, renovación eléctrica completa y tarima AC5 resistente a humedad.
+          </p>
+        </article>
+
+        <div class="lg:col-span-5 flex flex-col gap-8">
+          <article class="group">
+            <div class="overflow-hidden rounded-2xl bg-stonewall-100 aspect-[16/10]">
+              <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80" alt="Reforma de cocina moderna en Vistalegre, Murcia" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="mt-4 flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-bold text-ink-950">Cocina a medida (ejemplo)</h3>
+              <span class="text-sm text-ink-500 tabular">14 m² · 3 semanas</span>
+            </div>
+            <p class="mt-1.5 text-base text-ink-600">
+              Encimera porcelánica, mobiliario lacado mate y nueva línea de desagües.
+            </p>
+          </article>
+
+          <article class="group">
+            <div class="overflow-hidden rounded-2xl bg-stonewall-100 aspect-[16/10]">
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Reforma de baño con ducha a ras de suelo en El Carmen, Murcia" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="mt-4 flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-bold text-ink-950">Baño con ducha de obra (ejemplo)</h3>
+              <span class="text-sm text-ink-500 tabular">6 m² · 10 días</span>
+            </div>
+            <p class="mt-1.5 text-base text-ink-600">
+              Cambio de bañera por plato de resina extraplano, mampara fija y grifería empotrada.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso Real en 3 Pasos + Garantía -->
+  <section id="proceso" class="py-20 sm:py-24 px-5 sm:px-8 bg-stonewall-50 border-b border-stonewall-200">
+    <div class="max-w-7xl mx-auto reveal">
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink-950 max-w-2xl">Cómo pedir presupuesto</h2>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-stonewall-200 pt-10">
+        <div>
+          <p class="text-sm font-semibold text-cobalt-600 tabular">Paso 1</p>
+          <h3 class="mt-2 text-base font-bold text-ink-950">Cuéntanos tu proyecto</h3>
+          <p class="mt-2 text-base text-ink-600 leading-relaxed">
+            Envía medidas aproximadas, fotos y qué quieres cambiar.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-cobalt-600 tabular">Paso 2</p>
+          <h3 class="mt-2 text-base font-bold text-ink-950">Presupuesto por partidas</h3>
+          <p class="mt-2 text-base text-ink-600 leading-relaxed">
+            El presupuesto final depende de la visita y de los materiales elegidos.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-cobalt-600 tabular">Paso 3</p>
+          <h3 class="mt-2 text-base font-bold text-ink-950">Ejecución y entrega</h3>
+          <p class="mt-2 text-base text-ink-600 leading-relaxed">
+            Condiciones y garantía a confirmar con el negocio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto Directo y Footer con Kit Legal España -->
+  <footer id="contacto" class="bg-ink-950 text-white pt-16 pb-12 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Hablemos de tu reforma en Murcia</h2>
+          <p class="text-base text-white/75 max-w-[46ch] leading-relaxed">
+            Zona de trabajo: Murcia y alrededores, a confirmar.
+          </p>
+          <div class="pt-2">
+            <a id="btn-wa-footer" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Escribir por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm text-white/75">
+          <p class="font-semibold text-white">Contacto</p>
+          <p>Murcia</p>
+          <p>30009 Murcia, España</p>
+          <p>Horario: a confirmar</p>
+          <p>Tel / WhatsApp: +34 666 13 89 42</p>
+          <p>Email: pendiente de confirmar</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-sm text-white/75">
+          <p class="font-semibold text-white">Cumplimiento legal (ES)</p>
+          <p>Adaptado a la Ley 34/2002 (LSSI-CE), RGPD (UE 2016/679) y LOPDGDD.</p>
+          <div class="flex flex-col items-start gap-2 text-cobalt-400 font-medium pt-1">
+            <button type="button" onclick="abrirLegal('aviso')" class="hover:underline">Aviso Legal</button>
+            <button type="button" onclick="abrirLegal('privacidad')" class="hover:underline">Política de Privacidad</button>
+            <button type="button" onclick="abrirLegal('cookies')" class="hover:underline">Política de Cookies</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/50">
+        <p>© 2026 CLV Reformas, S.L. NIF pendiente de confirmar (demo de muestra).</p>
+        <p>Demo Motor B · CORE Web Design España</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Kit Legal España -->
+  <div id="modal-legal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-titulo">
+    <div onclick="cerrarLegal()" class="fixed inset-0 bg-ink-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-2xl bg-white border border-stonewall-200 shadow-2xl overflow-hidden">
+      <div class="p-5 bg-ink-950 text-white flex items-center justify-between">
+        <h3 id="legal-titulo" class="font-display text-lg font-bold">Información legal</h3>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Cerrar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legal-contenido" class="p-6 text-sm text-ink-600 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-6 py-4 bg-stonewall-50 border-t border-stonewall-200 flex justify-end">
+        <button type="button" onclick="cerrarLegal()" class="px-5 py-2 rounded-lg bg-ink-950 text-white text-sm font-semibold">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE_CONFIG CENTRALIZADO (MOTOR B - ESPAÑA) -->
+  <script>
+    const SITE_CONFIG = {
+      pais: "ES",
+      moneda: "€",
+      nombreEmpresa: "CLV Reformas, S.L.",
+      razonSocial: "CLV Reformas, S.L.",
+      nif: "pendiente de confirmar",
+      ciudad: "Murcia",
+      direccion: "Murcia",
+      email: "pendiente de confirmar",
+      whatsappNumero: "34666138942",
+      mensajeGeneral: "Hola, vengo de la web de CLV Reformas, S.L. y me gustaría solicitar información para una reforma.",
+      tarifasM2: {
+        integral: { base: 450, label: "Reforma integral", plazo: "6 a 9 semanas" },
+        cocina: { base: 620, label: "Reforma de cocina", plazo: "2 a 3 semanas" },
+        bano: { base: 680, label: "Reforma de baño", plazo: "7 a 12 días" },
+        parcial: { base: 140, label: "Pintura y suelos", plazo: "1 a 2 semanas" }
+      },
+      multiplicadorCalidad: {
+        estandar: 0.9,
+        media: 1.0,
+        alta: 1.25
+      }
+    };
+
+    function formatEurInt(num) {
+      return Math.round(num).toLocaleString('es-ES') + ' €';
+    }
+
+    function recalcular() {
+      const tipo = document.querySelector('input[name="tipoObra"]:checked')?.value || 'integral';
+      const m2 = parseInt(document.getElementById('input-m2').value, 10) || 50;
+      const calidad = document.getElementById('select-calidad').value;
+
+      document.getElementById('val-m2').innerText = m2;
+
+      const tarifa = SITE_CONFIG.tarifasM2[tipo];
+      const mult = SITE_CONFIG.multiplicadorCalidad[calidad] || 1;
+      let extras = 0;
+      document.querySelectorAll('.extra-item:checked').forEach(el => {
+        extras += parseInt(el.value, 10);
+      });
+
+      const estimadoMin = (m2 * tarifa.base * mult) + extras;
+      const estimadoMax = estimadoMin * 1.15;
+
+      document.getElementById('precio-rango').innerText = `${formatEurInt(estimadoMin)} a ${formatEurInt(estimadoMax)}`;
+      document.getElementById('plazo-estimado').innerText = `Plazo estimado de obra: ${tarifa.plazo}`;
+    }
+
+    function enviarPresupuestoWhatsApp() {
+      const tipo = document.querySelector('input[name="tipoObra"]:checked')?.value || 'integral';
+      const m2 = document.getElementById('input-m2').value;
+      const calidadEl = document.getElementById('select-calidad');
+      const calidadTexto = calidadEl.options[calidadEl.selectedIndex].text;
+      const zona = document.getElementById('lead-zona').value.trim() || 'Murcia';
+      const nombre = document.getElementById('lead-nombre').value.trim() || 'Cliente';
+      const rango = document.getElementById('precio-rango').innerText;
+
+      const extras = [];
+      document.querySelectorAll('.extra-item:checked').forEach(el => extras.push(el.dataset.nombre));
+
+      let msg = `*SOLICITUD DE PRESUPUESTO (${SITE_CONFIG.nombreEmpresa})*\n`;
+      msg += `• Nombre: ${nombre}\n`;
+      msg += `• Zona: ${zona}\n`;
+      msg += `• Proyecto: ${SITE_CONFIG.tarifasM2[tipo].label}\n`;
+      msg += `• Superficie aprox.: ${m2} m²\n`;
+      msg += `• Calidades: ${calidadTexto}\n`;
+      if (extras.length) {
+        msg += `• Extras: ${extras.join(', ')}\n`;
+      }
+      msg += `• Estimación web: ${rango}\n\n`;
+      msg += `Me gustaría concertar una visita técnica sin compromiso para presupuesto cerrado.`;
+
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function abrirLegal(tipo) {
+      const titulo = document.getElementById('legal-titulo');
+      const contenido = document.getElementById('legal-contenido');
+      const modal = document.getElementById('modal-legal');
+
+      if (tipo === 'aviso') {
+        titulo.innerText = 'Aviso Legal (LSSI-CE)';
+        contenido.innerHTML = `
+          <p>En cumplimiento del artículo 10 de la <strong>Ley 34/2002 (LSSI-CE)</strong>:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Titular:</strong> ${SITE_CONFIG.razonSocial}</li>
+            <li><strong>NIF / CIF:</strong> ${SITE_CONFIG.nif}</li>
+            <li><strong>Domicilio:</strong> ${SITE_CONFIG.direccion}</li>
+            <li><strong>Email:</strong> ${SITE_CONFIG.email}</li>
+          </ul>
+          <p class="text-xs text-ink-500 italic">Nota: Demostración comercial. Los datos fiscales se sustituyen por los del cliente real antes de la publicación.</p>
+        `;
+      } else if (tipo === 'privacidad') {
+        titulo.innerText = 'Política de Privacidad (RGPD)';
+        contenido.innerHTML = `
+          <p>Conforme al <strong>Reglamento (UE) 2016/679 (RGPD)</strong> y la <strong>LOPDGDD</strong>:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Responsable:</strong> ${SITE_CONFIG.razonSocial} (${SITE_CONFIG.direccion}).</li>
+            <li><strong>Finalidad:</strong> Atender solicitudes de presupuesto y visitas técnicas enviadas voluntariamente por WhatsApp.</li>
+            <li><strong>Conservación y cesión:</strong> Esta web estática no almacena tus datos en bases de datos ni los cede a terceros.</li>
+            <li><strong>Derechos:</strong> Acceso, rectificación y supresión escribiendo a <strong>${SITE_CONFIG.email}</strong> (AEPD: www.aepd.es).</li>
+          </ul>
+        `;
+      } else {
+        titulo.innerText = 'Política de Cookies';
+        contenido.innerHTML = `
+          <p>Este sitio web es estático y <strong>no instala cookies publicitarias ni rastreadores analíticos de terceros</strong>, cumpliendo con la guía de la AEPD y el artículo 22.2 de la LSSI-CE.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function cerrarLegal() {
+      const modal = document.getElementById('modal-legal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      recalcular();
+      const waFooter = document.getElementById('btn-wa-footer');
+      if (waFooter) {
+        waFooter.href = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(SITE_CONFIG.mensajeGeneral)}`;
+      }
+
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }, { passive: true });
+
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const obs = new IntersectionObserver((entries, o) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              o.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        els.forEach(el => obs.observe(el));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarLegal();
+      });
+    });
+  </script>
+<div style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111;color:#fff;padding:10px 14px;border-radius:12px;font:14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25)">Demo de muestra preparada por Danilo. Nombre y WhatsApp reales; servicios, precios, horarios y textos son de ejemplo y se adaptan antes de publicar.</div></body>
+</html>
