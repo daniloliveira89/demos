@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es-ES" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raices - Café de especialidad | Cafetería en Valencia — Demo</title>
+  <meta name="description" content="Demo de página web para Raices - Café de especialidad en Valencia: carta digital y pedidos por WhatsApp. Contenido de ejemplo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1A100A">
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Raices - Café de especialidad — Cafetería en Valencia (demo)">
+  <meta property="og:description" content="Demo con carta digital y pedidos por WhatsApp. Carta, precios y textos de ejemplo.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Schema.org JSON-LD LocalBusiness (CafeOrCoffeeShop - España) -->
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#120B07',
+              900: '#1D120B',
+              800: '#2E1D13',
+              700: '#452B1D',
+              600: '#63402C',
+              500: '#85583D',
+              200: '#E8DACB',
+              100: '#F5EDE4',
+              50: '#FAF6F0'
+            },
+            tostado: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#F59E0B',
+              300: '#FCD34D',
+              100: '#FEF3C7'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF6F0;
+      color: #1D120B;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Textura sutil cálida para secciones claras (Anti-AI Slop) */
+    .bg-parchment {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(rgba(133, 88, 61, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Shimmer en CTA principal */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 2.8s infinite;
+      content: '';
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    /* Scroll-Reveal ligero (JS puro) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1D120B; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 9999px; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-tostado-500 selection:text-white">
+
+  <!-- Barra Superior de Horario y Ubicación -->
+  <div class="bg-espresso-950 text-espresso-100 py-2.5 px-4 text-xs font-medium text-center border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="topbar_hours">Horario de ejemplo — a confirmar</span>
+      </span>
+      <span class="hidden md:inline text-white/30">|</span>
+      <span class="hidden md:inline text-espresso-200/80"><i class="fa-solid fa-location-dot text-tostado-400 mr-1"></i>Valencia</span>
+    </div>
+  </div>
+
+  <!-- Header Sticky Glassmorphism -->
+  <header class="sticky top-0 z-40 bg-espresso-950/85 backdrop-blur-md border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Logotipo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tostado-400 to-tostado-600 text-espresso-950 flex items-center justify-center text-xl shadow-lg shadow-tostado-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <div>
+          <span class="text-xl sm:text-2xl font-bold font-heading tracking-tight text-white block leading-tight">Raices - Café de especialidad</span>
+          <span class="text-[10px] uppercase font-bold tracking-[0.18em] text-tostado-400 block">Valencia</span>
+        </div>
+      </a>
+
+      <!-- Menú Desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-wider font-semibold text-espresso-200/85">
+        <a href="#carta" class="hover:text-tostado-300 transition-colors" data-i18n="nav_menu">Carta Digital</a>
+        <a href="#obrador" class="hover:text-tostado-300 transition-colors" data-i18n="nav_bakery">Nuestra Repostería</a>
+        <a href="#resenas" class="hover:text-tostado-300 transition-colors" data-i18n="nav_reviews">Reseñas</a>
+        <a href="#faq" class="hover:text-tostado-300 transition-colors" data-i18n="nav_faq">Dudas</a>
+        <a href="#ubicacion" class="hover:text-tostado-300 transition-colors" data-i18n="nav_location">Cómo Llegar</a>
+      </nav>
+
+      <!-- Selector Idioma ES/EN + Botón Maps -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-extrabold" role="group" aria-label="Idioma / Language">
+          <button type="button" id="lang-es" onclick="setIdioma('es')" class="px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all">ES</button>
+          <button type="button" id="lang-en" onclick="setIdioma('en')" class="px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all">EN</button>
+        </div>
+        <a id="btn-maps-header" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-xs shadow-lg shadow-tostado-500/20 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span data-i18n="cta_maps_short">Cómo Llegar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section Dark Espresso + Aurora Glow -->
+  <section class="relative bg-espresso-950 text-white pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+    <!-- Orbes Aurora Glow CSS puro -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[34rem] h-[22rem] rounded-full bg-gradient-to-tr from-tostado-500/20 via-orange-500/15 to-amber-300/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[26rem] h-[20rem] rounded-full bg-tostado-600/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+
+      <!-- Columna de Copy -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-tostado-400/30 backdrop-blur-md text-tostado-300 text-xs font-bold tracking-wide">
+          <i class="fa-solid fa-seedling text-tostado-400"></i>
+          <span data-i18n="hero_badge">Tueste Local 100% Arábica &amp; Repostería Artesanal Diario</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold font-heading text-white leading-[1.08] tracking-tight" data-i18n-html="hero_title">
+          Café de especialidad recién molido y <span class="text-transparent bg-clip-text bg-gradient-to-r from-tostado-300 via-tostado-400 to-orange-400 italic">repostería artesanal</span> en Valencia.
+        </h1>
+<p style="display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:700 14px system-ui,sans-serif;">★ 4,9 en Google · 1.108 reseñas</p>
+
+        <p class="text-base sm:text-lg text-espresso-200/80 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed" data-i18n="hero_subtitle">
+          Tu rincón en Valencia para desayunar sin prisas, disfrutar de un flat white recién extraído y probar nuestra tarta de queso horneada cada mañana.
+        </p>
+
+        <!-- CTAs Principales (Directos, sin fricción) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#carta" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-tostado-400 to-tostado-500 hover:from-tostado-300 hover:to-tostado-400 text-espresso-950 font-extrabold text-sm sm:text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-tostado-500/25 active:scale-95">
+            <i class="fa-solid fa-book-open"></i>
+            <span data-i18n="cta_menu">Explorar la Carta</span>
+          </a>
+          <a id="btn-maps-hero" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
+            <i class="fa-solid fa-location-dot text-tostado-400 text-lg"></i>
+            <span data-i18n="cta_maps">Cómo Llegar (Google Maps)</span>
+          </a>
+        </div>
+
+        <!-- Sellos de Confianza Local -->
+        <div class="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center lg:text-left">
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-tostado-400">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white">4,9 / 5,0 Google</p>
+              <p class="text-[11px] text-espresso-200/70" data-i18n="trust_reviews">1.108 reseñas en Google</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-tostado-300">
+              <i class="fa-solid fa-bread-slice"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_bakery_title">Repostería Artesanal</p>
+              <p class="text-[11px] text-espresso-200/70" data-i18n="trust_bakery_sub">Textos de ejemplo</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-paw"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_space_title">Terraza &amp; Pet Friendly</p>
+              <p class="text-[11px] text-espresso-200/70" data-i18n="trust_space_sub">Buen ambiente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Visual Sensorial -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-espresso-900 aspect-[4/5]">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80" alt="Café de especialidad latte art en Raices - Café de especialidad" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-espresso-950/20 to-transparent"></div>
+
+            <!-- Badge Superior -->
+            <div class="absolute top-4 left-4 bg-espresso-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 shadow-lg flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-tostado-400 animate-pulse"></span>
+              <span class="text-xs font-bold text-white" data-i18n="hero_pill">Carta de ejemplo</span>
+            </div>
+
+            <!-- Card Flotante Producto Estrella (Solo informativa) -->
+            <div class="absolute bottom-4 left-4 right-4 bg-espresso-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-2xl flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=180&q=80" alt="Tarta de Queso Fluida al Horno" class="w-12 h-12 rounded-xl object-cover border border-tostado-400/40 shrink-0">
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-tostado-400 font-bold" data-i18n="featured_kicker">Destacado de ejemplo</p>
+                  <h4 class="font-bold text-xs sm:text-sm text-white truncate" data-i18n="featured_name">Tarta de Queso Fluida</h4>
+                  <p class="text-[11px] text-espresso-200/70 truncate" data-i18n="featured_desc">Idiazábal ahumado y queso crema</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-3 py-1.5 rounded-xl bg-tostado-500/20 border border-tostado-400/40 text-tostado-300 text-xs font-extrabold">
+                5,90 €
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carta Digital Interactiva (Sin carrito, lista para móvil y QR en mesa) -->
+  <section id="carta" class="bg-parchment py-20 px-4 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tostado-100 border border-tostado-400/30 text-xs uppercase font-extrabold tracking-widest text-tostado-600">
+          <i class="fa-solid fa-qrcode"></i>
+          <span data-i18n="menu_kicker">Carta Digital • Móvil &amp; QR</span>
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold font-heading text-espresso-900 mt-3" data-i18n="menu_title">Nuestra carta del día</h2>
+        <p class="text-espresso-700/80 text-sm sm:text-base mt-3" data-i18n="menu_subtitle">
+          Precios con IVA incluido. Pide en barra o en mesa y consúltanos cualquier alergia o intolerancia.
+        </p>
+
+        <!-- Filtros por Categoría -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-8" id="filtros-categoria">
+          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-espresso-900 text-white shadow-md active:scale-95">
+            <i class="fa-solid fa-border-all mr-1.5 text-tostado-400"></i>
+            <span data-i18n="cat_all">Toda la Carta</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('cafes')" data-cat="cafes" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+            <i class="fa-solid fa-mug-hot mr-1.5 text-tostado-600"></i>
+            <span data-i18n="cat_coffee">Cafés de Especialidad</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('reposteria')" data-cat="reposteria" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+            <i class="fa-solid fa-cake-candles mr-1.5 text-tostado-600"></i>
+            <span data-i18n="cat_bakery">Repostería Artesanal</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('brunch')" data-cat="brunch" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+            <i class="fa-solid fa-bread-slice mr-1.5 text-tostado-600"></i>
+            <span data-i18n="cat_brunch">Tostadas &amp; Brunch</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Dinámico de la Carta -->
+      <div id="grid-productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Renderizado desde SITE_CONFIG -->
+      </div>
+
+      <!-- Aviso de Bebidas Vegetales & Alérgenos -->
+      <div class="mt-10 p-5 rounded-2xl bg-white/85 backdrop-blur-sm border border-espresso-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-700 reveal">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-leaf text-base"></i>
+          </div>
+          <p data-i18n-html="allergen_note">
+            <strong class="text-espresso-900">Bebidas vegetales sin suplemento:</strong> Avena barista, almendra o leche sin lactosa. Disponemos de tabla completa de alérgenos en barra (Reglamento UE 1169/2011).
+          </p>
+        </div>
+        <span class="shrink-0 px-3.5 py-2 rounded-xl bg-espresso-100 text-espresso-800 font-bold whitespace-nowrap" data-i18n="takeaway_badge">
+          <i class="fa-solid fa-cup-togo mr-1 text-tostado-600"></i> También para llevar
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filosofía, Obrador & Espacio -->
+  <section id="obrador" class="py-20 bg-espresso-100/75 border-y border-espresso-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-tostado-600" data-i18n="bakery_kicker">Calidad Artesanal</span>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading text-espresso-900 mt-2" data-i18n="bakery_title">Por qué volverás cada mañana</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+          <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso-900 mb-3" data-i18n="pillar1_title">Café de Especialidad</h3>
+          <p class="text-sm text-espresso-700/80 leading-relaxed" data-i18n="pillar1_desc">
+            Trabajamos con microlotes 100% Arábica de Colombia y Etiopía (+85 puntos SCA), molidos al segundo antes de cada extracción.
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+          <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-wheat-awn"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso-900 mb-3" data-i18n="pillar2_title">Masa Madre &amp; Mantequilla Real</h3>
+          <p class="text-sm text-espresso-700/80 leading-relaxed" data-i18n="pillar2_desc">
+            Pan de fermentación lenta de 36 horas, huevos camperos y repostería horneada cada madrugada en nuestro obrador (ejemplo).
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+          <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso-900 mb-3" data-i18n="pillar3_title">Espacio Acogedor &amp; Terraza</h3>
+          <p class="text-sm text-espresso-700/80 leading-relaxed" data-i18n="pillar3_desc">
+            Mesas con luz natural, terraza soleada, Wi-Fi rápido y bienvenida a perros con agua fresca siempre lista.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reseñas Verificadas de Google -->
+  <section id="resenas" class="py-20 px-4 sm:px-6 lg:px-8 bg-parchment">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-white rounded-full border border-espresso-200 text-espresso-800 text-xs font-bold mb-3 shadow-sm">
+          <i class="fa-brands fa-google text-blue-600"></i> 4,9 ★ Google Maps
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading text-espresso-900" data-i18n="reviews_title">Reseñas de ejemplo</h2>
+        <p class="text-espresso-700/80 text-sm mt-2" data-i18n="reviews_subtitle">★ 4,9 en Google · 1.108 reseñas. Reseñas de ejemplo:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-tostado-100 text-tostado-600 font-bold flex items-center justify-center">LM</div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Cliente (ejemplo)</h4>
+                <p class="text-xs text-espresso-500">Valencia • Google</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-espresso-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-espresso-700 text-sm leading-relaxed">
+            "La tarta de queso fluida es espectacular y el flat white con leche de avena tiene el punto exacto. Servicio rapidísimo y súper amable incluso en hora punta."
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-espresso-100 text-espresso-800 font-bold flex items-center justify-center">JR</div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Cliente (ejemplo)</h4>
+                <p class="text-xs text-espresso-500">Valencia • ejemplo</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-espresso-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-espresso-700 text-sm leading-relaxed">
+            "La tostada de aguacate y huevo poché sobre masa madre es de diez. Un sitio auténtico de barrio donde se nota el cariño en cada detalle y el café sabe a café de verdad."
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center">CS</div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Cliente (ejemplo)</h4>
+                <p class="text-xs text-espresso-500">Valencia • ejemplo</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-espresso-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-espresso-700 text-sm leading-relaxed">
+            "El roll de canela y pistacho recién sacado del horno es adictivo. Local precioso, ambiente tranquilo para desconectar un rato y súper cómodo venir con mi perro."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes (Realistas para Cafetería) -->
+  <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 bg-white border-t border-espresso-200">
+    <div class="max-w-3xl mx-auto space-y-4 reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-tostado-600" data-i18n="faq_kicker">Información Práctica</span>
+        <h2 class="text-3xl font-bold font-heading text-espresso-900 mt-1" data-i18n="faq_title">Preguntas Frecuentes</h2>
+      </div>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq1_q">¿Hace falta reservar mesa para venir a desayunar o merendar?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq1_a">
+          No, funcionamos por orden de llegada para que siempre haya rotación rápida y ambiente relajado. También preparamos toda nuestra carta para llevar en barra.
+        </p>
+      </details>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq2_q">¿Tenéis opciones sin gluten, sin lactosa o veganas?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq2_a">
+          Sí. Contamos con bebida de avena barista, almendra y leche sin lactosa sin suplemento, pan sin gluten bajo petición y opciones dulces veganas cada día.
+        </p>
+      </details>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq3_q">¿Puedo encargar una tarta entera para cumpleaños o eventos?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq3_a">
+          ¡Claro! Horneamos tartas de queso enteras y cajas de repostería bajo encargo con al menos 24 horas de antelación. Escríbenos por WhatsApp para consultar disponibilidad y recogerla en tienda.
+        </p>
+      </details>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq4_q">¿Admitís perros y tenéis Wi-Fi?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq4_a">
+          Sí, somos 100% pet friendly tanto en el salón interior como en la terraza, y disponemos de Wi-Fi de alta velocidad gratuito para clientes.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Ubicación, Horarios & Contacto Ligero WhatsApp -->
+  <section id="ubicacion" class="py-20 bg-espresso-900 text-white px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+      <div class="space-y-6">
+        <span class="text-xs uppercase font-bold text-tostado-400 tracking-[0.2em]" data-i18n="loc_kicker">Ven a Conocernos</span>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading" data-i18n="loc_title">Te esperamos en Valencia</h2>
+        <p class="text-espresso-200/80 leading-relaxed text-sm sm:text-base" data-i18n="loc_subtitle">
+          Dirección y horario a confirmar con el negocio. Pasa a disfrutar de un buen café o llévatelo recién hecho.
+        </p>
+
+        <div class="space-y-4 pt-2 text-sm text-espresso-100">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-tostado-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_addr_label">Dirección:</strong>
+              <span>Valencia — dirección a confirmar con el negocio</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-clock text-tostado-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_hours_label">Horario:</strong>
+              <span data-i18n="loc_hours_val">Horario de ejemplo — a confirmar con el negocio</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_wa_label">Consultas y encargos de tartas:</strong>
+              <span>+34 651 66 61 64</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span data-i18n="cta_maps">Cómo Llegar (Google Maps)</span>
+          </a>
+          <a id="btn-wa-location" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('ubicacion_consulta')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span data-i18n="cta_wa_inquiry">Encargos / Consultas</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjeta Visual del Local -->
+      <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl relative aspect-[4/3]">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="Interior acogedor de Raices - Café de especialidad en Valencia" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-transparent to-transparent flex items-end p-5 sm:p-6">
+          <div class="bg-espresso-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 w-full flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] text-tostado-400 font-bold uppercase tracking-wider">Buen ambiente</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5" data-i18n="space_caption">Terraza soleada y mesas con enchufe</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30 whitespace-nowrap" data-i18n="open_badge">Demo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer con Kit Legal Obligatorio España (LSSI-CE / RGPD / Cookies) -->
+  <footer class="bg-espresso-950 text-espresso-200/70 pt-14 pb-10 px-4 sm:px-6 lg:px-8 text-xs border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-2.5">
+          <span class="font-heading text-lg font-bold text-white block">Raices - Café de especialidad</span>
+          <p class="leading-relaxed text-espresso-200/65" data-i18n="footer_about">
+            Cafetería en Valencia. Demo de muestra: carta, precios y textos de ejemplo.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_contact">Contacto</h4>
+          <p class="leading-relaxed">
+            Valencia<br>
+            Valencia, España<br>
+            Tel / WhatsApp: +34 651 66 61 64<br>
+            Email: 
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_nav">Navegación</h4>
+          <ul class="space-y-2">
+            <li><a href="#carta" class="hover:text-tostado-300 transition-colors" data-i18n="nav_menu">Carta Digital</a></li>
+            <li><a href="#obrador" class="hover:text-tostado-300 transition-colors" data-i18n="nav_bakery">Nuestra Repostería</a></li>
+            <li><a href="#resenas" class="hover:text-tostado-300 transition-colors" data-i18n="nav_reviews">Reseñas</a></li>
+            <li><a href="#faq" class="hover:text-tostado-300 transition-colors" data-i18n="nav_faq">Dudas</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_legal">Cumplimiento Legal (ES)</h4>
+          <p class="leading-relaxed mb-3">
+            Reglamento (UE) 2016/679 (RGPD), LOPDGDD y Ley 34/2002 (LSSI-CE).
+          </p>
+          <div class="flex flex-wrap gap-x-3 gap-y-2 text-tostado-400 font-semibold">
+            <button type="button" onclick="abrirLegal('aviso')" class="hover:underline focus:outline-none">Aviso Legal</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('privacidad')" class="hover:underline focus:outline-none">Privacidad (RGPD)</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('cookies')" class="hover:underline focus:outline-none">Cookies</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-espresso-200/50">
+        <p>© 2026 Raices - Café de especialidad Todos los derechos reservados. Valencia, España.</p>
+        <p>Demo Motor C — <span class="text-espresso-200/75 font-semibold">CORE - Web Design (España)</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL KIT LEGAL ESPAÑA (LSSI-CE / RGPD / COOKIES)         -->
+  <!-- ========================================================= -->
+  <div id="modal-legal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-titulo">
+    <div onclick="cerrarLegal()" class="fixed inset-0 bg-espresso-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white border border-espresso-200 shadow-2xl overflow-hidden">
+      <div class="p-5 bg-espresso-950 text-white flex items-center justify-between">
+        <h3 id="legal-titulo" class="font-heading text-lg font-bold">Información Legal</h3>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Cerrar modal legal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legal-contenido" class="p-6 text-xs sm:text-sm text-espresso-700 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto">
+        <!-- Inyectado desde SITE_CONFIG -->
+      </div>
+      <div class="px-6 py-4 bg-espresso-50 border-t border-espresso-200 flex justify-end">
+        <button type="button" onclick="cerrarLegal()" class="px-5 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-white text-xs font-bold transition-colors">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante WhatsApp (Consultas / Encargos) -->
+  <div class="fixed bottom-5 right-5 z-30 flex items-center group">
+    <span class="mr-3 px-3.5 py-2 rounded-xl bg-espresso-950/95 text-white text-xs font-semibold shadow-xl border border-white/10 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" data-i18n="fab_tooltip">
+      ¿Consultas o encargos de tartas?
+    </span>
+    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-all duration-300" aria-label="Consultas por WhatsApp">
+      <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-20"></span>
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ARQUITECTURA OBLIGATORIA: SITE_CONFIG & CARTA ES/EN       -->
+  <!-- ========================================================= -->
+  <script>
+    // CONFIGURACIÓN CENTRALIZADA DEL SITE DEL CLIENTE (ESPAÑA - MOTOR C CAFETERÍA)
+    const SITE_CONFIG = {
+      pais: "ES",
+      moneda: "€",
+      nombreEmpresa: "Raices - Café de especialidad",
+      razonSocial: "Raices - Café de especialidad",
+      nif: "",
+      ciudad: "Valencia",
+      direccion: "Valencia",
+      googleMapsUrl: "https://maps.google.com/?q=Raices+-+Caf%C3%A9+de+especialidad+Valencia",
+      email: "",
+      whatsappNumero: "34651666164", // Solo números (34 + móvil)
+      mensajeConsulta: {
+        es: "¡Hola! Vengo de la web de Raices - Café de especialidad y quería hacer una consulta / encargo.",
+        en: "Hi! I found Raices - Café de especialidad online and have a quick question."
+      },
+      i18n: {
+        es: {
+          topbar_hours: "Horario de ejemplo — a confirmar",
+          nav_menu: "Carta Digital",
+          nav_bakery: "Nuestra Repostería",
+          nav_reviews: "Reseñas",
+          nav_faq: "Dudas",
+          nav_location: "Cómo Llegar",
+          cta_maps_short: "Cómo Llegar",
+          hero_badge: "Café de especialidad y repostería artesanal (ejemplo)",
+          hero_title: 'Café de especialidad recién molido y <span class="text-transparent bg-clip-text bg-gradient-to-r from-tostado-300 via-tostado-400 to-orange-400 italic">repostería artesanal</span> en Valencia.',
+          hero_subtitle: "Tu rincón en Valencia para desayunar sin prisas, disfrutar de un flat white recién extraído y probar nuestra tarta de queso horneada cada mañana.",
+          cta_menu: "Explorar la Carta",
+          cta_maps: "Cómo Llegar (Google Maps)",
+          trust_reviews: "1.108 reseñas en Google",
+          trust_bakery_title: "Repostería Artesanal",
+          trust_bakery_sub: "Textos de ejemplo",
+          trust_space_title: "Espacio Acogedor",
+          trust_space_sub: "Buen ambiente",
+          hero_pill: "Carta de ejemplo",
+          featured_kicker: "Destacado de ejemplo",
+          featured_name: "Tarta de Queso Fluida",
+          featured_desc: "Idiazábal ahumado y queso crema",
+          menu_kicker: "Carta Digital • Móvil & QR",
+          menu_title: "Nuestra carta del día",
+          menu_subtitle: "Precios con IVA incluido. Pide en barra o en mesa y consúltanos cualquier alergia o intolerancia.",
+          cat_all: "Toda la Carta",
+          cat_coffee: "Cafés de Especialidad",
+          cat_bakery: "Repostería Artesanal",
+          cat_brunch: "Tostadas & Brunch",
+          allergen_note: '<strong class="text-espresso-900">Bebidas vegetales sin suplemento:</strong> Avena barista, almendra o leche sin lactosa. Disponemos de tabla completa de alérgenos en barra (Reglamento UE 1169/2011).',
+          takeaway_badge: "También para llevar",
+          bakery_kicker: "Calidad Artesanal",
+          bakery_title: "Por qué volverás cada mañana",
+          pillar1_title: "Café de Especialidad",
+          pillar1_desc: "Trabajamos con microlotes 100% Arábica de Colombia y Etiopía (+85 puntos SCA), molidos al segundo antes de cada extracción.",
+          pillar2_title: "Masa Madre & Mantequilla Real",
+          pillar2_desc: "Pan de fermentación lenta de 36 horas, huevos camperos y repostería horneada cada madrugada en nuestro obrador (ejemplo).",
+          pillar3_title: "Espacio Acogedor & Terraza",
+          pillar3_desc: "Mesas con luz natural, terraza soleada, Wi-Fi rápido y bienvenida a perros con agua fresca siempre lista.",
+          reviews_title: "Reseñas de ejemplo",
+          reviews_subtitle: "★ 4,9 en Google · 1.108 reseñas. Reseñas de ejemplo:",
+          faq_kicker: "Información Práctica",
+          faq_title: "Preguntas Frecuentes",
+          faq1_q: "¿Hace falta reservar mesa para venir a desayunar o merendar?",
+          faq1_a: "No, funcionamos por orden de llegada para que siempre haya rotación rápida y ambiente relajado. También preparamos toda nuestra carta para llevar en barra.",
+          faq2_q: "¿Tenéis opciones sin gluten, sin lactosa o veganas?",
+          faq2_a: "Sí. Contamos con bebida de avena barista, almendra y leche sin lactosa sin suplemento, pan sin gluten bajo petición y opciones dulces veganas cada día.",
+          faq3_q: "¿Puedo encargar una tarta entera para cumpleaños o eventos?",
+          faq3_a: "¡Claro! Horneamos tartas de queso enteras y cajas de repostería bajo encargo con al menos 24 horas de antelación. Escríbenos por WhatsApp para consultar disponibilidad y recogerla en tienda.",
+          faq4_q: "¿Admitís perros y tenéis Wi-Fi?",
+          faq4_a: "Sí, somos 100% pet friendly tanto en el salón interior como en la terraza, y disponemos de Wi-Fi de alta velocidad gratuito para clientes.",
+          loc_kicker: "Ven a Conocernos",
+          loc_title: "Te esperamos en Valencia",
+          loc_subtitle: "Dirección y horario a confirmar con el negocio. Pasa a disfrutar de un buen café o llévatelo recién hecho.",
+          loc_addr_label: "Dirección:",
+          loc_hours_label: "Horario:",
+          loc_hours_val: "Horario de ejemplo — a confirmar con el negocio",
+          loc_wa_label: "Consultas y encargos de tartas:",
+          cta_wa_inquiry: "Encargos / Consultas",
+          space_caption: "Terraza soleada y mesas con enchufe",
+          open_badge: "Demo",
+          footer_about: "Cafetería en Valencia. Demo de muestra: carta, precios y textos de ejemplo.",
+          footer_contact: "Contacto",
+          footer_nav: "Navegación",
+          footer_legal: "Cumplimiento Legal (ES)",
+          fab_tooltip: "¿Consultas o encargos de tartas?"
+        },
+        en: {
+          topbar_hours: "Example opening hours — to be confirmed",
+          nav_menu: "Digital Menu",
+          nav_bakery: "Our Pastries",
+          nav_reviews: "Reviews",
+          nav_faq: "FAQ",
+          nav_location: "Find Us",
+          cta_maps_short: "Directions",
+          hero_badge: "Specialty coffee & artisan bakery (example)",
+          hero_title: 'Freshly ground specialty coffee &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-tostado-300 via-tostado-400 to-orange-400 italic">artisan bakery</span> in Valencia.',
+          hero_subtitle: "Your neighborhood spot in Valencia for unhurried breakfasts, silky flat whites, and our Basque-style cheesecake baked fresh every morning.",
+          cta_menu: "Explore the Menu",
+          cta_maps: "Directions (Google Maps)",
+          trust_reviews: "1.108 Google reviews",
+          trust_bakery_title: "Artisan Pastries",
+          trust_bakery_sub: "Example copy",
+          trust_space_title: "Cozy Space",
+          trust_space_sub: "Cozy vibe",
+          hero_pill: "Example menu",
+          featured_kicker: "Example highlight",
+          featured_name: "Creamy Basque Cheesecake",
+          featured_desc: "Smoked Idiazábal & cream cheese",
+          menu_kicker: "Digital Menu • Mobile & QR",
+          menu_title: "Today's Menu",
+          menu_subtitle: "Prices include VAT. Order at the bar or table and let us know about any allergies.",
+          cat_all: "Full Menu",
+          cat_coffee: "Specialty Coffee",
+          cat_bakery: "Artisan Pastries",
+          cat_brunch: "Toasts & Brunch",
+          allergen_note: '<strong class="text-espresso-900">Plant-based milks at no extra cost:</strong> Barista oat, almond, or lactose-free milk. Full allergen chart available at the bar (EU Regulation 1169/2011).',
+          takeaway_badge: "Takeaway available",
+          bakery_kicker: "Artisan Craft",
+          bakery_title: "Why locals stop by every morning",
+          pillar1_title: "Specialty Coffee",
+          pillar1_desc: "We brew 100% Arabica microlots from Colombia and Ethiopia (85+ SCA score), ground fresh seconds before every shot.",
+          pillar2_title: "Sourdough & Real Butter",
+          pillar2_desc: "36-hour slow-fermented sourdough, free-range eggs, and pastries baked from scratch before sunrise.",
+          pillar3_title: "Sunny Terrace & Cozy Space",
+          pillar3_desc: "Bright indoor seating, sunny terrace, fast Wi-Fi, and fresh water bowls for dogs.",
+          reviews_title: "Example reviews",
+          reviews_subtitle: "★ 4,9 en Google · 1.108 reseñas. Example reviews:",
+          faq_kicker: "Good to Know",
+          faq_title: "Frequently Asked Questions",
+          faq1_q: "Do I need a table reservation?",
+          faq1_a: "No reservations needed — we welcome walk-ins all day with a relaxed, steady flow. Everything on our menu is also available to take away.",
+          faq2_q: "Do you offer gluten-free, lactose-free, or vegan options?",
+          faq2_a: "Yes! Barista oat, almond, and lactose-free milk are included at no extra charge, plus gluten-free bread on request and daily vegan pastries.",
+          faq3_q: "Can I pre-order a whole cheesecake for an event?",
+          faq3_a: "Absolutely! We bake whole cheesecakes and pastry boxes to order with 24 hours' notice. Message us on WhatsApp to check availability for in-store pickup.",
+          faq4_q: "Are dogs welcome and do you have Wi-Fi?",
+          faq4_a: "Yes, we are 100% pet friendly both indoors and on the terrace, with complimentary high-speed Wi-Fi for our guests.",
+          loc_kicker: "Visit Us",
+          loc_title: "Find us in Valencia",
+          loc_subtitle: "Address and opening hours to be confirmed. Drop in for a slow morning coffee or grab one to go.",
+          loc_addr_label: "Address:",
+          loc_hours_label: "Opening Hours:",
+          loc_hours_val: "Example opening hours — to be confirmed",
+          loc_wa_label: "Questions & whole cake orders:",
+          cta_wa_inquiry: "Cake Orders / Questions",
+          space_caption: "Sunny terrace & power outlets",
+          open_badge: "Demo",
+          footer_about: "Coffee shop in Valencia. Sample demo: example menu, prices and copy.",
+          footer_contact: "Contact",
+          footer_nav: "Navigation",
+          footer_legal: "Legal Compliance (ES)",
+          fab_tooltip: "Questions or whole cake orders?"
+        }
+      },
+      productos: [
+        {
+          id: "flat-white",
+          categoria: "cafes",
+          precio: 3.20,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Flat White de Especialidad",
+            descripcion: "Doble ristretto 100% Arábica de tueste de especialidad con microespuma sedosa. Disponible con avena barista sin suplemento.",
+            etiqueta: "Más Pedido",
+            alergenos: "Opción Vegetal"
+          },
+          en: {
+            nombre: "Specialty Flat White",
+            descripcion: "Double 100% Arabica ristretto roasted weekly in Valencia with silky microfoam. Barista oat milk at no extra charge.",
+            etiqueta: "Most Popular",
+            alergenos: "Plant Milk Option"
+          }
+        },
+        {
+          id: "espresso-origen",
+          categoria: "cafes",
+          precio: 2.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Espresso Doble Microlote",
+            descripcion: "Grano lavado de altura (Colombia / Etiopía) con notas de chocolate negro, avellana tostada y crema persistente.",
+            etiqueta: "100% Arábica",
+            alergenos: "Vegano • Sin Gluten"
+          },
+          en: {
+            nombre: "Single-Origin Double Espresso",
+            descripcion: "High-altitude washed beans (Colombia / Ethiopia) with dark chocolate, toasted hazelnut notes, and rich crema.",
+            etiqueta: "100% Arabica",
+            alergenos: "Vegan • Gluten-Free"
+          }
+        },
+        {
+          id: "iced-matcha",
+          categoria: "cafes",
+          precio: 4.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Iced Matcha Ceremonial Latte",
+            descripcion: "Té verde matcha ceremonial de Uji batido a mano en el momento con leche fría o bebida de avena y toque de vainilla.",
+            etiqueta: "Tendencia",
+            alergenos: "Opción Vegetal"
+          },
+          en: {
+            nombre: "Iced Ceremonial Matcha Latte",
+            descripcion: "Hand-whisked ceremonial Uji green tea over ice with cold milk or barista oat milk and a hint of vanilla.",
+            etiqueta: "Trending",
+            alergenos: "Plant Milk Option"
+          }
+        },
+        {
+          id: "tarta-queso",
+          categoria: "reposteria",
+          precio: 5.90,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Porción Tarta de Queso Fluida",
+            descripcion: "Horneada cada mañana en nuestro obrador con mezcla de queso crema artesanal y un sutil toque de Idiazábal ahumado.",
+            etiqueta: "Favorita",
+            alergenos: "Horneada Hoy"
+          },
+          en: {
+            nombre: "Creamy Basque Cheesecake Slice",
+            descripcion: "Baked fresh every morning with artisan cream cheese and a delicate touch of smoked Idiazábal cheese.",
+            etiqueta: "Favorite",
+            alergenos: "Baked Today"
+          }
+        },
+        {
+          id: "roll-canela",
+          categoria: "reposteria",
+          precio: 4.20,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Roll de Canela & Pistacho",
+            descripcion: "Masa brioche fermentada 24h con mantequilla francesa, canela de Ceilán y glaseado cremoso de pistacho tostado.",
+            etiqueta: "Obrador",
+            alergenos: "Frutos de Cáscara"
+          },
+          en: {
+            nombre: "Cinnamon & Pistachio Roll",
+            descripcion: "24h slow-fermented French butter brioche with Ceylon cinnamon and roasted pistachio cream glaze.",
+            etiqueta: "Bakery",
+            alergenos: "Contains Nuts"
+          }
+        },
+        {
+          id: "brownie-belga",
+          categoria: "reposteria",
+          precio: 4.60,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Brownie de Chocolate 70% & Nueces",
+            descripcion: "Textura fundente con cobertura de chocolate negro belga y nueces pecanas tostadas. Servido templado.",
+            etiqueta: "Sin Gluten",
+            alergenos: "Harina de Almendra"
+          },
+          en: {
+            nombre: "70% Belgian Chocolate Brownie",
+            descripcion: "Fudgy dark chocolate brownie with toasted pecans, made with almond flour and served warm.",
+            etiqueta: "Gluten-Free",
+            alergenos: "Almond Flour"
+          }
+        },
+        {
+          id: "tostada-aguacate",
+          categoria: "brunch",
+          precio: 9.50,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Tostada Masa Madre, Aguacate & Poché",
+            descripcion: "Rebanada gruesa de pan de masa madre, aguacate machacado con lima, huevo campero poché, dukkah y AOVE.",
+            etiqueta: "Top Brunch",
+            alergenos: "Pan Sin Gluten disp."
+          },
+          en: {
+            nombre: "Sourdough Avocado & Poached Egg",
+            descripcion: "Thick-cut sourdough toast topped with smashed lime avocado, free-range poached egg, dukkah, and EVOO.",
+            etiqueta: "Top Brunch",
+            alergenos: "GF Bread avail."
+          }
+        },
+        {
+          id: "tostada-iberico",
+          categoria: "brunch",
+          precio: 8.90,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Tostada de Tomate Rallado & Jamón Ibérico",
+            descripcion: "Clásico madrileño elevado: pan rústico crujiente, tomate natural rallado al momento, AOVE picual y jamón ibérico.",
+            etiqueta: "Clásico ES",
+            alergenos: "Sin Lactosa"
+          },
+          en: {
+            nombre: "Fresh Tomato & Jamón Ibérico Toast",
+            descripcion: "Elevated Valencia classic: crusty country bread, freshly grated ripe tomato, picual olive oil, and cured Ibérico ham.",
+            etiqueta: "Spanish Classic",
+            alergenos: "Lactose-Free"
+          }
+        },
+        {
+          id: "combo-brunch",
+          categoria: "brunch",
+          precio: 16.50,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Menú Brunch Valencia",
+            descripcion: "Tostada a elegir + Café de especialidad o Matcha + Porción de dulce del día + Zumo de naranja recién exprimido.",
+            etiqueta: "Desayuno Completo",
+            alergenos: "Personalizable"
+          },
+          en: {
+            nombre: "Valencia Brunch Set",
+            descripcion: "Choice of sourdough toast + Specialty coffee or Matcha + Pastry of the day + Freshly squeezed orange juice.",
+            etiqueta: "Full Brunch",
+            alergenos: "Customizable"
+          }
+        }
+      ]
+    };
+
+    let idiomaActual = 'es';
+    let categoriaActual = 'todos';
+
+    function formatEur(valor) {
+      return valor.toFixed(2).replace('.', ',');
+    }
+
+    function trackWhatsappClick(origen) {
+      try {
+        const key = 'wa_clicks_demo';
+        const prev = JSON.parse(localStorage.getItem(key) || '[]');
+        prev.push({ origen, ts: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(prev.slice(-30)));
+      } catch (_) {}
+    }
+
+    function actualizarEnlaces() {
+      const waMsg = SITE_CONFIG.mensajeConsulta[idiomaActual] || SITE_CONFIG.mensajeConsulta.es;
+      const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(waMsg)}`;
+      ['btn-wa-location', 'btn-floating-whatsapp'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+      ['btn-maps-header', 'btn-maps-hero', 'btn-maps-location'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = SITE_CONFIG.googleMapsUrl;
+      });
+    }
+
+    function setIdioma(lang) {
+      idiomaActual = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'es-ES';
+      const dict = SITE_CONFIG.i18n[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      const btnEs = document.getElementById('lang-es');
+      const btnEn = document.getElementById('lang-en');
+      if (lang === 'es') {
+        btnEs.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all';
+        btnEs.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all';
+      }
+
+      actualizarEnlaces();
+      renderizarCarta(categoriaActual);
+    }
+
+    function renderizarCarta(categoriaFiltro = 'todos') {
+      categoriaActual = categoriaFiltro;
+      const container = document.getElementById('grid-productos');
+      container.innerHTML = '';
+
+      const filtrados = categoriaFiltro === 'todos'
+        ? SITE_CONFIG.productos
+        : SITE_CONFIG.productos.filter(p => p.categoria === categoriaFiltro);
+
+      filtrados.forEach(producto => {
+        const t = producto[idiomaActual] || producto.es;
+        const card = document.createElement('article');
+        card.className = "bg-white rounded-3xl overflow-hidden border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group";
+
+        card.innerHTML = `
+          <div>
+            <div class="relative h-56 overflow-hidden bg-espresso-100">
+              <img src="${producto.imagen}" alt="${t.nombre}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/55 via-transparent to-transparent"></div>
+              ${t.etiqueta ? `
+                <span class="absolute top-3 left-3 ${producto.destaque ? 'bg-tostado-500 text-espresso-950' : 'bg-white/95 text-espresso-900'} backdrop-blur-sm text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                  ${t.etiqueta}
+                </span>
+              ` : ''}
+              <div class="absolute bottom-3 right-3 bg-espresso-950/90 text-tostado-300 text-sm font-extrabold px-3.5 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+                ${formatEur(producto.precio)} ${SITE_CONFIG.moneda}
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-tostado-600 bg-tostado-100/75 px-2.5 py-0.5 rounded-md">${t.alergenos}</span>
+              </div>
+              <h3 class="font-bold text-lg text-espresso-950 font-heading group-hover:text-tostado-600 transition-colors">${t.nombre}</h3>
+              <p class="text-xs text-espresso-700/80 mt-2 leading-relaxed">${t.descripcion}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filtrarCategoria(cat) {
+      document.querySelectorAll('.btn-filtro').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-espresso-900 text-white shadow-md active:scale-95";
+        } else {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95";
+        }
+      });
+      renderizarCarta(cat);
+    }
+
+    // Modales del Kit Legal España (LSSI-CE / RGPD / Cookies)
+    function abrirLegal(tipo) {
+      const tituloEl = document.getElementById('legal-titulo');
+      const contenidoEl = document.getElementById('legal-contenido');
+      const modal = document.getElementById('modal-legal');
+
+      if (tipo === 'aviso') {
+        tituloEl.innerText = 'Aviso Legal (LSSI-CE)';
+        contenidoEl.innerHTML = `
+          <p>En cumplimiento con el deber de información recogido en el artículo 10 de la <strong>Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE)</strong>, se facilitan los siguientes datos identificativos del titular:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Titular / Razón Social:</strong> ${SITE_CONFIG.razonSocial}</li>
+            <li><strong>NIF / CIF:</strong> ${SITE_CONFIG.nif}</li>
+            <li><strong>Domicilio social:</strong> ${SITE_CONFIG.direccion}</li>
+            <li><strong>Correo electrónico:</strong> ${SITE_CONFIG.email}</li>
+            <li><strong>Actividad:</strong> Cafetería de especialidad, hostelería y obrador artesanal.</li>
+          </ul>
+          <p class="text-xs text-espresso-500 italic">Nota: Esta página es una demostración comercial. Los datos fiscales se sustituyen por los reales del negocio antes de su publicación definitiva.</p>
+        `;
+      } else if (tipo === 'privacidad') {
+        tituloEl.innerText = 'Política de Privacidad (RGPD)';
+        contenidoEl.innerHTML = `
+          <p>De conformidad con el <strong>Reglamento (UE) 2016/679 (RGPD)</strong> y la <strong>Ley Orgánica 3/2018 (LOPDGDD)</strong>, te informamos sobre el tratamiento de tus datos:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Responsable:</strong> ${SITE_CONFIG.razonSocial} (${SITE_CONFIG.direccion}).</li>
+            <li><strong>Finalidad:</strong> Atender consultas o encargos de tartas solicitados voluntariamente por el cliente a través de WhatsApp o correo electrónico.</li>
+            <li><strong>Legitimación:</strong> Consentimiento expreso del interesado al iniciar la comunicación.</li>
+            <li><strong>Cesión de datos:</strong> No se ceden datos a terceros salvo obligación legal. Esta web no recoge ni almacena datos personales en formularios propios.</li>
+            <li><strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición y portabilidad escribiendo a <strong>${SITE_CONFIG.email}</strong>, así como reclamar ante la AEPD (www.aepd.es).</li>
+          </ul>
+        `;
+      } else {
+        tituloEl.innerText = 'Política de Cookies';
+        contenidoEl.innerHTML = `
+          <p>Este sitio web cumple con la guía de cookies de la <strong>Agencia Española de Protección de Datos (AEPD)</strong> y el artículo 22.2 de la LSSI-CE.</p>
+          <p><strong>Sitio 100% libre de rastreadores publicitarios:</strong> Esta web es estática y <strong>no instala cookies publicitarias, de perfilado ni de analítica invasiva de terceros</strong> (como Google Analytics o Meta Pixel).</p>
+          <p>Únicamente emplea recursos técnicos esenciales para el correcto funcionamiento visual de la carta digital en tu navegador, por lo que no requiere banner intrusivo de consentimiento publicitario.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function cerrarLegal() {
+      const modal = document.getElementById('modal-legal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      actualizarEnlaces();
+      renderizarCarta('todos');
+
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        els.forEach(el => observer.observe(el));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarLegal();
+      });
+    });
+  </script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111827;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:10px 14px;">Demo de muestra preparada por Danilo. Nombre y WhatsApp reales; carta, precios, horarios y textos son de ejemplo y se adaptan antes de publicar.</div>
+</body>
+</html>
