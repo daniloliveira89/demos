@@ -1,1 +1,417 @@
-<!doctype html><meta charset="utf-8"><title>Demos</title><p>Demos de páginas web para negocios locales.</p>
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toca do Coelho — Catálogo de Demonstrações ao Vivo</title>
+  <meta name="description" content="Explore 57 demonstrações interativas de sites comerciais: reformas, barbearias, cafés, restaurantes e modelo em inglês para os EUA." />
+  <meta name="theme-color" content="#06070B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #06070B;
+      color: #B4BDD0;
+      min-height: 100vh;
+    }
+    .font-display { font-family: "Playfair Display", Georgia, serif; }
+    .font-mono-code { font-family: "JetBrains Mono", monospace; }
+    .brand-grad {
+      background: linear-gradient(95deg, #22D3EE 0%, #60A5FA 45%, #C084FC 80%, #E879F9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-glass {
+      background: rgba(13, 16, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-glass:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .pill-active {
+      background: #22D3EE !important;
+      color: #06070B !important;
+      border-color: #22D3EE !important;
+      font-weight: 700;
+    }
+    .lang-btn.active {
+      background: #2563EB;
+      color: #fff;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#06070B]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="https://portfolio-danilo-oliveira.vercel.app/" class="flex items-center gap-2.5 text-white no-underline">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-fuchsia-500 p-[2px] shrink-0">
+          <span class="w-full h-full rounded-[10px] bg-[#090B12] flex items-center justify-center text-cyan-300 font-bold text-sm">TC</span>
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-sm sm:text-base" data-i18n="brand">Toca do Coelho</span>
+          <span class="block text-[10px] font-mono-code text-slate-400" data-i18n="subbrand">Catálogo de Demos</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="https://portfolio-danilo-oliveira.vercel.app/" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:border-cyan-400/50 text-xs text-slate-200 transition" data-i18n="back_portfolio">
+          ← Portfólio
+        </a>
+        <div class="inline-flex rounded-xl border border-white/15 bg-white/5 p-0.5 text-[11px] font-mono-code">
+          <button type="button" data-lang="pt" class="lang-btn active px-2.5 py-1 rounded-lg text-slate-300 transition">PT</button>
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-lg text-slate-300 transition">ES</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-slate-300 transition">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14">
+
+    <!-- HERO -->
+    <section class="text-center max-w-3xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-mono-code uppercase tracking-wider" data-i18n="notice_pill">
+        Demonstrações Interativas ao Vivo
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight" data-i18n-html="hero_title">
+        Explore <span class="brand-grad">53+ sites de demonstração</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="hero_desc">
+        Todos os exemplos abaixo são demonstrações navegáveis criadas pela agência para ilustrar fluxos de orçamento, agendamento, cardápio e reservas. Todo o conteúdo pode ser personalizado para a sua marca.
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <a href="#featured" class="px-5 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm hover:bg-cyan-300 transition" data-i18n="cta_featured">
+          Ver 4 destaques
+        </a>
+        <a href="#catalog" class="px-5 py-2.5 rounded-xl border border-white/20 text-white font-semibold text-xs sm:text-sm hover:border-cyan-400/60 transition" data-i18n="cta_all">
+          Navegar nas 53 demos
+        </a>
+        <a href="https://portfolio-danilo-oliveira.vercel.app/#contact" class="px-5 py-2.5 rounded-xl border border-fuchsia-400/40 bg-fuchsia-500/10 text-fuchsia-200 font-semibold text-xs sm:text-sm hover:bg-fuchsia-500/20 transition" data-i18n="cta_quote">
+          Pedir orçamento
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURED BY PURPOSE -->
+    <section id="featured" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-mono-code uppercase tracking-[0.2em] text-cyan-400 mb-1" data-i18n="feat_kicker">Exemplos por finalidade</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="feat_title">Modelos em destaque</h2>
+        </div>
+        <span class="text-xs font-mono-code text-slate-400" data-i18n="feat_hint">Reformas • Barbearia • Restaurante • EUA</span>
+      </div>
+
+      <div id="featured-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ALL 53 DEMOS -->
+    <section id="catalog" class="space-y-6 pt-6 border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-mono-code uppercase tracking-[0.2em] text-fuchsia-400 mb-1" data-i18n="cat_kicker">Acervo completo</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            <span data-i18n="cat_title">53 demonstrações individuais</span>
+            <span id="result-count" class="ml-2 text-sm font-mono-code font-normal text-cyan-400">(53)</span>
+          </h2>
+        </div>
+        <div class="w-full md:w-72">
+          <input id="search-input" type="search" placeholder="Buscar por nome ou cidade..." class="w-full min-h-[42px] px-4 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <div id="cat-filters" class="flex flex-wrap gap-2"></div>
+        <div id="city-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="demos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/10 py-8 px-4 sm:px-6 text-center text-xs text-slate-400 space-y-2">
+    <p>&copy; 2026 <strong class="text-white" data-i18n="brand">Toca do Coelho</strong> — <span data-i18n="footer_note">Todas as páginas listadas são demonstrações interativas.</span></p>
+    <p>
+      <a href="https://portfolio-danilo-oliveira.vercel.app/" class="text-cyan-400 hover:underline font-semibold" data-i18n="back_portfolio">← Portfólio</a>
+      <span class="mx-2 text-white/20">•</span>
+      <a href="https://wa.me/5511978883774" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp</a>
+    </p>
+  </footer>
+
+  <script>
+    const DEMOS = [{"slug":"amorena-coffee-breakfast-alicante","name":"Amorena coffee & breakfast","city":"Alicante","cat":"cafe"},{"slug":"bar-mercado-de-huelin-malaga","name":"Bar Mercado de Huelin","city":"Málaga","cat":"cafe"},{"slug":"bar-pepa-y-pepe-1-malaga","name":"Bar Pepa y Pepe 1","city":"Málaga","cat":"cafe"},{"slug":"barberia-el-viejo-murcia","name":"Barberia El Viejo","city":"Murcia","cat":"barbearia"},{"slug":"blvck-barbershop-murcia","name":"Blvck Barbershop Hair Studio","city":"Murcia","cat":"barbearia"},{"slug":"bocateria-musu-cafeteria-murcia","name":"Bocateria Musu Cafeteria","city":"Murcia","cat":"cafe"},{"slug":"brass-coffee-valencia","name":"BRASS COFFEE","city":"Valencia","cat":"cafe"},{"slug":"cafe-de-alba-murcia","name":"Café de Alba","city":"Murcia","cat":"cafe"},{"slug":"cafe-miro-alicante","name":"Café Miró","city":"Alicante","cat":"cafe"},{"slug":"cafeteria-baratto-valencia","name":"Cafetería BARATTO","city":"Valencia","cat":"cafe"},{"slug":"cafeteria-buencafe-murcia","name":"Cafetería Buencafé","city":"Murcia","cat":"cafe"},{"slug":"cafeteria-coliseum-murcia","name":"Cafetería Coliseum","city":"Murcia","cat":"cafe"},{"slug":"camino-de-sabores-restaurante-tapas-bar-alicante","name":"Camino de Sabores Restaurante & Tapas Bar","city":"Alicante","cat":"cafe"},{"slug":"charo-coffee-house-alicante","name":"Charo Coffee House","city":"Alicante","cat":"cafe"},{"slug":"cherry-blossom-valencia-valencia","name":"Cherry Blossom Valencia","city":"Valencia","cat":"cafe"},{"slug":"clv-reformas-murcia","name":"CLV Reformas, S.L.","city":"Murcia","cat":"reformas"},{"slug":"cuqui-cafeteria-bar-alicante","name":"Cuqui Cafetería Bar","city":"Alicante","cat":"cafe"},{"slug":"dulce-cafe-alicante-alicante","name":"Dulce Café Alicante","city":"Alicante","cat":"cafe"},{"slug":"iguazu-cafe-murcia","name":"Iguazú Café","city":"Murcia","cat":"cafe"},{"slug":"jevolecoffee-alicante","name":"JevoleCoffee","city":"Alicante","cat":"cafe"},{"slug":"karmelooks-barber-shop-murcia","name":"Karmelook's Barber Shop","city":"Murcia","cat":"barbearia"},{"slug":"keran-street-alicante","name":"Keran Street","city":"Alicante","cat":"cafe"},{"slug":"la-barberia-de-jesus-murcia","name":"La Barbería de Jesús","city":"Murcia","cat":"barbearia"},{"slug":"la-boheme-murcia","name":"La bohéme","city":"Murcia","cat":"cafe"},{"slug":"la-carta-cafe-valencia","name":"La Carta Café","city":"Valencia","cat":"cafe"},{"slug":"la-cordobesa-soho-malaga-malaga","name":"La Cordobesa","city":"Málaga","cat":"cafe"},{"slug":"la-dulce-parada-valencia","name":"La Dulce parada","city":"Valencia","cat":"cafe"},{"slug":"la-peluqueria-de-carlos-murcia","name":"La Peluquería de Carlos","city":"Murcia","cat":"barbearia"},{"slug":"la-recova-malaga","name":"La Recova","city":"Málaga","cat":"cafe"},{"slug":"magra-smash-burgers-en-zig-zag-murcia","name":"Magra Smash Burgers en Zig Zag","city":"Murcia","cat":"cafe"},{"slug":"max-russafa-restaurante-bar-valencia","name":"Max Russafa Restaurante & Bar","city":"Valencia","cat":"cafe"},{"slug":"may-cafe-alicante","name":"May Café","city":"Alicante","cat":"cafe"},{"slug":"mejora-hogar-reformas-murcia","name":"Mejora Hogar Reformas","city":"Murcia","cat":"reformas"},{"slug":"mi-amore-restaurante-valencia","name":"Mi amore - Restaurante","city":"Valencia","cat":"cafe"},{"slug":"mia-coffee-malaga","name":"Mia Coffee","city":"Málaga","cat":"cafe"},{"slug":"mo-specialty-coffee-alicante","name":"MO Specialty Coffee","city":"Alicante","cat":"cafe"},{"slug":"navel-brunch-coffee-valencia","name":"Navel Brunch & Coffee","city":"Valencia","cat":"cafe"},{"slug":"nomad-alicante-alicante","name":"NOMAD Alicante","city":"Alicante","cat":"cafe"},{"slug":"obi-cafeteria-malaga","name":"OBI Cafeteria","city":"Málaga","cat":"cafe"},{"slug":"piccadilly-coffee-murcia","name":"Piccadilly Coffee","city":"Murcia","cat":"cafe"},{"slug":"pura-vida-cafe-bar-malaga","name":"Pura Vida café Bar","city":"Málaga","cat":"cafe"},{"slug":"radici-osteria-italiana-malaga","name":"Radici Osteria Italiana","city":"Málaga","cat":"cafe"},{"slug":"raices-cafe-de-especialidad-valencia","name":"Raices - Café de especialidad","city":"Valencia","cat":"cafe"},{"slug":"restaurante-la-catedral-alicante-alicante","name":"Restaurante La catedral Alicante","city":"Alicante","cat":"cafe"},{"slug":"restaurante-la-marisma-malaga","name":"Restaurante La Marisma","city":"Málaga","cat":"cafe"},{"slug":"rincon-33-valencia","name":"Rincón 33","city":"Valencia","cat":"cafe"},{"slug":"rou-mate-cafe-bar-malaga","name":"ROU mate café bar","city":"Málaga","cat":"cafe"},{"slug":"sweet-dreams-murcia","name":"Sweet dreams","city":"Murcia","cat":"cafe"},{"slug":"taberna-deskaro-malaga","name":"Taberna Deskaro","city":"Málaga","cat":"cafe"},{"slug":"tamaras-cafeteria-valencia","name":"Tamara&#x27;s Cafeteria","city":"Valencia","cat":"cafe"},{"slug":"terraza-de-pedro-murcia","name":"Terraza de Pedro","city":"Murcia","cat":"cafe"},{"slug":"tomasiento-huelin-malaga","name":"Tomasiento huelin","city":"Málaga","cat":"cafe"},{"slug":"uncafe-valencia","name":"Uncafe","city":"Valencia","cat":"cafe"}];
+
+    const I18N = {
+      pt: {
+        page_title: "Toca do Coelho — Catálogo de Demonstrações ao Vivo",
+        brand: "Toca do Coelho",
+        subbrand: "Catálogo de Demos",
+        back_portfolio: "← Portfólio",
+        notice_pill: "Demonstrações Interativas ao Vivo",
+        hero_title: "Explore <span class=\"brand-grad\">53+ sites de demonstração</span>",
+        hero_desc: "Todos os exemplos abaixo são demonstrações navegáveis criadas pela agência para ilustrar fluxos de orçamento, agendamento, cardápio e reservas. Todo o conteúdo pode ser personalizado para a sua marca.",
+        cta_featured: "Ver 4 destaques",
+        cta_all: "Navegar nas 53 demos",
+        cta_quote: "Pedir orçamento",
+        feat_kicker: "Exemplos por finalidade",
+        feat_title: "Modelos em destaque",
+        feat_hint: "Reformas • Barbearia • Restaurante • EUA",
+        cat_kicker: "Acervo completo",
+        cat_title: "53 demonstrações individuais",
+        search_ph: "Buscar por nome ou cidade...",
+        open_demo: "Abrir demo",
+        want_site: "Quero um site assim",
+        demo_badge: "Demonstração",
+        all: "Todas",
+        cat_reformas: "Reformas",
+        cat_barbearia: "Barbearias",
+        cat_cafe: "Cafés & Restaurantes",
+        empty: "Nenhuma demonstração encontrada para esses filtros.",
+        footer_note: "Todas as páginas listadas são demonstrações interativas."
+      },
+      es: {
+        page_title: "La Madriguera — Catálogo de Demos en Vivo",
+        brand: "La Madriguera",
+        subbrand: "Catálogo de Demos",
+        back_portfolio: "← Portafolio",
+        notice_pill: "Demostraciones Interactivas en Vivo",
+        hero_title: "Explora <span class=\"brand-grad\">53+ webs de demostración</span>",
+        hero_desc: "Todos los ejemplos son demostraciones navegables creadas por la agencia para mostrar flujos de presupuesto, citas, carta y reservas. Todo se personaliza para tu negocio.",
+        cta_featured: "Ver 4 destacados",
+        cta_all: "Explorar las 53 demos",
+        cta_quote: "Pedir presupuesto",
+        feat_kicker: "Ejemplos por finalidad",
+        feat_title: "Modelos destacados",
+        feat_hint: "Reformas • Barbería • Restaurante • EE.UU.",
+        cat_kicker: "Archivo completo",
+        cat_title: "53 demostraciones individuales",
+        search_ph: "Buscar por nombre o ciudad...",
+        open_demo: "Abrir demo",
+        want_site: "Quiero una web así",
+        demo_badge: "Demostración",
+        all: "Todas",
+        cat_reformas: "Reformas",
+        cat_barbearia: "Barberías",
+        cat_cafe: "Cafés y Restaurantes",
+        empty: "No se encontraron demostraciones con estos filtros.",
+        footer_note: "Todas las páginas listadas son demostraciones interactivas."
+      },
+      en: {
+        page_title: "The Rabbit Hole — Live Demos Catalog",
+        brand: "The Rabbit Hole",
+        subbrand: "Live Demo Hub",
+        back_portfolio: "← Portfolio",
+        notice_pill: "Interactive Live Demonstrations",
+        hero_title: "Explore <span class=\"brand-grad\">53+ live demo websites</span>",
+        hero_desc: "Every site below is a navigable demonstration built by the agency to showcase quote requests, booking flows, menus, and reservations. All content can be customized for your business.",
+        cta_featured: "See 4 highlights",
+        cta_all: "Browse 53 demos",
+        cta_quote: "Request a quote",
+        feat_kicker: "Examples by purpose",
+        feat_title: "Featured templates",
+        feat_hint: "Remodeling • Barbershop • Restaurant • US",
+        cat_kicker: "Full catalog",
+        cat_title: "53 individual demonstrations",
+        search_ph: "Search by name or city...",
+        open_demo: "Open demo",
+        want_site: "I want a site like this",
+        demo_badge: "Demo",
+        all: "All",
+        cat_reformas: "Remodeling",
+        cat_barbearia: "Barbershops",
+        cat_cafe: "Cafes & Restaurants",
+        empty: "No demos found matching these filters.",
+        footer_note: "All listed pages are interactive demonstration websites."
+      }
+    };
+
+    const FEATURED = [
+      {
+        id: "reformas",
+        url: "https://reformas-levante-murcia.vercel.app/",
+        price: { pt: "A partir de € 350", es: "Desde 350 €", en: "From $349" },
+        title: { pt: "Reformas — Pedido de Orçamento", es: "Reformas — Presupuesto", en: "Remodeling — Quote Flow" },
+        desc: {
+          pt: "Calculadora orientativa e formulário direto para gerar pedidos de orçamento.",
+          es: "Calculadora orientativa y formulario directo para generar presupuestos.",
+          en: "Interactive estimate preview and direct quote request flow."
+        },
+        badge: { pt: "Demonstração • Orçamento", es: "Demostración • Presupuesto", en: "Demo • Quote Request" }
+      },
+      {
+        id: "barbearia",
+        url: "https://barberia-oficio-murcia.vercel.app/",
+        price: { pt: "A partir de € 390", es: "Desde 390 €", en: "From $390" },
+        title: { pt: "Barbearia — Agendamento", es: "Barbería — Citas y Reservas", en: "Barbershop — Booking" },
+        desc: {
+          pt: "Lista de serviços, preços e fluxo claro para agendamento no celular.",
+          es: "Servicios, tarifas y flujo ágil para reservar cita desde el móvil.",
+          en: "Service menu, pricing, and mobile-first appointment booking."
+        },
+        badge: { pt: "Demonstração • Agenda", es: "Demostración • Citas", en: "Demo • Booking" }
+      },
+      {
+        id: "restaurante",
+        url: "https://taberna-la-almazara-madrid.vercel.app/",
+        price: { pt: "A partir de € 290", es: "Desde 290 €", en: "From $290" },
+        title: { pt: "Restaurante — Cardápio & Reservas", es: "Restaurante — Carta y Reservas", en: "Restaurant — Menu & Booking" },
+        desc: {
+          pt: "Cardápio digital navegável com reserva de mesas otimizada para celular.",
+          es: "Carta digital navegable con reserva de mesas optimizada para móvil.",
+          en: "Digital menu layout with mobile-ready table reservation flow."
+        },
+        badge: { pt: "Demonstração • Cardápio", es: "Demostración • Carta", en: "Demo • Menu" }
+      },
+      {
+        id: "us-remodeling",
+        url: "./us-home-remodeling/",
+        price: { pt: "A partir de US$ 349", es: "Desde US$ 349", en: "From $349" },
+        title: { pt: "Home Remodeling (EUA • EN)", es: "Home Remodeling (EE.UU. • EN)", en: "Home Remodeling (US • EN)" },
+        desc: {
+          pt: "Modelo americano em inglês com Call/SMS, regiões atendidas e Free Estimate.",
+          es: "Modelo en inglés para EE.UU. con Call/SMS, zonas y Free Estimate.",
+          en: "US English remodeling demo with Call/SMS, service areas, and Free Estimate."
+        },
+        badge: { pt: "Demonstração • EUA (EN)", es: "Demostración • EE.UU. (EN)", en: "Demo • US (EN)" }
+      }
+    ];
+
+    let state = { lang: "pt", cat: "all", city: "all", q: "" };
+
+    function detectLang() {
+      const p = new URLSearchParams(window.location.search).get("lang");
+      if (p === "pt" || p === "es" || p === "en") return p;
+      const nav = (navigator.language || "pt").toLowerCase().slice(0, 2);
+      if (nav === "es") return "es";
+      if (nav === "en") return "en";
+      return "pt";
+    }
+    state.lang = detectLang();
+
+    function waQuoteUrl(title, price) {
+      const msg = state.lang === "en"
+        ? "Hi! I saw the demo \"" + title + "\" (" + price + ") at The Rabbit Hole and would like a site like this."
+        : state.lang === "es"
+          ? "¡Hola! Vi la demo \"" + title + "\" (" + price + ") en La Madriguera y quiero una web así."
+          : "Olá! Vi a demo \"" + title + "\" (" + price + ") na Toca do Coelho e quero um site assim.";
+      return "https://wa.me/5511978883774?text=" + encodeURIComponent(msg);
+    }
+
+    function catLabel(cat) {
+      const t = I18N[state.lang];
+      if (cat === "reformas") return t.cat_reformas;
+      if (cat === "barbearia") return t.cat_barbearia;
+      return t.cat_cafe;
+    }
+
+    function renderFeatured() {
+      const t = I18N[state.lang];
+      const l = state.lang;
+      document.getElementById("featured-grid").innerHTML = FEATURED.map(f => `
+        <article class="card-glass rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[10px] font-mono-code uppercase font-semibold">${f.badge[l]}</span>
+            <h3 class="font-display text-lg font-bold text-white leading-snug">${f.title[l]}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${f.desc[l]}</p>
+            <p class="text-sm font-mono-code font-bold text-cyan-400 pt-1">${f.price[l]}</p>
+          </div>
+          <div class="flex flex-col gap-2 pt-2 border-t border-white/10">
+            <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs flex items-center justify-center transition">${t.open_demo} ↗</a>
+            <a href="${waQuoteUrl(f.title[l], f.price[l])}" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-4 rounded-xl border border-white/20 hover:border-fuchsia-400/60 text-white font-semibold text-xs flex items-center justify-center transition">${t.want_site}</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderFilters() {
+      const t = I18N[state.lang];
+      const cats = [
+        { k: "all", l: t.all },
+        { k: "reformas", l: t.cat_reformas },
+        { k: "barbearia", l: t.cat_barbearia },
+        { k: "cafe", l: t.cat_cafe }
+      ];
+      document.getElementById("cat-filters").innerHTML = cats.map(c => `
+        <button type="button" data-cat="${c.k}" class="px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/50 transition ${state.cat === c.k ? "pill-active" : ""}">${c.l}</button>
+      `).join("");
+
+      const cities = ["all", "Murcia", "Alicante", "Valencia", "Málaga"];
+      document.getElementById("city-filters").innerHTML = cities.map(city => `
+        <button type="button" data-city="${city}" class="px-3 py-1.5 rounded-full text-[11px] font-mono-code border border-white/15 bg-white/5 text-slate-300 hover:border-fuchsia-400/50 transition ${state.city === city ? "pill-active" : ""}">${city === "all" ? t.all : city}</button>
+      `).join("");
+    }
+
+    function renderDemos() {
+      const t = I18N[state.lang];
+      const q = state.q.trim().toLowerCase();
+      const filtered = DEMOS.filter(d => {
+        if (state.cat !== "all" && d.cat !== state.cat) return false;
+        if (state.city !== "all" && d.city !== state.city) return false;
+        if (q && !(d.name.toLowerCase().includes(q) || d.city.toLowerCase().includes(q) || d.slug.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById("result-count").textContent = "(" + filtered.length + ")";
+      const grid = document.getElementById("demos-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slate-400 border border-white/10 rounded-2xl">${t.empty}</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(d => `
+        <article class="card-glass rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[10px] font-mono-code uppercase">${t.demo_badge}</span>
+              <span class="text-[11px] font-mono-code text-slate-400">${d.city}</span>
+            </div>
+            <h3 class="text-sm font-bold text-white leading-snug">${d.name}</h3>
+            <p class="text-[11px] text-cyan-300/90 font-mono-code">${catLabel(d.cat)}</p>
+          </div>
+          <a href="./${d.slug}/" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-3.5 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-slate-950 text-white text-xs font-semibold flex items-center justify-center transition">${t.open_demo} ↗</a>
+        </article>
+      `).join("");
+    }
+
+    function applyLang() {
+      const t = I18N[state.lang];
+      document.title = t.page_title;
+      document.documentElement.lang = state.lang === "pt" ? "pt-BR" : (state.lang === "es" ? "es-ES" : "en-US");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (t[k]) el.innerHTML = t[k];
+      });
+      document.getElementById("search-input").placeholder = t.search_ph;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+      renderFeatured();
+      renderFilters();
+      renderDemos();
+    }
+
+    document.addEventListener("click", e => {
+      const lb = e.target.closest("[data-lang]");
+      if (lb) { state.lang = lb.dataset.lang; applyLang(); return; }
+      const cb = e.target.closest("[data-cat]");
+      if (cb) { state.cat = cb.dataset.cat; renderFilters(); renderDemos(); return; }
+      const ctb = e.target.closest("[data-city]");
+      if (ctb) { state.city = ctb.dataset.city; renderFilters(); renderDemos(); return; }
+    });
+    document.getElementById("search-input").addEventListener("input", e => { state.q = e.target.value; renderDemos(); });
+
+    applyLang();
+  </script>
+</body>
+</html>

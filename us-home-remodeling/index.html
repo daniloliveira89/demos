@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en-US" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunbelt Craft Remodeling | Kitchen, Bath &amp; Full Home Remodeling — Orlando, FL (Demo)</title>
+  <meta name="description" content="Demonstration website for a residential remodeling company in Orlando &amp; Central Florida. Explore services, service areas, and request a free estimate." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0D1014" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              950: '#0D1014',
+              900: '#141920',
+              800: '#1E252F',
+              600: '#4B5563',
+              500: '#64748B'
+            },
+            stonewall: {
+              50: '#F6F7F5',
+              100: '#ECEEEB',
+              200: '#D8DDD7'
+            },
+            cobalt: {
+              700: '#1E40AF',
+              600: '#1D4ED8',
+              500: '#2563EB',
+              400: '#60A5FA'
+            }
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #F6F7F5;
+      --bg-ink: #0D1014;
+      --accent: #2563EB;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: #141920;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .btn-lift {
+      transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .btn-lift:hover { transform: translateY(-2px); }
+    .btn-lift:active { transform: scale(0.98); }
+  </style>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+  <!-- DEMO NOTICE BANNER -->
+  <div class="bg-amber-400 text-slate-950 text-xs sm:text-[13px] font-semibold py-2.5 px-4 text-center border-b border-amber-500/40">
+    DEMO SITE — Sample layout for a US home remodeling business using fictitious name, phone, email, and project estimates.
+    <a href="https://portfolio-danilo-oliveira.vercel.app/#featured-demos" class="underline font-bold ml-1 hover:text-slate-800">Back to The Rabbit Hole</a>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-ink-950/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-cobalt-500 text-white font-display font-bold text-sm flex items-center justify-center shadow-lg">SC</span>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-sm sm:text-base tracking-tight">Sunbelt Craft</span>
+          <span class="block text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider">Remodeling • Orlando, FL</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#areas" class="hover:text-white transition">Service Areas</a>
+        <a href="#estimate" class="hover:text-white transition">Estimate Calculator</a>
+        <a href="#quote-form" class="hover:text-white transition">Free Quote</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="sms:+14075550194" class="hidden sm:inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-xs font-semibold transition">
+          Text Quote
+        </a>
+        <a href="tel:+14075550194" class="btn-lift inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-cobalt-500 hover:bg-cobalt-600 text-white text-xs font-bold shadow-md">
+          Call (407) 555-0194
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative bg-ink-950 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_75%_30%,rgba(37,99,235,0.22),transparent_70%)] pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-22 lg:py-24 grid lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-slate-200 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Orlando &amp; Central Florida</span>
+          <span class="text-white/30">•</span>
+          <span>Fictitious Demo Brand</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.06]">
+          Modern kitchens, baths &amp; full home remodeling built around your budget.
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+          From single-room updates to complete interior renovations, get a clear project timeline and a fast, no-obligation written estimate in under 60 seconds.
+        </p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+          <a href="#quote-form" class="btn-lift inline-flex items-center justify-center min-h-[48px] px-7 rounded-xl bg-cobalt-500 hover:bg-cobalt-600 text-white font-bold text-sm shadow-lg shadow-cobalt-500/25">
+            Get a Free Estimate
+          </a>
+          <a href="tel:+14075550194" class="btn-lift inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm">
+            Call (407) 555-0194
+          </a>
+          <a href="sms:+14075550194?body=Hi%20Sunbelt%20Craft%2C%20I%27d%20like%20a%20free%20remodeling%20estimate." class="btn-lift inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl border border-cobalt-400/40 text-cobalt-400 hover:bg-cobalt-500/10 font-semibold text-sm">
+            Text for Quick Quote
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs text-slate-300">
+          <span>✓ Written scope &amp; timeline</span>
+          <span>✓ Clean jobsite workflow</span>
+          <span>✓ Flexible scheduling</span>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl overflow-hidden bg-ink-900 border border-white/15 shadow-2xl">
+          <div class="aspect-[4/3] relative bg-slate-800">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+              alt="Modern remodeled kitchen and living room interior (stock photo for demo)"
+              class="w-full h-full object-cover"
+              loading="eager"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-cobalt-400 font-semibold">Sample Project Ranges</p>
+                <p class="font-display font-bold text-lg text-white">Central FL Remodeling</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-bold uppercase">Demo</span>
+            </div>
+          </div>
+          <div class="p-5 divide-y divide-white/10 text-sm">
+            <div class="flex items-center justify-between py-2.5">
+              <span class="text-slate-300">Interior Painting</span>
+              <span class="font-semibold tabular text-white">From $2,400</span>
+            </div>
+            <div class="flex items-center justify-between py-2.5">
+              <span class="text-slate-300">Bathroom Renovation</span>
+              <span class="font-semibold tabular text-white">From $7,500</span>
+            </div>
+            <div class="flex items-center justify-between py-2.5">
+              <span class="text-slate-300">Kitchen Remodeling</span>
+              <span class="font-semibold tabular text-white">From $14,000</span>
+            </div>
+            <div class="flex items-center justify-between pt-2.5">
+              <span class="text-slate-300">Full Home Remodel</span>
+              <span class="font-semibold tabular text-white">Custom Quote</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-16 sm:py-20 bg-stonewall-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10 sm:mb-12">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-600 mb-2">Core Services</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink-950">Craftsmanship tailored to every room.</h2>
+        <p class="mt-3 text-ink-600 text-sm sm:text-base leading-relaxed">
+          Clear estimates, itemized materials, and reliable communication from initial walkthrough to final inspection.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-6 border border-stonewall-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-xl bg-cobalt-500/10 text-cobalt-600 font-display font-bold items-center justify-center mb-4">01</span>
+            <h3 class="font-display text-xl font-bold text-ink-950 mb-2">Kitchen Remodeling</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">Cabinet refreshes, quartz countertops, tile backsplashes, lighting upgrades, and open-concept layout adjustments.</p>
+          </div>
+          <p class="mt-5 pt-4 border-t border-stonewall-100 text-xs font-semibold text-ink-500 tabular">Typical demo range: $14,000 – $38,000</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-stonewall-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-xl bg-cobalt-500/10 text-cobalt-600 font-display font-bold items-center justify-center mb-4">02</span>
+            <h3 class="font-display text-xl font-bold text-ink-950 mb-2">Bathroom Renovation</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">Walk-in tiled showers, glass enclosures, double vanities, waterproofing, fixtures, and updated ventilation.</p>
+          </div>
+          <p class="mt-5 pt-4 border-t border-stonewall-100 text-xs font-semibold text-ink-500 tabular">Typical demo range: $7,500 – $22,000</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-stonewall-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-xl bg-cobalt-500/10 text-cobalt-600 font-display font-bold items-center justify-center mb-4">03</span>
+            <h3 class="font-display text-xl font-bold text-ink-950 mb-2">Full Home Remodel</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">Coordinated whole-home interior updates including kitchens, baths, flooring, trim, doors, and paint under one schedule.</p>
+          </div>
+          <p class="mt-5 pt-4 border-t border-stonewall-100 text-xs font-semibold text-ink-500 tabular">Typical demo range: $35,000+</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-stonewall-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-xl bg-cobalt-500/10 text-cobalt-600 font-display font-bold items-center justify-center mb-4">04</span>
+            <h3 class="font-display text-xl font-bold text-ink-950 mb-2">Flooring &amp; Drywall</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">Luxury vinyl plank (LVP), porcelain tile, baseboards, drywall repair, skim coating, and smooth ceiling finishes.</p>
+          </div>
+          <p class="mt-5 pt-4 border-t border-stonewall-100 text-xs font-semibold text-ink-500 tabular">Typical demo range: $3,200 – $12,000</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 border border-stonewall-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-xl bg-cobalt-500/10 text-cobalt-600 font-display font-bold items-center justify-center mb-4">05</span>
+            <h3 class="font-display text-xl font-bold text-ink-950 mb-2">Interior Painting</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">Full surface prep, caulking, primer, and clean two-coat application for walls, ceilings, cabinets, and trim.</p>
+          </div>
+          <p class="mt-5 pt-4 border-t border-stonewall-100 text-xs font-semibold text-ink-500 tabular">Typical demo range: $2,400 – $8,500</p>
+        </article>
+
+        <article class="bg-ink-950 text-white rounded-2xl p-6 border border-ink-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-flex px-2.5 py-1 rounded-lg bg-cobalt-500/20 text-cobalt-400 text-[11px] font-bold uppercase mb-4">Fast Turnaround</span>
+            <h3 class="font-display text-xl font-bold mb-2">Need a custom scope?</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Tell us your goals, zip code, and target timeline. We’ll prepare an itemized sample estimate tailored to your space.</p>
+          </div>
+          <a href="#quote-form" class="mt-5 inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-cobalt-500 hover:bg-cobalt-600 text-white text-xs font-bold transition">
+            Request Free Estimate →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREAS -->
+  <section id="areas" class="py-16 bg-white border-y border-stonewall-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 space-y-3">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-600">Service Areas</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink-950">Serving Orlando &amp; Central Florida</h2>
+        <p class="text-sm sm:text-base text-ink-600 leading-relaxed">
+          On-site walkthroughs available across Orange, Osceola, and Seminole counties. (Example coverage list for demonstration purposes.)
+        </p>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-stonewall-50 border border-stonewall-200 px-4 py-3.5 text-sm font-semibold text-ink-900">Orlando <span class="block text-[11px] font-normal text-ink-500">Downtown &amp; Metro</span></div>
+        <div class="rounded-xl bg-stonewall-50 border border-stonewall-200 px-4 py-3.5 text-sm font-semibold text-ink-900">Winter Park <span class="block text-[11px] font-normal text-ink-500">Orange County</span></div>
+        <div class="rounded-xl bg-stonewall-50 border border-stonewall-200 px-4 py-3.5 text-sm font-semibold text-ink-900">Lake Nona <span class="block text-[11px] font-normal text-ink-500">Southeast Orlando</span></div>
+        <div class="rounded-xl bg-stonewall-50 border border-stonewall-200 px-4 py-3.5 text-sm font-semibold text-ink-900">Kissimmee <span class="block text-[11px] font-normal text-ink-500">Osceola County</span></div>
+        <div class="rounded-xl bg-stonewall-50 border border-stonewall-200 px-4 py-3.5 text-sm font-semibold text-ink-900">Altamonte Springs <span class="block text-[11px] font-normal text-ink-500">Seminole County</span></div>
+        <div class="rounded-xl bg-stonewall-50 border border-stonewall-200 px-4 py-3.5 text-sm font-semibold text-ink-900">Dr. Phillips <span class="block text-[11px] font-normal text-ink-500">Southwest Orlando</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ESTIMATE CALCULATOR -->
+  <section id="estimate" class="py-16 sm:py-20 bg-stonewall-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-600 mb-2">Interactive Estimator</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink-950">Preview your remodeling ballpark</h2>
+        <p class="mt-3 text-sm sm:text-base text-ink-600">Select project type, approximate square footage, and finish level to see an illustrative USD range (demo only).</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-stonewall-200 shadow-sm space-y-6">
+          <div>
+            <label for="calc-type" class="block text-xs font-bold uppercase tracking-wider text-ink-600 mb-2">Project Type</label>
+            <select id="calc-type" class="w-full min-h-[46px] px-4 rounded-xl border border-stonewall-200 bg-stonewall-50 text-sm font-medium text-ink-950 focus:outline-none focus:ring-2 focus:ring-cobalt-500">
+              <option value="kitchen">Kitchen Remodeling</option>
+              <option value="bath">Bathroom Renovation</option>
+              <option value="full">Full Home Remodel</option>
+              <option value="flooring">Flooring &amp; Drywall</option>
+              <option value="paint">Interior Painting</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="calc-sqft" class="text-xs font-bold uppercase tracking-wider text-ink-600">Approximate Area</label>
+              <span id="calc-sqft-val" class="text-sm font-bold text-cobalt-600 tabular">350 sq ft</span>
+            </div>
+            <input id="calc-sqft" type="range" min="100" max="2500" step="50" value="350" class="w-full accent-cobalt-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-ink-500 mt-1 tabular">
+              <span>100 sq ft</span>
+              <span>1,250 sq ft</span>
+              <span>2,500 sq ft</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-ink-600 mb-2">Finish Level</span>
+            <div class="grid grid-cols-3 gap-2.5" id="calc-tier-group">
+              <button type="button" data-tier="1" class="tier-btn min-h-[44px] px-3 rounded-xl border border-stonewall-200 bg-stonewall-50 text-xs sm:text-sm font-semibold text-ink-800 transition">Standard</button>
+              <button type="button" data-tier="1.35" class="tier-btn active min-h-[44px] px-3 rounded-xl border border-cobalt-600 bg-cobalt-600 text-xs sm:text-sm font-bold text-white transition">Mid-Range</button>
+              <button type="button" data-tier="1.75" class="tier-btn min-h-[44px] px-3 rounded-xl border border-stonewall-200 bg-stonewall-50 text-xs sm:text-sm font-semibold text-ink-800 transition">Custom</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-ink-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-400">Illustrative Estimate (USD)</p>
+            <p id="calc-output" class="font-display text-4xl sm:text-5xl font-bold mt-4 tabular">$18,900 – $23,100</p>
+            <p id="calc-summary" class="text-sm text-slate-300 mt-3 leading-relaxed">Kitchen Remodeling • 350 sq ft • Mid-Range finish</p>
+            <p class="text-[11px] text-slate-400 mt-4 leading-relaxed border-t border-white/10 pt-4">
+              * Sample calculation for demo purposes only. Final pricing depends on site conditions, permits, and selected materials.
+            </p>
+          </div>
+          <div class="mt-6 space-y-2.5">
+            <button type="button" id="btn-use-estimate" class="btn-lift w-full min-h-[46px] px-5 rounded-xl bg-cobalt-500 hover:bg-cobalt-600 text-white text-sm font-bold">
+              Send This Estimate to Form ↓
+            </button>
+            <a id="calc-sms-link" href="sms:+14075550194" class="btn-lift w-full min-h-[44px] px-5 rounded-xl border border-white/20 hover:bg-white/10 text-white text-xs font-semibold flex items-center justify-center">
+              Text Estimate Summary
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE ESTIMATE FORM -->
+  <section id="quote-form" class="py-16 sm:py-20 bg-white border-t border-stonewall-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-cobalt-600 mb-2">Free Estimate</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink-950">Request your walkthrough</h2>
+        <p class="mt-2.5 text-sm sm:text-base text-ink-600">Simulated form for demonstration — no data is sent to a server.</p>
+      </div>
+
+      <form id="demo-quote-form" class="bg-stonewall-50 rounded-3xl p-6 sm:p-8 border border-stonewall-200 space-y-5">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="q-name" class="block text-xs font-bold uppercase tracking-wider text-ink-600 mb-1.5">Full Name</label>
+            <input id="q-name" type="text" required placeholder="e.g. Jordan Taylor" class="w-full min-h-[46px] px-4 rounded-xl bg-white border border-stonewall-200 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-500" />
+          </div>
+          <div>
+            <label for="q-phone" class="block text-xs font-bold uppercase tracking-wider text-ink-600 mb-1.5">Phone Number</label>
+            <input id="q-phone" type="tel" required placeholder="(407) 555-0123" class="w-full min-h-[46px] px-4 rounded-xl bg-white border border-stonewall-200 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-500" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="q-email" class="block text-xs font-bold uppercase tracking-wider text-ink-600 mb-1.5">Email Address</label>
+            <input id="q-email" type="email" required placeholder="you@example.com" class="w-full min-h-[46px] px-4 rounded-xl bg-white border border-stonewall-200 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-500" />
+          </div>
+          <div>
+            <label for="q-area" class="block text-xs font-bold uppercase tracking-wider text-ink-600 mb-1.5">City / Service Area</label>
+            <select id="q-area" class="w-full min-h-[46px] px-4 rounded-xl bg-white border border-stonewall-200 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-500">
+              <option>Orlando</option>
+              <option>Winter Park</option>
+              <option>Lake Nona</option>
+              <option>Kissimmee</option>
+              <option>Altamonte Springs</option>
+              <option>Dr. Phillips / Other Central FL</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="q-details" class="block text-xs font-bold uppercase tracking-wider text-ink-600 mb-1.5">Project Details</label>
+          <textarea id="q-details" rows="4" required placeholder="Tell us about your remodeling project, approximate size, and ideal start date..." class="w-full p-4 rounded-xl bg-white border border-stonewall-200 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-500"></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          <button type="submit" class="btn-lift min-h-[48px] px-8 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-bold shadow-md">
+            Submit Demo Quote Request
+          </button>
+          <a href="mailto:estimates@sunbeltcraft-demo.example?subject=Free%20Remodeling%20Estimate" class="min-h-[48px] px-6 rounded-xl border border-stonewall-200 bg-white hover:bg-stonewall-100 text-ink-800 text-xs font-semibold flex items-center justify-center">
+            estimates@sunbeltcraft-demo.example
+          </a>
+        </div>
+
+        <div id="q-feedback" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink-950 text-slate-400 py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-white text-sm">Sunbelt Craft Remodeling <span class="text-amber-400 font-sans font-semibold text-[11px]">(Demo)</span></p>
+        <p class="mt-1">Fictitious demonstration website • Orlando, FL • (407) 555-0194</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="https://portfolio-danilo-oliveira.vercel.app/" class="text-cobalt-400 hover:underline font-semibold">Built by The Rabbit Hole</a>
+        <a href="https://daniloliveira89.github.io/demos/" class="hover:text-white transition">All Live Demos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE BAR -->
+  <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-ink-950/95 backdrop-blur-md border-t border-white/15 px-3 py-2.5 grid grid-cols-3 gap-2">
+    <a href="tel:+14075550194" class="min-h-[42px] rounded-xl bg-white/10 text-white text-xs font-semibold flex items-center justify-center">Call</a>
+    <a href="sms:+14075550194" class="min-h-[42px] rounded-xl bg-white/10 text-white text-xs font-semibold flex items-center justify-center">Text</a>
+    <a href="#quote-form" class="min-h-[42px] rounded-xl bg-cobalt-500 text-white text-xs font-bold flex items-center justify-center">Estimate</a>
+  </div>
+
+  <script>
+    const BASE_RATES = {
+      kitchen: { label: 'Kitchen Remodeling', rate: 45, min: 14000 },
+      bath: { label: 'Bathroom Renovation', rate: 42, min: 7500 },
+      full: { label: 'Full Home Remodel', rate: 55, min: 35000 },
+      flooring: { label: 'Flooring & Drywall', rate: 10, min: 3200 },
+      paint: { label: 'Interior Painting', rate: 6, min: 2400 }
+    };
+
+    const TIER_LABELS = { '1': 'Standard', '1.35': 'Mid-Range', '1.75': 'Custom' };
+
+    let currentTier = 1.35;
+    let currentSummary = '';
+
+    const elType = document.getElementById('calc-type');
+    const elSqft = document.getElementById('calc-sqft');
+    const elSqftVal = document.getElementById('calc-sqft-val');
+    const elOut = document.getElementById('calc-output');
+    const elSummary = document.getElementById('calc-summary');
+    const elSms = document.getElementById('calc-sms-link');
+
+    function formatUsd(num) {
+      return '$' + (Math.round(num / 100) * 100).toLocaleString('en-US');
+    }
+
+    function updateEstimate() {
+      const key = elType.value;
+      const cfg = BASE_RATES[key];
+      const sqft = Number(elSqft.value);
+      elSqftVal.textContent = sqft.toLocaleString('en-US') + ' sq ft';
+
+      const raw = Math.max(cfg.min, sqft * cfg.rate) * currentTier;
+      const low = Math.round((raw * 0.9) / 100) * 100;
+      const high = Math.round((raw * 1.1) / 100) * 100;
+      const tierName = TIER_LABELS[String(currentTier)] || 'Mid-Range';
+
+      const rangeText = `$${low.toLocaleString('en-US')} – $${high.toLocaleString('en-US')}`;
+      elOut.textContent = rangeText;
+      currentSummary = `${cfg.label} • ${sqft.toLocaleString('en-US')} sq ft • ${tierName} finish • Ballpark: ${rangeText}`;
+      elSummary.textContent = `${cfg.label} • ${sqft.toLocaleString('en-US')} sq ft • ${tierName} finish`;
+      elSms.href = `sms:+14075550194?body=${encodeURIComponent('Hi Sunbelt Craft! Demo estimate: ' + currentSummary)}`;
+    }
+
+    elType.addEventListener('change', updateEstimate);
+    elSqft.addEventListener('input', updateEstimate);
+
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach(b => {
+          b.className = 'tier-btn min-h-[44px] px-3 rounded-xl border border-stonewall-200 bg-stonewall-50 text-xs sm:text-sm font-semibold text-ink-800 transition';
+        });
+        btn.className = 'tier-btn active min-h-[44px] px-3 rounded-xl border border-cobalt-600 bg-cobalt-600 text-xs sm:text-sm font-bold text-white transition';
+        currentTier = Number(btn.dataset.tier);
+        updateEstimate();
+      });
+    });
+
+    document.getElementById('btn-use-estimate').addEventListener('click', () => {
+      const details = document.getElementById('q-details');
+      details.value = `I'd like a free estimate based on:\n${currentSummary}\nPreferred start window: `;
+      document.getElementById('quote-form').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('q-name').focus(), 400);
+    });
+
+    document.getElementById('demo-quote-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('q-name').value.trim();
+      const area = document.getElementById('q-area').value;
+      const details = document.getElementById('q-details').value.trim();
+      const fb = document.getElementById('q-feedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>Demo request received!</strong> Thanks, ${name}. In a live client site, your ${area} estimate request would be emailed and texted to the owner immediately.<br><span class="text-xs text-emerald-800 mt-1 inline-block">Summary: ${details.slice(0, 140)}</span>`;
+    });
+
+    updateEstimate();
+  </script>
+</body>
+</html>
