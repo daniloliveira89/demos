@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RA Ar Condicionado — Instalação e manutenção de ar-condicionado em Cuiabá, MT (demonstração)</title>
-  <meta name="description" content="Demonstração de site para a RA Ar Condicionado, em Cuiabá, MT: instalação, manutenção preventiva, limpeza e higienização de ar-condicionado, com pedido de orçamento pelo WhatsApp. Serviços, fotos e textos ilustrativos.">
+  <title>RA Ar Condicionado | Climatização em Cuiabá, MT</title>
+  <meta name="description" content="Demonstração de site para a RA Ar Condicionado em Cuiabá, MT. Instalação, higienização, manutenção e conserto de ar-condicionado com orçamento rápido pelo WhatsApp.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0B1B26">
+  <meta name="geo.region" content="BR-MT">
+  <meta name="geo.placename" content="Cuiabá">
+  <meta name="theme-color" content="#0B1A26">
+
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="RA Ar Condicionado — Cuiabá, MT (demonstração)">
-  <meta property="og:description" content="Demonstração de site: instalação e manutenção de ar-condicionado em Cuiabá, com orçamento pelo WhatsApp. Conteúdo ilustrativo.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1631545806609-24040d63f8c8?auto=format&fit=crop&w=1400&q=80">
+  <meta property="og:title" content="RA Ar Condicionado | Cuiabá, MT (Demonstração)">
+  <meta property="og:description" content="Prévia demonstrativa de página comercial com simulador de orçamento rápido direto para o WhatsApp da RA Ar Condicionado em Cuiabá.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1200&q=80">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -19,12 +22,28 @@
       theme: {
         extend: {
           colors: {
-            ink: { 950: '#0B1B26', 900: '#102A3A', 800: '#17384D', 600: '#47657A', 500: '#5E7C8F' },
-            frost: { 50: '#F2F7F9', 100: '#E4EEF2', 200: '#CFE0E8' },
-            ice: { 600: '#0369A1', 500: '#0284C7', 400: '#38BDF8', 300: '#7DD3FC' }
+            glacier: {
+              50: '#F4F7FA',
+              100: '#E8EFF6',
+              200: '#CFDCE8',
+              300: '#B0C5D8'
+            },
+            slateink: {
+              950: '#07111A',
+              900: '#0B1A26',
+              800: '#13283A',
+              600: '#3E5263',
+              500: '#55697A'
+            },
+            cool: {
+              700: '#0369A1',
+              600: '#0284C7',
+              500: '#0EA5E9',
+              100: '#E0F2FE'
+            }
           },
           fontFamily: {
-            display: ['Space Grotesk', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
             sans: ['Inter', 'sans-serif']
           }
         }
@@ -34,452 +53,695 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    :root { --bg-page: #F2F7F9; --bg-ink: #0B1B26; --accent: #0284C7; }
-    body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: #102A3A; }
-    h1, h2, .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; }
-    .tabular { font-variant-numeric: tabular-nums; }
-    .site-header { transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .site-header.scrolled { background-color: rgba(11, 27, 38, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .btn-primary { transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .btn-primary:hover { transform: translateY(-2px); }
-    .btn-primary:active { transform: scale(0.98); }
-    .card-lift { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .card-lift:hover { transform: translateY(-4px); }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .opt-btn { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease; }
-    .opt-btn:active { transform: scale(0.97); }
-    .opt-btn[aria-pressed="true"] { background-color: #0284C7; color: #fff; border-color: #0284C7; }
-    details.faq summary { list-style: none; cursor: pointer; }
-    details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary .faq-icon { transition: transform 200ms ease; }
-    details.faq[open] summary .faq-icon { transform: rotate(45deg); }
+    :root {
+      --bg-page: #F4F7FA;
+      --bg-surface: #FFFFFF;
+      --bg-ink: #0B1A26;
+      --text-primary: #0B1A26;
+      --text-muted: #435666;
+      --accent: #0284C7;
+      --accent-hover: #0369A1;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-header {
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(11, 26, 38, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 30px rgba(7, 17, 26, 0.18);
+    }
+
+    .btn-action {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .nav-link {
+      transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg-label {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-zoom {
+      transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .photo-zoom {
+      transform: scale(1.035);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    input[type="range"] {
+      accent-color: #0284C7;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .btn-primary, .card-lift, .opt-btn { transition: none; }
-      html { scroll-behavior: auto; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn-action,
+      .site-header,
+      .seg-label,
+      .photo-zoom {
+        transition: none;
+      }
+      .btn-action:hover,
+      .btn-action:active,
+      .group:hover .photo-zoom {
+        transform: none;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-ice-600 selection:text-white">
+<body class="antialiased selection:bg-cool-600 selection:text-white">
 
-  <!-- Aviso de demonstração -->
-  <div class="fixed top-0 inset-x-0 z-50 bg-amber-400 text-ink-950 text-center text-[13px] sm:text-sm font-semibold px-4 py-2">
-    Demonstração: página de exemplo para apresentação. Serviços, fotos e textos são ilustrativos e podem ser alterados ao gosto do cliente.
+  <!-- Faixa visível de aviso de demonstração -->
+  <div id="demo-banner" class="bg-slateink-950 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm">
+      <p class="text-white/90">
+        Prévia demonstrativa. Serviços, fotos e textos são exemplos e podem ser ajustados ao gosto do cliente.
+      </p>
+      <a href="#contato" class="text-sky-300 hover:text-sky-200 font-medium nav-link whitespace-nowrap">
+        Falar direto com a empresa
+      </a>
+    </div>
   </div>
 
-  <!-- Header -->
-  <header id="site-header" class="site-header fixed top-[37px] sm:top-[37px] inset-x-0 z-40">
+  <!-- Header borderless sobre o hero -->
+  <header id="site-header" class="site-header sticky top-0 z-40 w-full bg-slateink-900">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3">
-        <span class="font-display inline-flex items-center justify-center w-11 h-11 rounded-xl bg-ice-500 text-white font-bold text-lg">RA</span>
-        <span class="font-display text-lg sm:text-xl font-bold text-white tracking-tight leading-none">RA Ar Condicionado
-          <span class="block text-[11px] font-sans font-medium text-white/70 tracking-wide mt-1">CUIABÁ · MT</span>
+      <a href="#topo" class="flex items-center gap-3 shrink-0 group" aria-label="RA Ar Condicionado - Início">
+        <span class="w-10 h-10 rounded-lg bg-cool-600 text-white font-display font-extrabold text-base flex items-center justify-center tracking-tight">
+          RA
+        </span>
+        <span class="font-display text-lg sm:text-xl font-bold text-white tracking-tight whitespace-nowrap" data-config="nomeEmpresa">
+          RA Ar Condicionado
         </span>
       </a>
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/85">
-        <a href="#servicos" class="hover:text-white transition-colors duration-200">Serviços</a>
-        <a href="#orcamento" class="hover:text-white transition-colors duration-200">Orçamento</a>
-        <a href="#como-funciona" class="hover:text-white transition-colors duration-200">Como funciona</a>
-        <a href="#duvidas" class="hover:text-white transition-colors duration-200">Dúvidas</a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/85" aria-label="Navegação principal">
+        <a href="#orcamento" class="hover:text-white nav-link whitespace-nowrap">Orçamento</a>
+        <a href="#servicos" class="hover:text-white nav-link whitespace-nowrap">Serviços</a>
+        <a href="#avaliacoes" class="hover:text-white nav-link whitespace-nowrap">Avaliações</a>
+        <a href="#contato" class="hover:text-white nav-link whitespace-nowrap">Contato</a>
       </nav>
-      <a href="#orcamento" class="btn-primary px-5 py-2.5 rounded-lg bg-ice-500 hover:bg-ice-400 text-white text-sm font-semibold">
+
+      <a href="#orcamento" class="btn-action px-4 sm:px-5 py-2.5 rounded-lg bg-cool-600 hover:bg-cool-700 text-white text-sm font-semibold whitespace-nowrap shrink-0">
         Pedir orçamento
       </a>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="relative min-h-[96dvh] w-full flex items-end bg-ink-950 overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1631545806609-24040d63f8c8?auto=format&fit=crop&w=1600&q=80" alt="Aparelho de ar-condicionado split instalado em ambiente interno (foto ilustrativa)" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/65 to-ink-950/35"></div>
+  <main id="topo">
+    <!-- Hero Full-Bleed Architectural Takeover -->
+    <section class="relative min-h-[82dvh] w-full flex items-end bg-slateink-900 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1600&q=85"
+        alt="Ambiente interno confortável e climatizado em Cuiabá"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-slateink-950 via-slateink-950/65 to-slateink-900/35"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pb-16 sm:pb-24 pt-44">
-      <p class="text-ice-300 font-semibold text-sm tracking-wide flex items-center gap-2">
-        <i class="fa-solid fa-star text-amber-400"></i> 4,9 no Google · Cuiabá, MT
-      </p>
-      <h1 class="mt-4 font-display text-white font-bold leading-[0.98] max-w-4xl" style="font-size: clamp(2.6rem, 6.4vw, 5.1rem);">
-        Ar-condicionado instalado, limpo e gelando de verdade em Cuiabá.
-      </h1>
-      <p class="mt-6 text-base sm:text-lg text-white/85 max-w-[58ch] leading-relaxed">
-        Instalação, manutenção preventiva e higienização de aparelhos split e janela para casas e empresas. Monte o pedido aqui embaixo e envie direto para o WhatsApp, sem formulário demorado.
-      </p>
-      <div class="mt-8 flex flex-wrap items-center gap-4">
-        <a href="#orcamento" class="btn-primary inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-ice-500 hover:bg-ice-400 text-white text-base font-semibold shadow-xl shadow-ice-500/25">
-          <span>Montar meu orçamento</span>
-          <i class="fa-solid fa-arrow-down text-sm"></i>
-        </a>
-        <a id="btn-wa-hero" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-base font-semibold border border-white/25">
-          <i class="fa-brands fa-whatsapp text-lg"></i>
-          <span class="tabular">(65) 99232-1494</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Serviços -->
-  <section id="servicos" class="py-20 sm:py-28 px-5 sm:px-8 bg-white border-b border-frost-200">
-    <div class="max-w-7xl mx-auto">
-      <div class="reveal max-w-3xl">
-        <h2 class="font-display text-4xl sm:text-5xl font-bold text-ink-950 leading-tight">O que a RA faz pelo seu ar-condicionado</h2>
-        <p class="mt-5 text-base sm:text-lg text-ink-600 leading-relaxed">Serviços de exemplo desta demonstração. Na versão final, entram os serviços reais, com as fotos e os textos da empresa.</p>
-      </div>
-
-      <div class="mt-14 grid gap-6 md:grid-cols-2">
-        <article class="reveal card-lift rounded-2xl border border-frost-200 bg-frost-50 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Sala de estar climatizada com luz natural (foto ilustrativa)" class="w-full h-52 object-cover" loading="lazy">
-          <div class="p-7 sm:p-8">
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-ice-500/10 text-ice-600"><i class="fa-solid fa-screwdriver-wrench"></i></span>
-              <h3 class="font-display text-2xl font-bold text-ink-950">Instalação</h3>
-            </div>
-            <p class="mt-4 text-ink-600 leading-relaxed">Instalação de split hi-wall, piso-teto e cassete, com posicionamento pensado para gelar o ambiente inteiro sem forçar o aparelho. Inclui a avaliação do local ideal para as unidades interna e externa antes de furar qualquer parede.</p>
-            <ul class="mt-5 space-y-2 text-sm text-ink-900">
-              <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Aparelhos novos e remanejamento de aparelho existente</li>
-              <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Orientação sobre a capacidade (BTUs) para cada ambiente</li>
-              <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Teste de funcionamento ao final do serviço</li>
-            </ul>
-            <button type="button" data-service="Instalação" class="btn-primary mt-6 inline-flex items-center gap-2 text-ice-600 font-semibold hover:text-ice-500">
-              Pedir orçamento de instalação <i class="fa-solid fa-arrow-right text-sm"></i>
-            </button>
-          </div>
-        </article>
-
-        <article class="reveal card-lift rounded-2xl border border-frost-200 bg-frost-50 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80" alt="Profissional realizando limpeza e manutenção em ambiente interno (foto ilustrativa)" class="w-full h-52 object-cover" loading="lazy">
-          <div class="p-7 sm:p-8">
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-ice-500/10 text-ice-600"><i class="fa-solid fa-soap"></i></span>
-              <h3 class="font-display text-2xl font-bold text-ink-950">Limpeza e higienização</h3>
-            </div>
-            <p class="mt-4 text-ink-600 leading-relaxed">Limpeza completa de filtros, serpentina e bandeja de dreno para tirar poeira, mofo e aquele cheiro ruim quando o aparelho liga. Ar mais limpo para respirar e aparelho trabalhando sem esforço extra.</p>
-            <ul class="mt-5 space-y-2 text-sm text-ink-900">
-              <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Higienização da unidade interna</li>
-              <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Desobstrução e limpeza do dreno</li>
-              <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Ideal para casas, escritórios, clínicas e lojas</li>
-            </ul>
-            <button type="button" data-service="Limpeza e higienização" class="btn-primary mt-6 inline-flex items-center gap-2 text-ice-600 font-semibold hover:text-ice-500">
-              Pedir orçamento de limpeza <i class="fa-solid fa-arrow-right text-sm"></i>
-            </button>
-          </div>
-        </article>
-
-        <article class="reveal card-lift rounded-2xl border border-frost-200 bg-frost-50 p-7 sm:p-8">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-ice-500/10 text-ice-600"><i class="fa-solid fa-gauge-high"></i></span>
-            <h3 class="font-display text-2xl font-bold text-ink-950">Manutenção preventiva</h3>
-          </div>
-          <p class="mt-4 text-ink-600 leading-relaxed">Revisão periódica para o aparelho não parar justamente no calor de Cuiabá: checagem de pressão do gás, parte elétrica, dreno e desempenho de refrigeração, com relatório simples do que foi encontrado.</p>
-          <ul class="mt-5 space-y-2 text-sm text-ink-900">
-            <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Planos para empresas com vários aparelhos</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Prevenção de vazamento de água e de gás</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Menos consumo de energia com o aparelho regulado</li>
-          </ul>
-          <button type="button" data-service="Manutenção preventiva" class="btn-primary mt-6 inline-flex items-center gap-2 text-ice-600 font-semibold hover:text-ice-500">
-            Pedir orçamento de manutenção <i class="fa-solid fa-arrow-right text-sm"></i>
-          </button>
-        </article>
-
-        <article class="reveal card-lift rounded-2xl border border-frost-200 bg-frost-50 p-7 sm:p-8">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-ice-500/10 text-ice-600"><i class="fa-solid fa-triangle-exclamation"></i></span>
-            <h3 class="font-display text-2xl font-bold text-ink-950">Conserto e carga de gás</h3>
-          </div>
-          <p class="mt-4 text-ink-600 leading-relaxed">Aparelho ligando mas não gelando, pingando água ou fazendo barulho estranho? Diagnóstico do problema e orçamento antes de qualquer reparo, incluindo recarga de gás quando necessária.</p>
-          <ul class="mt-5 space-y-2 text-sm text-ink-900">
-            <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Diagnóstico antes do reparo</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Carga de gás com teste de vazamento</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check text-ice-500 mt-0.5"></i> Orçamento aprovado por você antes do serviço</li>
-          </ul>
-          <button type="button" data-service="Conserto / carga de gás" class="btn-primary mt-6 inline-flex items-center gap-2 text-ice-600 font-semibold hover:text-ice-500">
-            Pedir orçamento de conserto <i class="fa-solid fa-arrow-right text-sm"></i>
-          </button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Simulador de orçamento (Motor B) -->
-  <section id="orcamento" class="py-20 sm:py-28 px-5 sm:px-8 bg-frost-50 border-b border-frost-200">
-    <div class="max-w-7xl mx-auto grid gap-12 lg:grid-cols-[1fr_420px] lg:gap-16">
-      <div class="reveal">
-        <h2 class="font-display text-4xl sm:text-5xl font-bold text-ink-950 leading-tight">Monte o pedido em 30 segundos</h2>
-        <p class="mt-5 text-base sm:text-lg text-ink-600 leading-relaxed max-w-[58ch]">Escolha o serviço, o aparelho e a quantidade. A gente monta a mensagem pronta e você só confirma no WhatsApp. O valor fechado vem na resposta, depois de confirmar os detalhes do local.</p>
-
-        <div class="mt-10">
-          <p class="font-semibold text-ink-950">1. Qual serviço você precisa?</p>
-          <div id="opt-servico" class="mt-4 flex flex-wrap gap-3"></div>
-        </div>
-
-        <div class="mt-9">
-          <p class="font-semibold text-ink-950">2. Qual é o aparelho?</p>
-          <div id="opt-aparelho" class="mt-4 flex flex-wrap gap-3"></div>
-        </div>
-
-        <div class="mt-9">
-          <p class="font-semibold text-ink-950">3. Quantos aparelhos?</p>
-          <div class="mt-4 inline-flex items-center gap-4 rounded-xl border border-frost-200 bg-white px-4 py-3">
-            <button type="button" id="qtd-menos" aria-label="Diminuir quantidade" class="opt-btn w-10 h-10 rounded-lg border border-frost-200 text-ink-900 font-bold hover:border-ice-400">−</button>
-            <span id="qtd-valor" class="font-display text-2xl font-bold text-ink-950 tabular w-10 text-center">1</span>
-            <button type="button" id="qtd-mais" aria-label="Aumentar quantidade" class="opt-btn w-10 h-10 rounded-lg border border-frost-200 text-ink-900 font-bold hover:border-ice-400">+</button>
-          </div>
-        </div>
-
-        <div class="mt-9 grid gap-4 sm:grid-cols-2 max-w-xl">
-          <label class="block">
-            <span class="font-semibold text-ink-950 text-sm">Seu nome (opcional)</span>
-            <input type="text" id="lead-nome" placeholder="Ex.: Maria Silva" class="mt-2 w-full px-4 py-3 rounded-xl bg-white border border-frost-200 text-base text-ink-900 placeholder-ink-500/60 focus:outline-none focus:border-ice-500">
-          </label>
-          <label class="block">
-            <span class="font-semibold text-ink-950 text-sm">Bairro em Cuiabá (opcional)</span>
-            <input type="text" id="lead-bairro" placeholder="Ex.: CPA, Jardim das Américas..." class="mt-2 w-full px-4 py-3 rounded-xl bg-white border border-frost-200 text-base text-ink-900 placeholder-ink-500/60 focus:outline-none focus:border-ice-500">
-          </label>
-        </div>
-      </div>
-
-      <aside class="reveal lg:sticky lg:top-40 self-start rounded-2xl bg-ink-950 text-white p-7 sm:p-8 shadow-2xl shadow-ink-950/20">
-        <p class="text-sm font-semibold tracking-wide text-ice-300">SEU PEDIDO</p>
-        <dl class="mt-5 space-y-4 text-[15px]">
-          <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
-            <dt class="text-white/60">Serviço</dt>
-            <dd id="resumo-servico" class="font-semibold text-right">Instalação</dd>
-          </div>
-          <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
-            <dt class="text-white/60">Aparelho</dt>
-            <dd id="resumo-aparelho" class="font-semibold text-right">Split até 12.000 BTUs</dd>
-          </div>
-          <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
-            <dt class="text-white/60">Quantidade</dt>
-            <dd id="resumo-qtd" class="font-semibold text-right tabular">1 aparelho</dd>
-          </div>
-        </dl>
-        <p class="mt-5 text-sm text-white/70 leading-relaxed">Sem preço inventado: o orçamento fechado é passado no WhatsApp depois de confirmar o local e o aparelho.</p>
-        <a id="btn-wa-simulador" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary mt-6 flex items-center justify-center gap-3 w-full px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold">
-          <i class="fa-brands fa-whatsapp text-xl"></i> Enviar pedido no WhatsApp
-        </a>
-        <p class="mt-4 text-center text-sm text-white/60">ou ligue: <a href="tel:+5565992321494" class="text-white font-semibold tabular">(65) 99232-1494</a></p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Como funciona -->
-  <section id="como-funciona" class="py-20 sm:py-28 px-5 sm:px-8 bg-white border-b border-frost-200">
-    <div class="max-w-7xl mx-auto">
-      <div class="reveal max-w-3xl">
-        <h2 class="font-display text-4xl sm:text-5xl font-bold text-ink-950 leading-tight">Como funciona o atendimento</h2>
-        <p class="mt-5 text-base sm:text-lg text-ink-600 leading-relaxed">Do primeiro contato ao aparelho gelando, sem etapa escondida.</p>
-      </div>
-
-      <ol class="mt-14 grid gap-10 md:grid-cols-3">
-        <li class="reveal">
-          <span class="font-display text-6xl font-bold text-ice-500/25 tabular">01</span>
-          <h3 class="mt-3 font-display text-xl font-bold text-ink-950">Você monta o pedido</h3>
-          <p class="mt-3 text-ink-600 leading-relaxed">Pelo simulador aqui do site ou direto no WhatsApp, contando o serviço, o aparelho e o bairro. Se tiver foto do aparelho ou do local, pode mandar junto.</p>
-        </li>
-        <li class="reveal">
-          <span class="font-display text-6xl font-bold text-ice-500/25 tabular">02</span>
-          <h3 class="mt-3 font-display text-xl font-bold text-ink-950">Orçamento fechado</h3>
-          <p class="mt-3 text-ink-600 leading-relaxed">Com os detalhes confirmados, você recebe o valor do serviço antes da visita e aprova sem compromisso. Nada de surpresa depois que o técnico chega.</p>
-        </li>
-        <li class="reveal">
-          <span class="font-display text-6xl font-bold text-ice-500/25 tabular">03</span>
-          <h3 class="mt-3 font-display text-xl font-bold text-ink-950">Serviço e teste</h3>
-          <p class="mt-3 text-ink-600 leading-relaxed">O serviço é feito no dia combinado e o aparelho é testado com você presente: gelando, sem vazamento e com o ambiente limpo ao final.</p>
-        </li>
-      </ol>
-
-      <div class="reveal mt-16 grid gap-6 lg:grid-cols-2 items-stretch">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Ambiente interno confortável e climatizado (foto ilustrativa)" class="w-full h-72 lg:h-full object-cover rounded-2xl" loading="lazy">
-        <div class="rounded-2xl bg-ink-950 text-white p-8 sm:p-10 flex flex-col justify-center">
-          <p class="flex items-center gap-2 text-amber-400" aria-label="Avaliação 4,9 de 5 no Google">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            <span class="text-white font-display font-bold text-xl ml-1 tabular">4,9</span>
-          </p>
-          <h3 class="mt-4 font-display text-3xl font-bold leading-tight">Quem chamou, avaliou bem no Google.</h3>
-          <p class="mt-4 text-white/75 leading-relaxed">A RA Ar Condicionado atende em Cuiabá, MT, com nota 4,9 no Google. Na versão final deste site, aqui entram as avaliações reais de clientes e as fotos dos serviços da empresa.</p>
-          <a href="#orcamento" class="btn-primary mt-7 inline-flex items-center gap-3 self-start px-6 py-3.5 rounded-xl bg-ice-500 hover:bg-ice-400 text-white font-semibold">
-            Pedir meu orçamento <i class="fa-solid fa-arrow-right text-sm"></i>
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pb-16 sm:pb-24 pt-24">
+        <h1 class="font-display text-white font-extrabold leading-[0.98] max-w-4xl" style="font-size: clamp(2.5rem, 6.2vw, 5rem);">
+          Climatização sob medida para o calor de Cuiabá.
+        </h1>
+        <p class="mt-6 text-base text-white/90 max-w-[54ch] leading-relaxed">
+          Instalação, higienização e manutenção de ar-condicionado residencial e comercial. Monte seu pedido em segundos e envie direto no WhatsApp.
+        </p>
+        <div class="mt-8">
+          <a href="#orcamento" class="btn-action inline-flex items-center gap-3 px-7 py-4 rounded-lg bg-cool-600 hover:bg-cool-700 text-white text-base font-semibold shadow-lg shadow-slateink-950/30">
+            <span>Simular orçamento rápido</span>
+            <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i>
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Dúvidas -->
-  <section id="duvidas" class="py-20 sm:py-28 px-5 sm:px-8 bg-frost-50 border-b border-frost-200">
-    <div class="max-w-4xl mx-auto">
-      <div class="reveal">
-        <h2 class="font-display text-4xl sm:text-5xl font-bold text-ink-950 leading-tight">Dúvidas frequentes</h2>
-      </div>
-      <div class="mt-12 divide-y divide-frost-200 border-y border-frost-200">
-        <details class="faq reveal py-6">
-          <summary class="flex items-center justify-between gap-4 font-display text-lg font-bold text-ink-950">Vocês atendem quais bairros de Cuiabá?
-            <span class="faq-icon text-ice-500 text-2xl leading-none">+</span></summary>
-          <p class="mt-3 text-ink-600 leading-relaxed">O atendimento é em Cuiabá, MT. Informe seu bairro no pedido pelo WhatsApp para confirmar a disponibilidade e o deslocamento para a sua região.</p>
-        </details>
-        <details class="faq reveal py-6">
-          <summary class="flex items-center justify-between gap-4 font-display text-lg font-bold text-ink-950">Como sei quantos BTUs meu ambiente precisa?
-            <span class="faq-icon text-ice-500 text-2xl leading-none">+</span></summary>
-          <p class="mt-3 text-ink-600 leading-relaxed">Depende do tamanho do ambiente, da incidência de sol e de quantas pessoas usam o espaço. No pedido, conte o tamanho aproximado do cômodo que a RA orienta a capacidade ideal antes da compra ou da instalação.</p>
-        </details>
-        <details class="faq reveal py-6">
-          <summary class="flex items-center justify-between gap-4 font-display text-lg font-bold text-ink-950">De quanto em quanto tempo devo limpar o aparelho?
-            <span class="faq-icon text-ice-500 text-2xl leading-none">+</span></summary>
-          <p class="mt-3 text-ink-600 leading-relaxed">Em uso residencial comum, a limpeza completa costuma ser recomendada a cada 6 a 12 meses, e os filtros podem ser lavados com mais frequência. Em locais com muita poeira ou uso intenso, como lojas e escritórios, o intervalo é menor.</p>
-        </details>
-        <details class="faq reveal py-6">
-          <summary class="flex items-center justify-between gap-4 font-display text-lg font-bold text-ink-950">O orçamento tem custo?
-            <span class="faq-icon text-ice-500 text-2xl leading-none">+</span></summary>
-          <p class="mt-3 text-ink-600 leading-relaxed">O pedido pelo site e pelo WhatsApp não tem custo: você envia os detalhes, recebe o valor e só aprova se fizer sentido para você.</p>
-        </details>
-        <details class="faq reveal py-6">
-          <summary class="flex items-center justify-between gap-4 font-display text-lg font-bold text-ink-950">Vocês instalam aparelho comprado em outro lugar?
-            <span class="faq-icon text-ice-500 text-2xl leading-none">+</span></summary>
-          <p class="mt-3 text-ink-600 leading-relaxed">Sim, a instalação pode ser feita em aparelho que você já comprou. Informe marca, modelo e capacidade no pedido para o orçamento sair certo.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA final / contato -->
-  <footer id="contato" class="bg-ink-950 text-white pt-20 pb-12 px-5 sm:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="reveal grid gap-10 lg:grid-cols-[1fr_auto] items-end">
-        <div>
-          <h2 class="font-display text-4xl sm:text-5xl font-bold leading-tight max-w-2xl">Seu ar-condicionado parou ou não gela como antes?</h2>
-          <p class="mt-5 text-white/75 text-base sm:text-lg leading-relaxed max-w-[56ch]">Chame a RA Ar Condicionado no WhatsApp e receba o orçamento sem compromisso.</p>
+    <!-- Motor B: Simulador de Orçamento Rápido sem preços inventados -->
+    <section id="orcamento" class="py-20 sm:py-28 px-5 sm:px-8 bg-glacier-50 border-b border-glacier-200">
+      <div class="max-w-7xl mx-auto reveal">
+        <div class="max-w-2xl mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-slateink-900 leading-tight">
+            Monte seu pedido de orçamento em segundos
+          </h2>
+          <p class="mt-3 text-base text-slateink-600 leading-relaxed max-w-[60ch]">
+            Escolha o serviço, o tamanho aproximado do ambiente e a quantidade de aparelhos. Enviamos o resumo pronto para o WhatsApp da RA Ar Condicionado avaliar e retornar com o valor certo.
+          </p>
         </div>
-        <a id="btn-wa-footer" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold">
-          <i class="fa-brands fa-whatsapp text-xl"></i> <span class="tabular">(65) 99232-1494</span>
-        </a>
-      </div>
 
-      <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 text-sm text-white/60">
-        <p><span class="font-display font-bold text-white">RA Ar Condicionado</span> · Cuiabá, MT · <a href="tel:+5565992321494" class="hover:text-white tabular">(65) 99232-1494</a></p>
-        <p>Demonstração de site — serviços, fotos e textos ilustrativos.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Controles -->
+          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-glacier-200 space-y-8">
+
+            <!-- Serviço -->
+            <div>
+              <p class="text-sm font-semibold text-slateink-900 mb-3">Qual serviço você precisa?</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl bg-glacier-100" role="radiogroup" aria-label="Tipo de serviço">
+                <label class="cursor-pointer">
+                  <input type="radio" name="servico" value="Instalação" checked onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white">Instalação</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="servico" value="Higienização" onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white">Higienização</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="servico" value="Manutenção" onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white">Manutenção</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="servico" value="Conserto / Carga de gás" onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white">Conserto</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Área do ambiente e recomendação de BTUs -->
+            <div class="pt-6 border-t border-glacier-200">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                <label for="input-area" class="text-sm font-semibold text-slateink-900">Tamanho aproximado do ambiente</label>
+                <span class="font-display text-2xl font-bold text-slateink-900 tabular"><span id="val-area">20</span> m²</span>
+              </div>
+              <input
+                type="range"
+                id="input-area"
+                min="8"
+                max="80"
+                step="2"
+                value="20"
+                oninput="atualizarResumo()"
+                class="w-full h-2 rounded-lg cursor-pointer"
+              >
+              <div class="flex justify-between text-sm text-slateink-500 mt-1.5 tabular">
+                <span>8 m²</span>
+                <span>40 m²</span>
+                <span>80 m²+</span>
+              </div>
+              <p class="mt-3 text-sm text-slateink-600">
+                Referência orientativa para Cuiabá: <strong class="text-cool-700 font-semibold tabular" id="btu-sugerido">12.000 BTUs</strong> (confirmação final na avaliação técnica).
+              </p>
+            </div>
+
+            <!-- Tipo de aparelho -->
+            <div class="pt-6 border-t border-glacier-200">
+              <label for="select-aparelho" class="block text-sm font-semibold text-slateink-900 mb-2">Modelo do aparelho</label>
+              <select id="select-aparelho" onchange="atualizarResumo()" class="w-full px-4 py-3 rounded-xl bg-glacier-50 border border-glacier-200 text-base text-slateink-900 focus:outline-none focus:border-cool-600">
+                <option value="Split Hi-Wall">Split Hi-Wall</option>
+                <option value="Split Inverter" selected>Split Inverter</option>
+                <option value="Cassete ou Piso-Teto">Cassete ou Piso-Teto</option>
+                <option value="Ainda não tenho certeza">Ainda não tenho certeza</option>
+              </select>
+            </div>
+
+            <!-- Quantidade de aparelhos -->
+            <div class="pt-6 border-t border-glacier-200">
+              <p class="text-sm font-semibold text-slateink-900 mb-3">Quantidade de aparelhos</p>
+              <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-glacier-100" role="radiogroup" aria-label="Quantidade de aparelhos">
+                <label class="cursor-pointer">
+                  <input type="radio" name="qtd" value="1 aparelho" checked onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white tabular">1</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="qtd" value="2 aparelhos" onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white tabular">2</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="qtd" value="3 aparelhos" onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white tabular">3</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="qtd" value="4 ou mais aparelhos" onchange="atualizarResumo()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 rounded-lg text-sm font-medium text-slateink-600 peer-checked:bg-slateink-900 peer-checked:text-white tabular">4+</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Detalhes opcionais -->
+            <div class="pt-6 border-t border-glacier-200">
+              <p class="text-sm font-semibold text-slateink-900 mb-3">Detalhes adicionais (opcional)</p>
+              <div class="divide-y divide-glacier-200">
+                <label class="flex items-center gap-3 py-3 cursor-pointer text-base text-slateink-900">
+                  <input type="checkbox" value="Local ainda sem infraestrutura/tubulação" onchange="atualizarResumo()" class="extra-opt w-4 h-4 rounded text-cool-600">
+                  <span>Precisa passar tubulação ou ponto elétrico</span>
+                </label>
+                <label class="flex items-center gap-3 py-3 cursor-pointer text-base text-slateink-900">
+                  <input type="checkbox" value="Retirada de aparelho antigo" onchange="atualizarResumo()" class="extra-opt w-4 h-4 rounded text-cool-600">
+                  <span>Desinstalação de aparelho antigo no local</span>
+                </label>
+                <label class="flex items-center gap-3 py-3 cursor-pointer text-base text-slateink-900">
+                  <input type="checkbox" value="Atendimento comercial / empresa" onchange="atualizarResumo()" class="extra-opt w-4 h-4 rounded text-cool-600">
+                  <span>Atendimento para empresa ou loja</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de Envio para WhatsApp -->
+          <div class="lg:col-span-5 bg-slateink-900 text-white p-6 sm:p-8 rounded-2xl lg:sticky lg:top-28 space-y-6">
+            <div>
+              <p class="text-sm text-white/75">Resumo pronto para envio</p>
+              <p class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white" id="resumo-titulo">
+                Instalação de 1 aparelho
+              </p>
+              <p class="mt-1.5 text-sm text-sky-300 tabular" id="resumo-sub">
+                Split Inverter • ambiente de 20 m² • sug. 12.000 BTUs
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-white/15 space-y-4">
+              <div>
+                <label for="lead-bairro" class="block text-sm text-white/85 mb-1.5">Bairro em Cuiabá (ou cidade próxima)</label>
+                <input
+                  type="text"
+                  id="lead-bairro"
+                  oninput="atualizarResumo()"
+                  placeholder="Ex.: Goiabeiras, Bosque da Saúde, CPA..."
+                  class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-base text-white placeholder-white/50 focus:outline-none focus:border-sky-400"
+                >
+              </div>
+              <div>
+                <label for="lead-nome" class="block text-sm text-white/85 mb-1.5">Seu nome</label>
+                <input
+                  type="text"
+                  id="lead-nome"
+                  oninput="atualizarResumo()"
+                  placeholder="Ex.: Marcos"
+                  class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-base text-white placeholder-white/50 focus:outline-none focus:border-sky-400"
+                >
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-white/15">
+              <p class="text-sm text-white/75 mb-2">Prévia da mensagem</p>
+              <pre id="msg-preview" class="whitespace-pre-wrap font-sans text-sm text-white/90 leading-relaxed bg-slateink-950/70 p-4 rounded-xl border border-white/10"></pre>
+            </div>
+
+            <button
+              type="button"
+              onclick="enviarWhatsApp()"
+              class="btn-action w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-semibold flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+              <span>Enviar pedido no WhatsApp</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copiarMensagem()"
+              id="btn-copiar"
+              class="w-full py-2 text-sm font-medium text-white/80 hover:text-white nav-link cursor-pointer"
+            >
+              Copiar mensagem para colar depois
+            </button>
+
+            <p class="text-sm text-white/70 leading-relaxed">
+              O orçamento é confirmado diretamente pela equipe após avaliar as condições reais do local.
+            </p>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Serviços (layout editorial limpo com fotos verificadas e divisores hairline) -->
+    <section id="servicos" class="py-20 sm:py-28 px-5 sm:px-8 bg-white border-b border-glacier-200">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14 reveal">
+          <h2 class="text-3xl sm:text-4xl font-bold text-slateink-900 leading-tight">
+            Serviços para manter o ambiente sempre fresco
+          </h2>
+          <p class="mt-3 text-base text-slateink-600 leading-relaxed max-w-[60ch]">
+            Conteúdo ilustrativo para demonstração. Os serviços listados abaixo representam a rotina comum de climatização em Cuiabá e podem ser editados conforme o atendimento da RA Ar Condicionado.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 reveal">
+          <article class="lg:col-span-7 group">
+            <div class="overflow-hidden rounded-2xl bg-glacier-100 aspect-[16/10]">
+              <img
+                src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=85"
+                alt="Técnico realizando instalação e verificação de climatização"
+                loading="lazy"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="pt-5 pb-6 border-b border-glacier-200">
+              <h3 class="text-base font-bold text-slateink-900">Instalação de split e inverter</h3>
+              <p class="mt-2 text-base text-slateink-600 leading-relaxed max-w-[60ch]">
+                Posicionamento correto das unidades interna e externa, acabamento limpo e testes de funcionamento para garantir refrigeração eficiente nos dias mais quentes.
+              </p>
+            </div>
+          </article>
+
+          <article class="lg:col-span-5 group">
+            <div class="overflow-hidden rounded-2xl bg-glacier-100 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80"
+                alt="Manutenção técnica preventiva de sistema de ar-condicionado"
+                loading="lazy"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="pt-5 pb-6 border-b border-glacier-200">
+              <h3 class="text-base font-bold text-slateink-900">Manutenção preventiva e diagnósticos</h3>
+              <p class="mt-2 text-base text-slateink-600 leading-relaxed max-w-[60ch]">
+                Inspeção de componentes, verificação de vazamentos e ajustes que evitam paradas inesperadas e ajudam a reduzir o consumo de energia.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10 reveal">
+          <article class="pt-6 border-t border-glacier-200">
+            <h3 class="text-base font-bold text-slateink-900">Higienização e limpeza técnica</h3>
+            <p class="mt-2 text-base text-slateink-600 leading-relaxed max-w-[60ch]">
+              Limpeza de filtros, serpentina e bandeja de dreno para melhorar a circulação de ar e eliminar odores desagradáveis.
+            </p>
+          </article>
+          <article class="pt-6 border-t border-glacier-200">
+            <h3 class="text-base font-bold text-slateink-900">Conserto e reposição de gás</h3>
+            <p class="mt-2 text-base text-slateink-600 leading-relaxed max-w-[60ch]">
+              Atendimento para aparelhos que não estão gelando, apresentam barulho fora do normal ou vazamento de água.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reputação Real (dados verificados do CRM, sem números ou nomes inventados) -->
+    <section id="avaliacoes" class="py-20 sm:py-24 px-5 sm:px-8 bg-slateink-900 text-white">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+        <div class="lg:col-span-5">
+          <div class="flex items-baseline gap-3">
+            <span class="font-display font-extrabold text-white tabular" style="font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1;">
+              4,9
+            </span>
+            <span class="text-base text-white/80">no Google</span>
+          </div>
+          <div class="mt-3 flex items-center gap-1.5 text-amber-400" aria-label="Avaliação 4,9 de 5 estrelas">
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Bem avaliada por clientes em Cuiabá
+          </h2>
+          <p class="text-base text-white/85 leading-relaxed max-w-[60ch]">
+            A RA Ar Condicionado soma nota 4,9 com dezenas de avaliações públicas no Google. Você também pode acompanhar serviços e novidades pelo Instagram oficial.
+          </p>
+          <div class="pt-2">
+            <a
+              href="https://www.instagram.com/r.a_ar_condicionado/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-action inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-white text-slateink-900 hover:bg-glacier-100 text-sm font-semibold"
+            >
+              <i class="fa-brands fa-instagram text-base" aria-hidden="true"></i>
+              <span>Ver @r.a_ar_condicionado</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fluxo em 3 passos (sequência genuína) -->
+    <section id="processo" class="py-20 sm:py-28 px-5 sm:px-8 bg-glacier-50 border-b border-glacier-200">
+      <div class="max-w-7xl mx-auto reveal">
+        <div class="max-w-2xl mb-14">
+          <h2 class="text-3xl sm:text-4xl font-bold text-slateink-900 leading-tight">
+            Como pedir seu atendimento
+          </h2>
+          <p class="mt-3 text-base text-slateink-600 leading-relaxed max-w-[60ch]">
+            Sem formulários longos nem espera. Todo o contato vai direto para o WhatsApp da empresa.
+          </p>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <li class="pt-6 border-t-2 border-cool-600">
+            <span class="text-sm font-semibold text-cool-700 tabular">Passo 1</span>
+            <h3 class="mt-2 text-base font-bold text-slateink-900">Descreva o serviço</h3>
+            <p class="mt-2 text-base text-slateink-600 leading-relaxed">
+              Use o simulador acima para informar o serviço, tamanho do ambiente e bairro em Cuiabá.
+            </p>
+          </li>
+          <li class="pt-6 border-t-2 border-glacier-300">
+            <span class="text-sm font-semibold text-slateink-500 tabular">Passo 2</span>
+            <h3 class="mt-2 text-base font-bold text-slateink-900">Receba o retorno no WhatsApp</h3>
+            <p class="mt-2 text-base text-slateink-600 leading-relaxed">
+              A mensagem já chega organizada para agilizar o orçamento e alinhar a melhor data de atendimento.
+            </p>
+          </li>
+          <li class="pt-6 border-t-2 border-glacier-300">
+            <span class="text-sm font-semibold text-slateink-500 tabular">Passo 3</span>
+            <h3 class="mt-2 text-base font-bold text-slateink-900">Execução no local</h3>
+            <p class="mt-2 text-base text-slateink-600 leading-relaxed">
+              Atendimento em residências e comércios em Cuiabá conforme combinação direta com a equipe.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contato direto -->
+    <section id="contato" class="py-20 sm:py-24 px-5 sm:px-8 bg-white">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+        <div class="lg:col-span-6">
+          <h2 class="text-3xl sm:text-4xl font-bold text-slateink-900 leading-tight">
+            Atendimento em Cuiabá, MT
+          </h2>
+          <p class="mt-4 text-base text-slateink-600 leading-relaxed max-w-[55ch]">
+            Fale diretamente com a RA Ar Condicionado pelos canais oficiais abaixo para consultar disponibilidade, valores e detalhes do seu projeto.
+          </p>
+          <div class="mt-8">
+            <a
+              href="https://wa.me/5565992321494"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-action inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-semibold"
+            >
+              <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+              <span>Chamar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 divide-y divide-glacier-200 border-t border-b border-glacier-200">
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-slateink-500">WhatsApp e telefone</span>
+            <a href="tel:+5565992321494" class="text-base font-semibold text-slateink-900 hover:text-cool-700 nav-link tabular" data-config="telefoneExibicao">
+              (65) 99232-1494
+            </a>
+          </div>
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-slateink-500">Instagram</span>
+            <a href="https://www.instagram.com/r.a_ar_condicionado/" target="_blank" rel="noopener noreferrer" class="text-base font-semibold text-slateink-900 hover:text-cool-700 nav-link">
+              @r.a_ar_condicionado
+            </a>
+          </div>
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-slateink-500">E-mail</span>
+            <a href="mailto:alessandroconrado99@gmail.com" class="text-base font-semibold text-slateink-900 hover:text-cool-700 nav-link break-all" data-config="email">
+              alessandroconrado99@gmail.com
+            </a>
+          </div>
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-slateink-500">Cidade</span>
+            <span class="text-base font-semibold text-slateink-900" data-config="cidade">Cuiabá, MT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slateink-950 text-white/75 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm">
+      <div>
+        <p class="font-display font-bold text-white" data-config="nomeEmpresa">RA Ar Condicionado</p>
+        <p class="mt-1 text-white/65">Página demonstrativa criada para apresentação. Dados, fotos e textos são exemplos editáveis.</p>
+      </div>
+      <p class="text-white/65">Cuiabá, MT</p>
     </div>
   </footer>
-
-  <!-- Botão flutuante WhatsApp -->
-  <a id="btn-wa-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chamar a RA Ar Condicionado no WhatsApp" class="btn-primary fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl shadow-emerald-600/30">
-    <i class="fa-brands fa-whatsapp text-3xl"></i>
-  </a>
 
   <script>
     // CONFIGURAÇÃO CENTRALIZADA DO SITE DO CLIENTE
     const SITE_CONFIG = {
       nomeEmpresa: "RA Ar Condicionado",
-      cidade: "Cuiabá - MT",
+      cidade: "Cuiabá, MT",
       whatsappNumero: "5565992321494",
-      whatsappDisplay: "(65) 99232-1494",
-      avaliacaoGoogle: "4,9",
-      servicos: ["Instalação", "Limpeza e higienização", "Manutenção preventiva", "Conserto / carga de gás"],
-      aparelhos: ["Split até 12.000 BTUs", "Split 18.000 a 24.000 BTUs", "Split acima de 24.000 BTUs", "Ar de janela", "Não sei / preciso de orientação"],
-      cores: { primaria: "#0284C7", fundo: "#0B1B26" }
+      telefoneExibicao: "(65) 99232-1494",
+      email: "alessandroconrado99@gmail.com",
+      instagram: "https://www.instagram.com/r.a_ar_condicionado/",
+      instagramHandle: "@r.a_ar_condicionado",
+      notaGoogle: "4,9",
+      cores: {
+        primaria: "#0284C7",
+        fundo: "#F4F7FA",
+        contraste: "#0B1A26"
+      }
     };
 
-    const estado = { servico: SITE_CONFIG.servicos[0], aparelho: SITE_CONFIG.aparelhos[0], quantidade: 1 };
-
-    function waLink(mensagem) {
-      return "https://wa.me/" + SITE_CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
+    function recomendarBtu(area) {
+      if (area <= 12) return "9.000 BTUs";
+      if (area <= 20) return "12.000 BTUs";
+      if (area <= 30) return "18.000 BTUs";
+      if (area <= 45) return "24.000 BTUs";
+      if (area <= 60) return "30.000 BTUs";
+      return "36.000+ BTUs";
     }
 
-    function mensagemGeral() {
-      return "Olá, RA Ar Condicionado! Vim pelo site e gostaria de um orçamento.";
-    }
+    function montarMensagem() {
+      const servico = document.querySelector('input[name="servico"]:checked').value;
+      const area = parseInt(document.getElementById('input-area').value, 10);
+      const btu = recomendarBtu(area);
+      const aparelho = document.getElementById('select-aparelho').value;
+      const qtd = document.querySelector('input[name="qtd"]:checked').value;
+      const extras = Array.from(document.querySelectorAll('.extra-opt:checked')).map(el => el.value);
+      const bairro = document.getElementById('lead-bairro').value.trim();
+      const nome = document.getElementById('lead-nome').value.trim();
 
-    function mensagemPedido() {
-      const nome = document.getElementById("lead-nome").value.trim();
-      const bairro = document.getElementById("lead-bairro").value.trim();
       const linhas = [
-        "Olá, RA Ar Condicionado! Vim pelo site e quero um orçamento:",
-        "",
-        "Serviço: " + estado.servico,
-        "Aparelho: " + estado.aparelho,
-        "Quantidade: " + estado.quantidade + (estado.quantidade === 1 ? " aparelho" : " aparelhos")
+        `Olá, ${SITE_CONFIG.nomeEmpresa}! Vim pelo site e gostaria de solicitar um orçamento.`,
+        ``,
+        `Serviço: ${servico}`,
+        `Quantidade: ${qtd}`,
+        `Aparelho: ${aparelho}`,
+        `Ambiente: cerca de ${area} m² (referência: ${btu})`
       ];
-      if (bairro) linhas.push("Bairro: " + bairro + " (Cuiabá)");
-      if (nome) linhas.push("Nome: " + nome);
-      linhas.push("", "Pode me passar o valor e a disponibilidade? Obrigado!");
-      return linhas.join("\n");
+
+      if (extras.length > 0) {
+        linhas.push(`Observações: ${extras.join('; ')}`);
+      }
+      if (bairro) {
+        linhas.push(`Bairro/local: ${bairro}`);
+      }
+      if (nome) {
+        linhas.push(`Nome: ${nome}`);
+      }
+
+      return linhas.join('\n');
     }
 
-    function montarOpcoes(containerId, opcoes, chave) {
-      const container = document.getElementById(containerId);
-      opcoes.forEach(function (opcao) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = opcao;
-        btn.className = "opt-btn px-4 py-2.5 rounded-lg border border-frost-200 bg-white text-sm sm:text-base font-medium text-ink-900 hover:border-ice-400";
-        btn.setAttribute("aria-pressed", estado[chave] === opcao ? "true" : "false");
-        btn.addEventListener("click", function () {
-          estado[chave] = opcao;
-          container.querySelectorAll("button").forEach(function (b) {
-            b.setAttribute("aria-pressed", b.textContent === opcao ? "true" : "false");
-          });
-          atualizar();
+    function atualizarResumo() {
+      const servico = document.querySelector('input[name="servico"]:checked').value;
+      const area = parseInt(document.getElementById('input-area').value, 10);
+      const btu = recomendarBtu(area);
+      const aparelho = document.getElementById('select-aparelho').value;
+      const qtd = document.querySelector('input[name="qtd"]:checked').value;
+
+      document.getElementById('val-area').textContent = area;
+      document.getElementById('btu-sugerido').textContent = btu;
+      document.getElementById('resumo-titulo').textContent = `${servico} (${qtd})`;
+      document.getElementById('resumo-sub').textContent = `${aparelho} • ${area} m² • ref. ${btu}`;
+      document.getElementById('msg-preview').textContent = montarMensagem();
+    }
+
+    function enviarWhatsApp() {
+      const texto = encodeURIComponent(montarMensagem());
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${texto}`, '_blank', 'noopener,noreferrer');
+    }
+
+    async function copiarMensagem() {
+      const btn = document.getElementById('btn-copiar');
+      try {
+        await navigator.clipboard.writeText(montarMensagem());
+        btn.textContent = 'Mensagem copiada!';
+        setTimeout(() => { btn.textContent = 'Copiar mensagem para colar depois'; }, 2200);
+      } catch {
+        btn.textContent = 'Selecione a prévia acima para copiar';
+      }
+    }
+
+    // Cabeçalho com separação ao rolar
+    const header = document.getElementById('site-header');
+    const onScroll = () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Reveal com IntersectionObserver
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
         });
-        container.appendChild(btn);
-      });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
     }
 
-    function atualizar() {
-      document.getElementById("resumo-servico").textContent = estado.servico;
-      document.getElementById("resumo-aparelho").textContent = estado.aparelho;
-      document.getElementById("resumo-qtd").textContent = estado.quantidade + (estado.quantidade === 1 ? " aparelho" : " aparelhos");
-      document.getElementById("qtd-valor").textContent = estado.quantidade;
-      document.getElementById("btn-wa-simulador").href = waLink(mensagemPedido());
-    }
-
-    montarOpcoes("opt-servico", SITE_CONFIG.servicos, "servico");
-    montarOpcoes("opt-aparelho", SITE_CONFIG.aparelhos, "aparelho");
-
-    document.getElementById("qtd-menos").addEventListener("click", function () {
-      if (estado.quantidade > 1) { estado.quantidade--; atualizar(); }
-    });
-    document.getElementById("qtd-mais").addEventListener("click", function () {
-      if (estado.quantidade < 50) { estado.quantidade++; atualizar(); }
-    });
-    document.getElementById("lead-nome").addEventListener("input", atualizar);
-    document.getElementById("lead-bairro").addEventListener("input", atualizar);
-
-    document.querySelectorAll("[data-service]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        estado.servico = btn.getAttribute("data-service");
-        document.getElementById("opt-servico").querySelectorAll("button").forEach(function (b) {
-          b.setAttribute("aria-pressed", b.textContent === estado.servico ? "true" : "false");
-        });
-        atualizar();
-        document.getElementById("orcamento").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    ["btn-wa-hero", "btn-wa-footer", "btn-wa-float"].forEach(function (id) {
-      document.getElementById(id).href = waLink(mensagemGeral());
-    });
-    atualizar();
-
-    // Header ganha fundo ao rolar
-    const header = document.getElementById("site-header");
-    function aoRolar() { header.classList.toggle("scrolled", window.scrollY > 40); }
-    window.addEventListener("scroll", aoRolar, { passive: true });
-    aoRolar();
-
-    // Revelação suave das seções
-    const observador = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add("is-visible");
-          observador.unobserve(entrada.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(function (el) { observador.observe(el); });
+    // Inicializar estado
+    atualizarResumo();
   </script>
 </body>
 </html>
