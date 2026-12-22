@@ -1,46 +1,742 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>GS Soluções Elétricas — Energia solar e serviços elétricos em Belém</title>
-<meta name="description" content="Demo de site para GS Soluções Elétricas, energia solar e serviços elétricos em Belém, PA. Serviços e textos de exemplo.">
-<meta property="og:title" content="GS Soluções Elétricas — Energia solar e serviços elétricos em Belém">
-<meta property="og:description" content="Demo de site para GS Soluções Elétricas, energia solar e serviços elétricos em Belém, PA. Serviços e textos de exemplo.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-body{color:#1f2937;line-height:1.6}
-.demo-bar{background:#111827;color:#fbbf24;text-align:center;padding:.6rem 1rem;font-size:.85rem}
-header{background:#b45309;color:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
-header .brand{font-weight:800;font-size:1.15rem}
-header a{color:#fff;text-decoration:none;font-weight:600}
-.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1600&q=80') center/cover;color:#fff;text-align:center;padding:5rem 1.5rem}
-.hero h1{font-size:2.4rem;margin-bottom:.5rem}
-.hero p{font-size:1.15rem;opacity:.95}
-.badge{display:inline-block;background:#f59e0b;color:#111827;font-weight:700;padding:.25rem .8rem;border-radius:999px;margin-top:1rem}
-.btn{display:inline-block;background:#b45309;color:#fff;padding:.9rem 2rem;border-radius:999px;text-decoration:none;font-weight:700;margin-top:1.5rem;font-size:1.05rem}
-section{max-width:960px;margin:0 auto;padding:3rem 1.5rem}
-h2{font-size:1.7rem;margin-bottom:1.2rem;color:#b45309}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:1.4rem;text-align:center}
-.card h3{font-size:1.02rem}
-.contact{text-align:center;background:#f8fafc;border-radius:16px}
-footer{background:#111827;color:#d1d5db;text-align:center;padding:1.5rem;font-size:.9rem}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GS Soluções Elétricas | Energia Solar e Eletricista em Belém, PA</title>
+  <meta name="description" content="Demonstração de site para a GS Soluções Elétricas em Belém, PA. Projetos de energia solar e serviços elétricos com pedido de orçamento rápido pelo WhatsApp.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="geo.region" content="BR-PA">
+  <meta name="geo.placename" content="Belém">
+  <meta name="theme-color" content="#091410">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="GS Soluções Elétricas | Belém, PA (Demonstração)">
+  <meta property="og:description" content="Prévia demonstrativa de página comercial com simulador de orçamento para energia solar e serviços elétricos em Belém, PA.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=85">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#07100D',
+              900: '#0B1712',
+              800: '#12261E',
+              700: '#1B362B'
+            },
+            amberflare: {
+              600: '#D97706',
+              500: '#F59E0B',
+              400: '#FBBF24'
+            },
+            minttext: {
+              50: '#F3FBF7',
+              200: '#CBE4D8',
+              300: '#9AC0AE'
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #07100D;
+      --bg-panel: #0E1E18;
+      --accent: #F59E0B;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: #F3FBF7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .solar-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .glass-surface {
+      background: linear-gradient(150deg, rgba(18, 38, 30, 0.82) 0%, rgba(11, 23, 18, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .site-header {
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(7, 16, 13, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-action {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .nav-link {
+      transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-btn {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg-label {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-zoom {
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .photo-zoom {
+      transform: scale(1.03);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn-action,
+      .site-header,
+      .tab-btn,
+      .seg-label,
+      .photo-zoom {
+        transition: none;
+      }
+      .btn-action:hover,
+      .btn-action:active,
+      .group:hover .photo-zoom {
+        transform: none;
+      }
+    }
+  </style>
 </head>
-<body>
-<div class="demo-bar">⚠️ Demonstração: esta é uma página de exemplo criada para apresentação. Serviços, fotos e textos são ilustrativos e podem ser alterados ao gosto do cliente.</div>
-<header><span class="mono" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#111827;font-weight:800;margin-right:.6rem;vertical-align:middle">GS</span><span class="brand">GS Soluções Elétricas</span><a href="https://wa.me/5591981073445">(91) 98107-3445</a></header>
-<div class="hero">
-<h1>GS Soluções Elétricas</h1>
-<p>Energia solar e serviços elétricos — Belém, PA</p>
-<span class="badge">★ 5,0 (13 avaliações) </span><br>
-<a class="btn" href="https://wa.me/5591981073445">Chamar no WhatsApp</a>
-</div>
-<section><h2>Serviços</h2><div class="grid"><div class="card"><h3>Energia solar</h3></div><div class="card"><h3>Instalações elétricas</h3></div><div class="card"><h3>Manutenção elétrica</h3></div><div class="card"><h3>Orçamento pelo WhatsApp</h3></div></div></section>
-<section><h2>Sobre</h2><p>A GS Soluções Elétricas atende em Belém, PA com energia solar e serviços elétricos. Esta página mostra como um site próprio pode apresentar os serviços e facilitar o contato direto pelo WhatsApp.</p></section>
-<section><div class="contact" style="padding:2rem"><h2>Contato</h2><p>GS Soluções Elétricas · Belém, PA</p><p><a href="https://wa.me/5591981073445">(91) 98107-3445</a></p><a class="btn" href="https://wa.me/5591981073445">Chamar no WhatsApp</a></div></section>
-<footer>GS Soluções Elétricas · Belém, PA · (91) 98107-3445</footer>
+<body class="antialiased selection:bg-amberflare-500 selection:text-forest-950">
+
+  <!-- Faixa visível de aviso de demonstração -->
+  <div class="bg-forest-950 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm">
+      <p class="text-minttext-200">
+        Prévia demonstrativa. Serviços, fotos e textos são exemplos e podem ser ajustados ao gosto do cliente.
+      </p>
+      <a href="#contato" class="text-amberflare-400 hover:text-amberflare-500 font-medium nav-link whitespace-nowrap">
+        Falar com a empresa
+      </a>
+    </div>
+  </div>
+
+  <!-- Header borderless -->
+  <header id="site-header" class="site-header sticky top-0 z-40 w-full bg-forest-950/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#topo" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0" aria-label="GS Soluções Elétricas - Início">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-amberflare-500 text-forest-950 font-display font-extrabold text-sm sm:text-base flex items-center justify-center tracking-tight shrink-0">
+          GS
+        </span>
+        <span class="font-display text-base sm:text-xl font-bold text-minttext-50 tracking-tight whitespace-nowrap" data-config="nomeEmpresa">
+          GS Soluções Elétricas
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-minttext-200" aria-label="Navegação principal">
+        <a href="#servicos" class="hover:text-white nav-link whitespace-nowrap">Serviços</a>
+        <a href="#orcamento" class="hover:text-white nav-link whitespace-nowrap">Orçamento</a>
+        <a href="#avaliacoes" class="hover:text-white nav-link whitespace-nowrap">Avaliações</a>
+        <a href="#contato" class="hover:text-white nav-link whitespace-nowrap">Contato</a>
+      </nav>
+
+      <a href="#orcamento" class="btn-action px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-amberflare-500 hover:bg-amberflare-400 text-forest-950 text-sm font-semibold whitespace-nowrap shrink-0">
+        <span class="sm:hidden">Orçamento</span>
+        <span class="hidden sm:inline">Solicitar orçamento</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero Centralizado Monumental + Palco Visual Amplo (diferente da RA) -->
+    <section class="relative overflow-hidden solar-grid pt-14 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-8">
+      <div
+        class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[56rem] h-[28rem] rounded-full opacity-25 blur-3xl"
+        style="background: radial-gradient(circle, #F59E0B 0%, rgba(16, 185, 129, 0.25) 55%, transparent 75%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto text-center">
+        <h1 class="font-display font-extrabold text-minttext-50 leading-[0.98] max-w-5xl mx-auto" style="font-size: clamp(2.5rem, 6.2vw, 5rem);">
+          Energia solar e serviços elétricos em Belém.
+        </h1>
+        <p class="mt-5 text-base text-minttext-200 max-w-[54ch] mx-auto leading-relaxed">
+          Atendimento para residências, comércios e empresas no Pará. Escolha o tipo de serviço e monte seu pedido direto para o WhatsApp.
+        </p>
+        <div class="mt-8">
+          <a href="#orcamento" class="btn-action inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-amberflare-500 hover:bg-amberflare-400 text-forest-950 text-base font-semibold shadow-lg shadow-amberflare-500/20">
+            <span>Montar pedido de orçamento</span>
+            <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Palco visual amplo visível já na primeira dobra -->
+        <div class="mt-12 sm:mt-16 rounded-2xl overflow-hidden border border-white/15 bg-forest-900 shadow-2xl shadow-black/50">
+          <img
+            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=85"
+            alt="Painéis solares instalados sob luz solar intensa"
+            class="w-full aspect-[16/9] sm:aspect-[21/9] object-cover object-center"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Dual-Track: Energia Solar + Serviços Elétricos -->
+    <section id="servicos" class="py-20 sm:py-24 px-4 sm:px-8 border-t border-white/10 bg-forest-900">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-12 reveal">
+          <h2 class="text-3xl sm:text-4xl font-bold text-minttext-50 leading-tight">
+            Duas frentes para o seu imóvel ou empresa
+          </h2>
+          <p class="mt-3 text-base text-minttext-200 leading-relaxed max-w-[60ch]">
+            Conteúdo ilustrativo para demonstração. Os itens abaixo podem ser editados conforme o portfólio atual da GS Soluções Elétricas em Belém.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+          <!-- Trilha 1: Energia Solar -->
+          <article class="glass-surface rounded-2xl overflow-hidden flex flex-col group">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-950">
+              <img
+                src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1400&q=80"
+                alt="Usina solar fotovoltaica em telhado residencial"
+                loading="lazy"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-amberflare-400">Energia solar fotovoltaica</h3>
+              <p class="mt-3 text-base text-minttext-200 leading-relaxed">
+                Levantamento de consumo e estruturação de sistemas para casas, lojas, escritórios e propriedades no Pará.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-white/10 space-y-2.5 text-base text-minttext-50">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-sun text-amberflare-400 mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                  <span>Instalação de módulos solares em telhado ou solo</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-sun text-amberflare-400 mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                  <span>Avaliação inicial conforme a média da conta de luz</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-sun text-amberflare-400 mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                  <span>Manutenção e limpeza técnica de painéis solares</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Trilha 2: Eletricista -->
+          <article class="glass-surface rounded-2xl overflow-hidden flex flex-col group">
+            <div class="aspect-[16/10] overflow-hidden bg-forest-950">
+              <img
+                src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80"
+                alt="Eletricista trabalhando em quadro de distribuição elétrica"
+                loading="lazy"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-amberflare-400">Serviços elétricos residenciais e comerciais</h3>
+              <p class="mt-3 text-base text-minttext-200 leading-relaxed">
+                Diagnóstico seguro, organização de quadros e adequações elétricas para evitar quedas e sobrecargas.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-white/10 space-y-2.5 text-base text-minttext-50">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-bolt text-amberflare-400 mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                  <span>Montagem e revisão de quadros de distribuição</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-bolt text-amberflare-400 mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                  <span>Reparos de curto-circuito, disjuntores e fiação</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-bolt text-amberflare-400 mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                  <span>Instalação de tomadas, chuveiros e iluminação</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motor B: Palco Único Interativo com Abas (Energia Solar / Eletricista) -->
+    <section id="orcamento" class="py-20 sm:py-28 px-4 sm:px-8 border-t border-white/10 bg-forest-950 solar-grid">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-3xl sm:text-4xl font-bold text-minttext-50 leading-tight">
+            Peça seu orçamento sem complicação
+          </h2>
+          <p class="mt-3 text-base text-minttext-200 leading-relaxed">
+            Selecione o tipo de atendimento abaixo. O resumo é montado na hora e enviado direto para o WhatsApp da GS Soluções Elétricas.
+          </p>
+        </div>
+
+        <div class="glass-surface rounded-2xl p-5 sm:p-8 lg:p-10 space-y-8">
+          <!-- Controle segmentado de trilha -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-forest-950/90 border border-white/10 max-w-md mx-auto" role="tablist" aria-label="Tipo de orçamento">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              id="tab-solar"
+              onclick="selecionarModo('solar')"
+              class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold bg-amberflare-500 text-forest-950 cursor-pointer"
+            >
+              Energia solar
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              id="tab-eletrica"
+              onclick="selecionarModo('eletrica')"
+              class="tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold text-minttext-200 hover:text-white cursor-pointer"
+            >
+              Eletricista
+            </button>
+          </div>
+
+          <!-- Painel Energia Solar -->
+          <div id="painel-solar" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-sm font-semibold text-minttext-50 mb-2.5">Tipo de imóvel</p>
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-forest-950/80 border border-white/10" role="radiogroup" aria-label="Tipo de imóvel para energia solar">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="solarImovel" value="Residência" checked onchange="atualizarMensagem()" class="sr-only peer">
+                    <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-minttext-200 peer-checked:bg-forest-700 peer-checked:text-white">Casa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="solarImovel" value="Comércio / Empresa" onchange="atualizarMensagem()" class="sr-only peer">
+                    <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-minttext-200 peer-checked:bg-forest-700 peer-checked:text-white">Empresa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="solarImovel" value="Área rural" onchange="atualizarMensagem()" class="sr-only peer">
+                    <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-minttext-200 peer-checked:bg-forest-700 peer-checked:text-white">Rural</span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="solar-conta" class="block text-sm font-semibold text-minttext-50 mb-2.5">Faixa da sua conta de luz mensal</label>
+                <select id="solar-conta" onchange="atualizarMensagem()" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-white/15 text-base text-minttext-50 focus:outline-none focus:border-amberflare-400">
+                  <option value="Até R$ 400 / mês">Até R$ 400 / mês</option>
+                  <option value="De R$ 400 a R$ 800 / mês" selected>De R$ 400 a R$ 800 / mês</option>
+                  <option value="De R$ 800 a R$ 1.500 / mês">De R$ 800 a R$ 1.500 / mês</option>
+                  <option value="Acima de R$ 1.500 / mês">Acima de R$ 1.500 / mês</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-minttext-50 mb-2.5">Tipo de cobertura ou telhado</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Tipo de telhado">
+                <label class="cursor-pointer">
+                  <input type="radio" name="solarTelhado" value="Cerâmica / colonial" checked onchange="atualizarMensagem()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-3 rounded-xl border border-white/15 text-sm font-medium text-minttext-200 peer-checked:border-amberflare-400 peer-checked:bg-amberflare-500/15 peer-checked:text-amberflare-400">Cerâmica</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="solarTelhado" value="Fibrocimento" onchange="atualizarMensagem()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-3 rounded-xl border border-white/15 text-sm font-medium text-minttext-200 peer-checked:border-amberflare-400 peer-checked:bg-amberflare-500/15 peer-checked:text-amberflare-400">Fibrocimento</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="solarTelhado" value="Metálico" onchange="atualizarMensagem()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-3 rounded-xl border border-white/15 text-sm font-medium text-minttext-200 peer-checked:border-amberflare-400 peer-checked:bg-amberflare-500/15 peer-checked:text-amberflare-400">Metálico</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="solarTelhado" value="Laje ou não sei" onchange="atualizarMensagem()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-3 rounded-xl border border-white/15 text-sm font-medium text-minttext-200 peer-checked:border-amberflare-400 peer-checked:bg-amberflare-500/15 peer-checked:text-amberflare-400">Laje / outro</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Eletricista -->
+          <div id="painel-eletrica" class="hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="elet-servico" class="block text-sm font-semibold text-minttext-50 mb-2.5">Qual serviço elétrico você precisa?</label>
+                <select id="elet-servico" onchange="atualizarMensagem()" class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-white/15 text-base text-minttext-50 focus:outline-none focus:border-amberflare-400">
+                  <option value="Revisão ou montagem de quadro elétrico">Revisão ou montagem de quadro elétrico</option>
+                  <option value="Curto-circuito, disjuntor ou reparo">Curto-circuito, disjuntor ou reparo</option>
+                  <option value="Instalação elétrica completa">Instalação elétrica completa</option>
+                  <option value="Tomadas, chuveiro ou iluminação">Tomadas, chuveiro ou iluminação</option>
+                  <option value="Manutenção preventiva">Manutenção preventiva</option>
+                </select>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-minttext-50 mb-2.5">Prioridade</p>
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-forest-950/80 border border-white/10" role="radiogroup" aria-label="Prioridade do atendimento">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="eletUrgencia" value="Agendar visita técnica" checked onchange="atualizarMensagem()" class="sr-only peer">
+                    <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-minttext-200 peer-checked:bg-forest-700 peer-checked:text-white">Agendar visita</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="eletUrgencia" value="Atendimento o quanto antes" onchange="atualizarMensagem()" class="sr-only peer">
+                    <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-minttext-200 peer-checked:bg-forest-700 peer-checked:text-white">Urgente</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-minttext-50 mb-2.5">Tipo de local</p>
+              <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Tipo de local para serviço elétrico">
+                <label class="cursor-pointer">
+                  <input type="radio" name="eletLocal" value="Residência" checked onchange="atualizarMensagem()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-3 rounded-xl border border-white/15 text-sm font-medium text-minttext-200 peer-checked:border-amberflare-400 peer-checked:bg-amberflare-500/15 peer-checked:text-amberflare-400">Residência</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="eletLocal" value="Comércio / Empresa" onchange="atualizarMensagem()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-3 rounded-xl border border-white/15 text-sm font-medium text-minttext-200 peer-checked:border-amberflare-400 peer-checked:bg-amberflare-500/15 peer-checked:text-amberflare-400">Comércio</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="eletLocal" value="Condomínio / Predial" onchange="atualizarMensagem()" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-3 rounded-xl border border-white/15 text-sm font-medium text-minttext-200 peer-checked:border-amberflare-400 peer-checked:bg-amberflare-500/15 peer-checked:text-amberflare-400">Predial</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos comuns + prévia e disparo -->
+          <div class="pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="lead-bairro" class="block text-sm font-medium text-minttext-200 mb-1.5">Bairro em Belém (ou cidade vizinha)</label>
+              <input
+                type="text"
+                id="lead-bairro"
+                oninput="atualizarMensagem()"
+                placeholder="Ex.: Marco, Batista Campos, Umarizal..."
+                class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-white/15 text-base text-white placeholder-white/40 focus:outline-none focus:border-amberflare-400"
+              >
+            </div>
+            <div>
+              <label for="lead-nome" class="block text-sm font-medium text-minttext-200 mb-1.5">Seu nome</label>
+              <input
+                type="text"
+                id="lead-nome"
+                oninput="atualizarMensagem()"
+                placeholder="Ex.: Renato"
+                class="w-full px-4 py-3 rounded-xl bg-forest-950 border border-white/15 text-base text-white placeholder-white/40 focus:outline-none focus:border-amberflare-400"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-4">
+            <div class="lg:col-span-7">
+              <p class="text-sm text-minttext-300 mb-2">Mensagem pronta para o WhatsApp</p>
+              <pre id="msg-preview" class="whitespace-pre-wrap font-sans text-sm text-minttext-50 leading-relaxed bg-forest-950/90 p-4 rounded-xl border border-white/10"></pre>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <button
+                type="button"
+                onclick="enviarWhatsApp()"
+                class="btn-action w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 text-base font-bold flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                <span>Enviar no WhatsApp</span>
+              </button>
+              <button
+                type="button"
+                onclick="copiarMensagem()"
+                id="btn-copiar"
+                class="w-full py-2 text-sm font-medium text-minttext-200 hover:text-white nav-link cursor-pointer"
+              >
+                Copiar mensagem
+              </button>
+            </div>
+          </div>
+
+          <p class="text-sm text-minttext-300 text-center">
+            Valores, prazos e dimensionamento são confirmados diretamente pela equipe após avaliação do local.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destaque de Reputação Real (5,0 com 13 avaliações confirmadas no CRM) -->
+    <section id="avaliacoes" class="py-20 sm:py-24 px-4 sm:px-8 border-t border-white/10 bg-forest-900">
+      <div class="max-w-4xl mx-auto text-center reveal space-y-5">
+        <div class="flex items-center justify-center gap-1.5 text-amberflare-400 text-base" aria-label="Nota 5,0 de 5 estrelas">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+        </div>
+        <p class="font-display font-extrabold text-minttext-50 tabular" style="font-size: clamp(3rem, 7vw, 5.25rem); line-height: 1;">
+          5,0 no Google
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-minttext-50 leading-tight">
+          Avaliação máxima em 13 avaliações públicas
+        </h2>
+        <p class="text-base text-minttext-200 max-w-[54ch] mx-auto leading-relaxed">
+          Acompanhe o trabalho da GS Soluções Elétricas em Belém também pelo Instagram oficial.
+        </p>
+        <div class="pt-3">
+          <a
+            href="https://www.instagram.com/gs_solucoeseletricas/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-action inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-white text-forest-950 hover:bg-minttext-200 text-sm font-semibold"
+          >
+            <i class="fa-brands fa-instagram text-base" aria-hidden="true"></i>
+            <span>Ver @gs_solucoeseletricas</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato em linha limpa -->
+    <section id="contato" class="py-20 sm:py-24 px-4 sm:px-8 border-t border-white/10 bg-forest-950">
+      <div class="max-w-7xl mx-auto reveal">
+        <div class="max-w-2xl mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-minttext-50 leading-tight">
+            Canais diretos em Belém, PA
+          </h2>
+          <p class="mt-3 text-base text-minttext-200 leading-relaxed">
+            Fale diretamente com a equipe para tirar dúvidas sobre energia solar ou agendar atendimento elétrico.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-8 border-t border-white/15">
+          <div>
+            <p class="text-sm text-minttext-300">WhatsApp e telefone</p>
+            <a href="tel:+5591981073445" class="mt-1.5 inline-block text-base font-semibold text-minttext-50 hover:text-amberflare-400 nav-link tabular" data-config="telefoneExibicao">
+              (91) 98107-3445
+            </a>
+          </div>
+          <div>
+            <p class="text-sm text-minttext-300">Instagram</p>
+            <a href="https://www.instagram.com/gs_solucoeseletricas/" target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-block text-base font-semibold text-minttext-50 hover:text-amberflare-400 nav-link">
+              @gs_solucoeseletricas
+            </a>
+          </div>
+          <div>
+            <p class="text-sm text-minttext-300">E-mail</p>
+            <a href="mailto:gssolucoesmeletricas@gmail.com" class="mt-1.5 inline-block text-base font-semibold text-minttext-50 hover:text-amberflare-400 nav-link break-all" data-config="email">
+              gssolucoesmeletricas@gmail.com
+            </a>
+          </div>
+          <div>
+            <p class="text-sm text-minttext-300">Atendimento</p>
+            <p class="mt-1.5 text-base font-semibold text-minttext-50" data-config="cidade">Belém, PA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-forest-950 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-minttext-300">
+      <div>
+        <p class="font-display font-bold text-minttext-50" data-config="nomeEmpresa">GS Soluções Elétricas</p>
+        <p class="mt-1">Página demonstrativa criada para apresentação. Serviços, fotos e textos são exemplos editáveis.</p>
+      </div>
+      <p>Belém, PA</p>
+    </div>
+  </footer>
+
+  <script>
+    // CONFIGURAÇÃO CENTRALIZADA DO SITE DO CLIENTE
+    const SITE_CONFIG = {
+      nomeEmpresa: "GS Soluções Elétricas",
+      cidade: "Belém, PA",
+      whatsappNumero: "5591981073445",
+      telefoneExibicao: "(91) 98107-3445",
+      email: "gssolucoesmeletricas@gmail.com",
+      instagram: "https://www.instagram.com/gs_solucoeseletricas/",
+      instagramHandle: "@gs_solucoeseletricas",
+      notaGoogle: "5,0",
+      totalAvaliacoes: 13,
+      cores: {
+        primaria: "#F59E0B",
+        fundo: "#07100D",
+        superficie: "#0B1712"
+      }
+    };
+
+    let modoAtual = 'solar';
+
+    function selecionarModo(modo) {
+      modoAtual = modo;
+      const tabSolar = document.getElementById('tab-solar');
+      const tabEletrica = document.getElementById('tab-eletrica');
+      const painelSolar = document.getElementById('painel-solar');
+      const painelEletrica = document.getElementById('painel-eletrica');
+
+      if (modo === 'solar') {
+        tabSolar.className = 'tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold bg-amberflare-500 text-forest-950 cursor-pointer';
+        tabEletrica.className = 'tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold text-minttext-200 hover:text-white cursor-pointer';
+        tabSolar.setAttribute('aria-selected', 'true');
+        tabEletrica.setAttribute('aria-selected', 'false');
+        painelSolar.classList.remove('hidden');
+        painelEletrica.classList.add('hidden');
+      } else {
+        tabEletrica.className = 'tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold bg-amberflare-500 text-forest-950 cursor-pointer';
+        tabSolar.className = 'tab-btn py-2.5 px-3 rounded-lg text-sm font-semibold text-minttext-200 hover:text-white cursor-pointer';
+        tabEletrica.setAttribute('aria-selected', 'true');
+        tabSolar.setAttribute('aria-selected', 'false');
+        painelEletrica.classList.remove('hidden');
+        painelSolar.classList.add('hidden');
+      }
+      atualizarMensagem();
+    }
+
+    function montarMensagem() {
+      const bairro = document.getElementById('lead-bairro').value.trim();
+      const nome = document.getElementById('lead-nome').value.trim();
+
+      let linhas = [];
+      if (modoAtual === 'solar') {
+        const imovel = document.querySelector('input[name="solarImovel"]:checked').value;
+        const conta = document.getElementById('solar-conta').value;
+        const telhado = document.querySelector('input[name="solarTelhado"]:checked').value;
+        linhas = [
+          `Olá, ${SITE_CONFIG.nomeEmpresa}! Vim pelo site e gostaria de um orçamento para energia solar.`,
+          ``,
+          `Tipo de imóvel: ${imovel}`,
+          `Média da conta de luz: ${conta}`,
+          `Telhado / cobertura: ${telhado}`
+        ];
+      } else {
+        const servico = document.getElementById('elet-servico').value;
+        const urgencia = document.querySelector('input[name="eletUrgencia"]:checked').value;
+        const local = document.querySelector('input[name="eletLocal"]:checked').value;
+        linhas = [
+          `Olá, ${SITE_CONFIG.nomeEmpresa}! Vim pelo site e gostaria de um orçamento de serviço elétrico.`,
+          ``,
+          `Serviço: ${servico}`,
+          `Local: ${local}`,
+          `Prioridade: ${urgencia}`
+        ];
+      }
+
+      if (bairro) linhas.push(`Bairro: ${bairro}`);
+      if (nome) linhas.push(`Nome: ${nome}`);
+      return linhas.join('\n');
+    }
+
+    function atualizarMensagem() {
+      document.getElementById('msg-preview').textContent = montarMensagem();
+    }
+
+    function enviarWhatsApp() {
+      const texto = encodeURIComponent(montarMensagem());
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${texto}`, '_blank', 'noopener,noreferrer');
+    }
+
+    async function copiarMensagem() {
+      const btn = document.getElementById('btn-copiar');
+      try {
+        await navigator.clipboard.writeText(montarMensagem());
+        btn.textContent = 'Mensagem copiada!';
+        setTimeout(() => { btn.textContent = 'Copiar mensagem'; }, 2200);
+      } catch {
+        btn.textContent = 'Selecione a prévia acima para copiar';
+      }
+    }
+
+    const header = document.getElementById('site-header');
+    const onScroll = () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
+
+    atualizarMensagem();
+  </script>
 </body>
 </html>
