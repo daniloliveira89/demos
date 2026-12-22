@@ -1,46 +1,556 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Sales Imóveis Palmas — Imobiliária em Palmas</title>
-<meta name="description" content="Demo de site para Sales Imóveis Palmas, imobiliária em Palmas, TO. Serviços e textos de exemplo.">
-<meta property="og:title" content="Sales Imóveis Palmas — Imobiliária em Palmas">
-<meta property="og:description" content="Demo de site para Sales Imóveis Palmas, imobiliária em Palmas, TO. Serviços e textos de exemplo.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-body{color:#1f2937;line-height:1.6}
-.demo-bar{background:#111827;color:#fbbf24;text-align:center;padding:.6rem 1rem;font-size:.85rem}
-header{background:#1d4ed8;color:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
-header .brand{font-weight:800;font-size:1.15rem}
-header a{color:#fff;text-decoration:none;font-weight:600}
-.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80') center/cover;color:#fff;text-align:center;padding:5rem 1.5rem}
-.hero h1{font-size:2.4rem;margin-bottom:.5rem}
-.hero p{font-size:1.15rem;opacity:.95}
-.badge{display:inline-block;background:#f59e0b;color:#111827;font-weight:700;padding:.25rem .8rem;border-radius:999px;margin-top:1rem}
-.btn{display:inline-block;background:#1d4ed8;color:#fff;padding:.9rem 2rem;border-radius:999px;text-decoration:none;font-weight:700;margin-top:1.5rem;font-size:1.05rem}
-section{max-width:960px;margin:0 auto;padding:3rem 1.5rem}
-h2{font-size:1.7rem;margin-bottom:1.2rem;color:#1d4ed8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:1.4rem;text-align:center}
-.card h3{font-size:1.02rem}
-.contact{text-align:center;background:#f8fafc;border-radius:16px}
-footer{background:#111827;color:#d1d5db;text-align:center;padding:1.5rem;font-size:.9rem}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Imóveis Palmas | Imobiliária em Palmas, TO</title>
+  <meta name="description" content="Demonstração de site para a Sales Imóveis Palmas em Palmas, TO. Compra, venda e atendimento imobiliário direto pelo WhatsApp.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="geo.region" content="BR-TO">
+  <meta name="geo.placename" content="Palmas">
+  <meta name="theme-color" content="#1B4332">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Sales Imóveis Palmas | Palmas, TO (Demonstração)">
+  <meta property="og:description" content="Prévia demonstrativa de vitrine editorial e atendimento direto pelo WhatsApp para a Sales Imóveis Palmas.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              50: '#F8F6F1',
+              100: '#EFECE4',
+              200: '#DED9CC'
+            },
+            charcoal: {
+              950: '#121614',
+              900: '#181E1B',
+              600: '#4A544F',
+              500: '#5C6661'
+            },
+            pine: {
+              900: '#133124',
+              800: '#1B4332',
+              700: '#245741'
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-page: #F8F6F1;
+      --ink: #181E1B;
+      --pine: #1B4332;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-header {
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(248, 246, 241, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom-color: #DED9CC;
+    }
+
+    .btn-action {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .nav-link {
+      transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg-label {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-zoom {
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .photo-zoom {
+      transform: scale(1.03);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn-action,
+      .site-header,
+      .seg-label,
+      .photo-zoom {
+        transition: none;
+      }
+      .btn-action:hover,
+      .btn-action:active,
+      .group:hover .photo-zoom {
+        transform: none;
+      }
+    }
+  </style>
 </head>
-<body>
-<div class="demo-bar">⚠️ Demonstração: esta é uma página de exemplo criada para apresentação. Serviços, fotos e textos são ilustrativos e podem ser alterados ao gosto do cliente.</div>
-<header><span class="mono" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#111827;font-weight:800;margin-right:.6rem;vertical-align:middle">SI</span><span class="brand">Sales Imóveis Palmas</span><a href="https://wa.me/5563992634882">(63) 99263-4882</a></header>
-<div class="hero">
-<h1>Sales Imóveis Palmas</h1>
-<p>Imobiliária — Palmas, TO</p>
-<span class="badge">★ 5,0 (3 avaliações) </span><br>
-<a class="btn" href="https://wa.me/5563992634882">Chamar no WhatsApp</a>
-</div>
-<section><h2>Serviços</h2><div class="grid"><div class="card"><h3>Casas à venda</h3></div><div class="card"><h3>Apartamentos</h3></div><div class="card"><h3>Aluguel</h3></div><div class="card"><h3>Atendimento pelo WhatsApp</h3></div></div></section>
-<section><h2>Sobre</h2><p>A Sales Imóveis Palmas atende em Palmas, TO com imobiliária. Esta página mostra como um site próprio pode apresentar os serviços e facilitar o contato direto pelo WhatsApp.</p></section>
-<section><div class="contact" style="padding:2rem"><h2>Contato</h2><p>Sales Imóveis Palmas · Palmas, TO</p><p><a href="https://wa.me/5563992634882">(63) 99263-4882</a></p><a class="btn" href="https://wa.me/5563992634882">Chamar no WhatsApp</a></div></section>
-<footer>Sales Imóveis Palmas · Palmas, TO · (63) 99263-4882</footer>
+<body class="antialiased selection:bg-pine-800 selection:text-white">
+
+  <!-- Faixa visível de aviso de demonstração -->
+  <div class="bg-pine-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm">
+      <p class="text-white/90">
+        Prévia demonstrativa. Fotos, categorias e textos são exemplos e podem ser substituídos pelos imóveis reais.
+      </p>
+      <a href="#contato" class="text-amber-200 hover:text-white font-medium nav-link whitespace-nowrap">
+        Falar com a imobiliária
+      </a>
+    </div>
+  </div>
+
+  <!-- Header editorial limpo -->
+  <header id="site-header" class="site-header sticky top-0 z-40 w-full bg-paper-50 border-b border-paper-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#topo" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0" aria-label="Sales Imóveis Palmas - Início">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-pine-800 bg-pine-800 text-white font-editorial font-semibold text-sm sm:text-base flex items-center justify-center shrink-0">
+          SI
+        </span>
+        <span class="font-editorial text-base sm:text-xl font-semibold text-charcoal-950 tracking-tight whitespace-nowrap" data-config="nomeEmpresa">
+          Sales Imóveis Palmas
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-600" aria-label="Navegação principal">
+        <a href="#vitrine" class="hover:text-charcoal-950 nav-link whitespace-nowrap">Categorias</a>
+        <a href="#servicos" class="hover:text-charcoal-950 nav-link whitespace-nowrap">Como ajudamos</a>
+        <a href="#atendimento" class="hover:text-charcoal-950 nav-link whitespace-nowrap">Atendimento</a>
+        <a href="#contato" class="hover:text-charcoal-950 nav-link whitespace-nowrap">Contato</a>
+      </nav>
+
+      <a href="https://wa.me/5563992634882" target="_blank" rel="noopener noreferrer" class="btn-action px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-pine-800 hover:bg-pine-700 text-white text-sm font-semibold whitespace-nowrap shrink-0">
+        <span class="sm:hidden">WhatsApp</span>
+        <span class="hidden sm:inline">Falar no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Editorial Swiss Sticky Split-Scroll (estrutura totalmente diferente de #1 e #2) -->
+    <section id="vitrine" class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Coluna esquerda fixa (Sticky Masthead Editorial) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <h1 class="font-editorial font-semibold text-charcoal-950 leading-[1.03]" style="font-size: clamp(2.4rem, 4.8vw, 4rem);">
+            Imóveis em Palmas com atendimento direto.
+          </h1>
+          <p class="text-base text-charcoal-600 leading-relaxed max-w-[46ch]">
+            Acompanhamento na compra, venda e avaliação de imóveis em Palmas, TO desde 2019. Converse com um corretor sem intermediários de portal.
+          </p>
+          <div class="pt-2">
+            <a
+              href="#atendimento"
+              class="btn-action inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-pine-800 hover:bg-pine-700 text-white text-base font-semibold"
+            >
+              <span>Buscar imóvel pelo WhatsApp</span>
+              <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="pt-6 border-t border-paper-200 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charcoal-600 tabular">
+            <span>Palmas, TO</span>
+            <span>Nota 5,0 no Google (3 avaliações)</span>
+            <span>Ativa desde 2019</span>
+          </div>
+        </div>
+
+        <!-- Coluna direita rolável (Vitrine editorial de categorias: exemplos ilustrativos) -->
+        <div class="lg:col-span-7 space-y-14">
+          <article class="group border-t border-paper-200 pt-6">
+            <div class="overflow-hidden rounded-xl bg-paper-100 aspect-[16/10]">
+              <img
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85"
+                alt="Casa residencial moderna com jardim e área externa"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal-950">Casas e residências</h2>
+              <button type="button" onclick="consultarCategoria('Casa residencial')" class="text-sm font-semibold text-pine-800 hover:text-pine-700 nav-link self-start sm:self-auto underline underline-offset-4 cursor-pointer">
+                Consultar disponibilidade
+              </button>
+            </div>
+            <p class="mt-2 text-base text-charcoal-600 leading-relaxed max-w-[58ch]">
+              Espaço de demonstração para destacar casas térreas, sobrados e opções em condomínio conforme a carteira atual da imobiliária.
+            </p>
+          </article>
+
+          <article class="reveal group border-t border-paper-200 pt-6">
+            <div class="overflow-hidden rounded-xl bg-paper-100 aspect-[16/10]">
+              <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
+                alt="Sala de estar luminosa em apartamento moderno"
+                loading="lazy"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal-950">Apartamentos</h2>
+              <button type="button" onclick="consultarCategoria('Apartamento')" class="text-sm font-semibold text-pine-800 hover:text-pine-700 nav-link self-start sm:self-auto underline underline-offset-4 cursor-pointer">
+                Consultar disponibilidade
+              </button>
+            </div>
+            <p class="mt-2 text-base text-charcoal-600 leading-relaxed max-w-[58ch]">
+              Categoria pronta para receber fotos reais, plantas e bairros atendidos em Palmas com contato direto no WhatsApp.
+            </p>
+          </article>
+
+          <article class="reveal group border-t border-paper-200 pt-6">
+            <div class="overflow-hidden rounded-xl bg-paper-100 aspect-[16/10]">
+              <img
+                src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80"
+                alt="Projeto arquitetônico com área aberta e iluminação natural"
+                loading="lazy"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal-950">Terrenos e lotes</h2>
+              <button type="button" onclick="consultarCategoria('Terreno ou lote')" class="text-sm font-semibold text-pine-800 hover:text-pine-700 nav-link self-start sm:self-auto underline underline-offset-4 cursor-pointer">
+                Consultar disponibilidade
+              </button>
+            </div>
+            <p class="mt-2 text-base text-charcoal-600 leading-relaxed max-w-[58ch]">
+              Apresentação clara para quem busca lotes residenciais ou comerciais para construir ou investir no Tocantins.
+            </p>
+          </article>
+
+          <article class="reveal group border-t border-paper-200 pt-6">
+            <div class="overflow-hidden rounded-xl bg-paper-100 aspect-[16/10]">
+              <img
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                alt="Edifício comercial contemporâneo com fachada de vidro"
+                loading="lazy"
+                class="w-full h-full object-cover photo-zoom"
+              >
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal-950">Imóveis comerciais</h2>
+              <button type="button" onclick="consultarCategoria('Imóvel comercial')" class="text-sm font-semibold text-pine-800 hover:text-pine-700 nav-link self-start sm:self-auto underline underline-offset-4 cursor-pointer">
+                Consultar disponibilidade
+              </button>
+            </div>
+            <p class="mt-2 text-base text-charcoal-600 leading-relaxed max-w-[58ch]">
+              Salas, pontos comerciais e oportunidades para empresas que precisam de boa localização em Palmas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motor A: Serviços / Autoridade -->
+    <section id="servicos" class="py-20 sm:py-24 px-4 sm:px-8 bg-white border-t border-b border-paper-200">
+      <div class="max-w-7xl mx-auto reveal">
+        <div class="max-w-2xl mb-14">
+          <h2 class="text-3xl sm:text-4xl font-semibold text-charcoal-950 leading-tight">
+            Suporte completo para comprar ou vender com segurança
+          </h2>
+          <p class="mt-3 text-base text-charcoal-600 leading-relaxed max-w-[58ch]">
+            Conteúdo ilustrativo editável para apresentar o processo de atendimento da Sales Imóveis Palmas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div class="pt-6 border-t-2 border-pine-800">
+            <h3 class="text-base font-bold text-charcoal-950">Curadoria na compra</h3>
+            <p class="mt-2 text-base text-charcoal-600 leading-relaxed">
+              Entendemos o perfil que você procura, a região desejada em Palmas e selecionamos opções alinhadas antes de agendar visitas.
+            </p>
+          </div>
+          <div class="pt-6 border-t-2 border-paper-200">
+            <h3 class="text-base font-bold text-charcoal-950">Venda e avaliação</h3>
+            <p class="mt-2 text-base text-charcoal-600 leading-relaxed">
+              Orientação na precificação e divulgação do seu imóvel para encontrar interessados reais sem exposição desnecessária.
+            </p>
+          </div>
+          <div class="pt-6 border-t-2 border-paper-200">
+            <h3 class="text-base font-bold text-charcoal-950">Atendimento direto</h3>
+            <p class="mt-2 text-base text-charcoal-600 leading-relaxed">
+              Conversa rápida pelo WhatsApp com acompanhamento próximo durante a negociação e o fechamento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de autoridade com dados reais do CRM -->
+    <section class="py-20 sm:py-24 px-4 sm:px-8 bg-pine-800 text-white">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+        <div class="lg:col-span-6 space-y-3">
+          <p class="font-editorial font-semibold text-white leading-tight" style="font-size: clamp(2.5rem, 5.5vw, 4.25rem);">
+            Atuando em Palmas desde 2019
+          </p>
+          <p class="text-base text-white/85 max-w-[52ch] leading-relaxed">
+            Avaliação 5,0 com 3 avaliações públicas no Google. Acompanhe também as novidades no Instagram oficial da imobiliária.
+          </p>
+        </div>
+        <div class="lg:col-span-6 lg:text-right">
+          <a
+            href="https://www.instagram.com/salesimoveispmw/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-action inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-paper-50 text-pine-900 hover:bg-paper-100 text-base font-semibold"
+          >
+            <i class="fa-brands fa-instagram text-lg" aria-hidden="true"></i>
+            <span>Ver @salesimoveispmw</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtro rápido para envio direto no WhatsApp -->
+    <section id="atendimento" class="py-20 sm:py-24 px-4 sm:px-8 bg-paper-50 border-b border-paper-200">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="max-w-2xl mb-10">
+          <h2 class="text-3xl sm:text-4xl font-semibold text-charcoal-950 leading-tight">
+            Diga o que você procura em Palmas
+          </h2>
+          <p class="mt-3 text-base text-charcoal-600 leading-relaxed">
+            Preencha os campos rápidos abaixo para abrir uma conversa já estruturada com a Sales Imóveis Palmas no WhatsApp.
+          </p>
+        </div>
+
+        <form onsubmit="enviarConsulta(event)" class="bg-white p-6 sm:p-8 rounded-2xl border border-paper-200 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <p class="text-sm font-semibold text-charcoal-950 mb-2.5">Objetivo</p>
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-paper-100" role="radiogroup" aria-label="Objetivo">
+                <label class="cursor-pointer">
+                  <input type="radio" name="objetivo" value="Comprar" checked class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-charcoal-600 peer-checked:bg-pine-800 peer-checked:text-white">Comprar</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="objetivo" value="Alugar" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-charcoal-600 peer-checked:bg-pine-800 peer-checked:text-white">Alugar</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="objetivo" value="Vender" class="sr-only peer">
+                  <span class="seg-label block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-charcoal-600 peer-checked:bg-pine-800 peer-checked:text-white">Vender</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="tipo-imovel" class="block text-sm font-semibold text-charcoal-950 mb-2.5">Tipo de imóvel</label>
+              <select id="tipo-imovel" class="w-full px-4 py-3 rounded-xl bg-paper-50 border border-paper-200 text-base text-charcoal-950 focus:outline-none focus:border-pine-800">
+                <option value="Casa">Casa</option>
+                <option value="Apartamento">Apartamento</option>
+                <option value="Terreno / Lote">Terreno / Lote</option>
+                <option value="Imóvel comercial">Imóvel comercial</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="lead-regiao" class="block text-sm font-semibold text-charcoal-950 mb-2">Região ou quadra preferida</label>
+              <input id="lead-regiao" type="text" placeholder="Ex.: Plano Diretor Sul, Graciosa..." class="w-full px-4 py-3 rounded-xl bg-paper-50 border border-paper-200 text-base text-charcoal-950 placeholder-charcoal-500/70 focus:outline-none focus:border-pine-800">
+            </div>
+            <div>
+              <label for="lead-nome" class="block text-sm font-semibold text-charcoal-950 mb-2">Seu nome</label>
+              <input id="lead-nome" type="text" placeholder="Ex.: Fernanda" class="w-full px-4 py-3 rounded-xl bg-paper-50 border border-paper-200 text-base text-charcoal-950 placeholder-charcoal-500/70 focus:outline-none focus:border-pine-800">
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="btn-action w-full sm:w-auto px-8 py-4 rounded-full bg-pine-800 hover:bg-pine-700 text-white text-base font-semibold inline-flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+              <span>Enviar solicitação no WhatsApp</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contato direto -->
+    <section id="contato" class="py-20 sm:py-24 px-4 sm:px-8 bg-white">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+        <div class="lg:col-span-5">
+          <h2 class="text-3xl sm:text-4xl font-semibold text-charcoal-950 leading-tight">
+            Contato direto
+          </h2>
+          <p class="mt-3 text-base text-charcoal-600 leading-relaxed max-w-[46ch]">
+            Fale diretamente com a Sales Imóveis Palmas pelos canais oficiais abaixo.
+          </p>
+        </div>
+        <div class="lg:col-span-7 divide-y divide-paper-200 border-t border-b border-paper-200">
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-charcoal-500">WhatsApp e telefone</span>
+            <a href="tel:+5563992634882" class="text-base font-semibold text-charcoal-950 hover:text-pine-800 nav-link tabular" data-config="telefoneExibicao">
+              (63) 99263-4882
+            </a>
+          </div>
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-charcoal-500">Instagram</span>
+            <a href="https://www.instagram.com/salesimoveispmw/" target="_blank" rel="noopener noreferrer" class="text-base font-semibold text-charcoal-950 hover:text-pine-800 nav-link">
+              @salesimoveispmw
+            </a>
+          </div>
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-charcoal-500">E-mail</span>
+            <a href="mailto:imoveissales.palmas@gmail.com" class="text-base font-semibold text-charcoal-950 hover:text-pine-800 nav-link break-all" data-config="email">
+              imoveissales.palmas@gmail.com
+            </a>
+          </div>
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-sm font-medium text-charcoal-500">Cidade</span>
+            <span class="text-base font-semibold text-charcoal-950" data-config="cidade">Palmas, TO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-charcoal-950 text-white/75">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm">
+      <div>
+        <p class="font-editorial font-semibold text-white" data-config="nomeEmpresa">Sales Imóveis Palmas</p>
+        <p class="mt-1 text-white/65">Página demonstrativa criada para apresentação. Fotos, categorias e textos são exemplos editáveis.</p>
+      </div>
+      <p class="text-white/65">Palmas, TO</p>
+    </div>
+  </footer>
+
+  <script>
+    // CONFIGURAÇÃO CENTRALIZADA DO SITE DO CLIENTE
+    const SITE_CONFIG = {
+      nomeEmpresa: "Sales Imóveis Palmas",
+      cidade: "Palmas, TO",
+      whatsappNumero: "5563992634882",
+      telefoneExibicao: "(63) 99263-4882",
+      email: "imoveissales.palmas@gmail.com",
+      instagram: "https://www.instagram.com/salesimoveispmw/",
+      instagramHandle: "@salesimoveispmw",
+      anoInicio: 2019,
+      notaGoogle: "5,0",
+      totalAvaliacoes: 3,
+      cores: {
+        primaria: "#1B4332",
+        fundo: "#F8F6F1",
+        texto: "#181E1B"
+      }
+    };
+
+    function consultarCategoria(categoria) {
+      const msg = `Olá, ${SITE_CONFIG.nomeEmpresa}! Vim pelo site e gostaria de consultar opções de ${categoria} em Palmas.`;
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function enviarConsulta(event) {
+      event.preventDefault();
+      const objetivo = document.querySelector('input[name="objetivo"]:checked').value;
+      const tipo = document.getElementById('tipo-imovel').value;
+      const regiao = document.getElementById('lead-regiao').value.trim();
+      const nome = document.getElementById('lead-nome').value.trim();
+
+      const linhas = [
+        `Olá, ${SITE_CONFIG.nomeEmpresa}! Vim pelo site e gostaria de atendimento.`,
+        ``,
+        `Objetivo: ${objetivo}`,
+        `Tipo de imóvel: ${tipo}`
+      ];
+      if (regiao) linhas.push(`Região/quadra: ${regiao}`);
+      if (nome) linhas.push(`Nome: ${nome}`);
+
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(linhas.join('\n'))}`, '_blank', 'noopener,noreferrer');
+    }
+
+    const header = document.getElementById('site-header');
+    const onScroll = () => {
+      if (window.scrollY > 36) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
 </body>
 </html>
