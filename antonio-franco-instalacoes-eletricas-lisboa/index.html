@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>António Franco | Lisboa (Demonstração)</title>
+  <meta name="description" content="Demonstração preparada para António Franco — Instalações Elétricas, Unipessoal Lda · Lisboa · Serviços, fotografias e valores de exemplo, alteráveis ao gosto do cliente">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="geo.region" content="ES-MC">
+  <meta name="geo.placename" content="Lisboa">
+  <meta name="theme-color" content="#101418">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="António Franco | Intervenções comerciais, renovação e relatórios técnicos em Lisboa (Demonstração)">
+  <meta property="og:description" content="Demonstração preparada para António Franco — Instalações Elétricas, Unipessoal Lda · Lisboa · Serviços, fotografias e valores de exemplo, alteráveis ao gosto do cliente">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80">
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              950: '#0D1014',
+              900: '#141920',
+              800: '#1E252F',
+              600: '#4B5563',
+              500: '#64748B'
+            },
+            stonewall: {
+              50: '#F6F7F5',
+              100: '#ECEEEB',
+              200: '#D8DDD7'
+            },
+            cobalt: {
+              600: '#1D4ED8',
+              500: '#2563EB',
+              400: '#60A5FA'
+            }
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-page: #F6F7F5;
+      --bg-ink: #0D1014;
+      --accent: #2563EB;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: #141920;
+    }
+    h1, h2, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .site-header {
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .site-header.scrolled {
+      background-color: rgba(13, 16, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn-primary {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:active { transform: scale(0.98); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    input[type="range"] { accent-color: #2563EB; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn-primary { transition: none; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt-600 selection:text-white">
+
+  <!-- Header Borderless sobre Hero (separa limpio al hacer scroll) -->
+  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+        António Franco
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/85">
+        <a href="#simulador" class="hover:text-white transition-colors duration-200">Estimativa</a>
+        <a href="#intervenções" class="hover:text-white transition-colors duration-200">Serviços</a>
+        <a href="#proceso" class="hover:text-white transition-colors duration-200">Como trabalhamos</a>
+        <a href="#contacto" class="hover:text-white transition-colors duration-200">Contacto</a>
+      </nav>
+
+      <a href="#simulador" class="btn-primary px-5 py-2.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white text-sm font-semibold">
+        Pedir estimativa
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Full-Bleed Architectural Takeover (y = 0, sin 50/50 ni barra de stats) -->
+  <section class="relative min-h-[90dvh] w-full flex items-end bg-ink-950 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Salón reformado con luz natural en Lisboa por António Franco" class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/60 to-ink-950/30"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pb-16 sm:pb-24 pt-32">
+      <h1 class="font-display text-white font-bold leading-[0.98] max-w-4xl" style="font-size: clamp(2.75rem, 6.4vw, 5.25rem);">
+        Instalações elétricas em Lisboa, do projeto à entrega.
+      </h1><p style="margin-top:14px;font:600 15px system-ui,sans-serif">Lisboa · </p>
+      <p class="mt-6 text-base sm:text-lg text-white/85 max-w-[56ch] leading-relaxed">
+        Instalações elétricas para habitação e comércio em Lisboa. Peça uma estimativa de exemplo e confirme o orçamento final após avaliação no local.
+      </p>
+      <div class="mt-8">
+        <a href="#simulador" class="btn-primary inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-cobalt-600 hover:bg-cobalt-500 text-white text-base font-semibold shadow-xl shadow-cobalt-600/25">
+          <span>Pedir estimativa</span>
+          <i class="fa-solid fa-arrow-down text-sm"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estimativa -->
+  <section id="simulador" class="py-20 sm:py-28 px-5 sm:px-8 bg-stonewall-50 border-b border-stonewall-200">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="max-w-2xl mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-ink-950">Estimativa orientativa do serviço</h2>
+        <p class="mt-3 text-base text-ink-600 leading-relaxed">
+          Escolha o tipo de serviço e a área aproximada. Valores de exemplo, confirmados após avaliação no local.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Controlos del Estimativa -->
+        <div class="lg:col-span-7 space-y-8 bg-white p-6 sm:p-8 rounded-2xl border border-stonewall-200">
+
+          <!-- Tipo de reforma (control segmentado) -->
+          <div>
+            <label class="block text-sm font-semibold text-ink-900 mb-3">Tipo de serviço</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl bg-stonewall-100 border border-stonewall-200" role="radiogroup" aria-label="Tipo de serviço">
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoIntervenção" value="integral" checked onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Instalação elétrica nova</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoIntervenção" value="cocina" onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Renovação</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoIntervenção" value="bano" onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Quadro elétrico</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="tipoIntervenção" value="parcial" onchange="recalcular()" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-lg text-sm font-medium text-ink-600 peer-checked:bg-ink-950 peer-checked:text-white transition-colors duration-200">Manutenção e avarias</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Superficie m2 -->
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label for="input-m2" class="text-sm font-semibold text-ink-900">Área aproximada</label>
+              <span class="font-display text-2xl font-bold text-ink-950 tabular"><span id="val-m2">75</span> m²</span>
+            </div>
+            <input type="range" id="input-m2" min="5" max="180" value="75" step="5" oninput="recalcular()" class="w-full h-2 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-sm text-ink-500 mt-1 tabular">
+              <span>5 m²</span>
+              <span>90 m²</span>
+              <span>180 m²</span>
+            </div>
+          </div>
+
+          <!-- Padrão -->
+          <div>
+            <label for="select-calidad" class="block text-sm font-semibold text-ink-900 mb-2">Nível de materiais</label>
+            <select id="select-calidad" onchange="recalcular()" class="w-full px-4 py-3 rounded-xl bg-stonewall-50 border border-stonewall-200 text-base text-ink-900 focus:outline-none focus:border-cobalt-600">
+              <option value="estandar">Essencial e durável</option>
+              <option value="media" selected>Equilíbrio qualidade/preço</option>
+              <option value="alta">Materiais premium</option>
+            </select>
+          </div>
+
+          <!-- Partidas adicionales -->
+          <div class="pt-4 border-t border-stonewall-200">
+            <p class="text-sm font-semibold text-ink-900 mb-3">Itens opcionais (exemplo)</p>
+            <div class="divide-y divide-stonewall-200">
+              <label class="flex items-center justify-between py-3 cursor-pointer">
+                <span class="flex items-center gap-3 text-base text-ink-900">
+                  <input type="checkbox" value="18000" data-nombre="Quadro elétrico novo" onchange="recalcular()" class="extra-item w-4 h-4 rounded text-cobalt-600">
+                  <span>Quadro elétrico novo</span>
+                </span>
+                <span class="text-sm font-semibold text-ink-600 tabular">+€ 450</span>
+              </label>
+              <label class="flex items-center justify-between py-3 cursor-pointer">
+                <span class="flex items-center gap-3 text-base text-ink-900">
+                  <input type="checkbox" value="15000" data-nombre="Tomadas e iluminação" onchange="recalcular()" class="extra-item w-4 h-4 rounded text-cobalt-600">
+                  <span>Tomadas e iluminação</span>
+                </span>
+                <span class="text-sm font-semibold text-ink-600 tabular">+€ 380</span>
+              </label>
+              <label class="flex items-center justify-between py-3 cursor-pointer">
+                <span class="flex items-center gap-3 text-base text-ink-900">
+                  <input type="checkbox" value="24000" data-nombre="Domótica / automação" onchange="recalcular()" class="extra-item w-4 h-4 rounded text-cobalt-600">
+                  <span>Domótica / automação</span>
+                </span>
+                <span class="text-sm font-semibold text-ink-600 tabular">+€ 900</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Resumen y Disparo a telefone -->
+        <div class="lg:col-span-5 bg-ink-950 text-white p-6 sm:p-8 rounded-2xl sticky top-28 space-y-6">
+          <div>
+            <p class="text-sm text-white/70">Estimativa orientativa de exemplo</p>
+            <p class="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular" id="precio-rango">
+              € 1.900 a € 2.200
+            </p>
+            <p class="mt-2 text-sm text-white/70" id="plazo-estimado">Prazo estimado: conforme o âmbito</p>
+          </div>
+
+          <div class="pt-5 border-t border-white/15 space-y-3">
+            <div>
+              <label for="lead-zona" class="block text-sm text-white/80 mb-1.5">Localidade do serviço</label>
+              <input type="text" id="lead-zona" placeholder="Ej. Vistalegre, El Carmen, Molina..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-base text-white placeholder-white/45 focus:outline-none focus:border-cobalt-400">
+            </div>
+            <div>
+              <label for="lead-nombre" class="block text-sm text-white/80 mb-1.5">O seu nome</label>
+              <input type="text" id="lead-nombre" placeholder="Ej. Javier Serrano" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-base text-white placeholder-white/45 focus:outline-none focus:border-cobalt-400">
+            </div>
+          </div>
+
+          <button type="button" onclick="enviarPresupuestotelefone()" class="btn-primary w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold flex items-center justify-center gap-2.5">
+            <i class="fa-brands fa-telefone text-xl"></i>
+            <span>Solicitar orçamento no telefone</span>
+          </button>
+
+          <p class="text-sm text-white/65 leading-relaxed">
+            Descreva o serviço e respondemos pelo contacto indicado.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intervenções Recientes en Lisboa (Layout editorial asimétrico, sin badges encima de fotografias) -->
+  <section id="intervenções" class="py-20 sm:py-28 px-5 sm:px-8 bg-white border-b border-stonewall-200">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-14 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-ink-950">Exemplos de serviços</h2>
+        <p class="mt-3 text-base text-ink-600 leading-relaxed">
+          Exemplos de apresentação para a página. Fotografias e intervenções euros entram com o material da empresa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+        <article class="lg:col-span-7 group">
+          <div class="overflow-hidden rounded-2xl bg-stonewall-100 aspect-[16/10]">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Instalação elétrica nova de exemplo em Lisboa" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="text-base font-bold text-ink-950">Instalação elétrica nova (exemplo)</h3>
+            <span class="text-sm text-ink-500 tabular">Âmbito de exemplo</span>
+          </div>
+          <p class="mt-2 text-base text-ink-600 max-w-[60ch]">
+            Execução de intervenção comercial com consultoria técnica, gestão de projeto e supervisão em todas as fases.
+          </p>
+        </article>
+
+        <div class="lg:col-span-5 flex flex-col gap-8">
+          <article class="group">
+            <div class="overflow-hidden rounded-2xl bg-stonewall-100 aspect-[16/10]">
+              <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80" alt="Renovação de exemplo em Lisboa" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="mt-4 flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-bold text-ink-950">Quadro elétrico e proteções (exemplo)</h3>
+              <span class="text-sm text-ink-500 tabular">Âmbito de exemplo</span>
+            </div>
+            <p class="mt-1.5 text-base text-ink-600">
+              Substituição e organização do quadro elétrico, com proteções diferenciais e identificação de circuitos.
+            </p>
+          </article>
+
+          <article class="group">
+            <div class="overflow-hidden rounded-2xl bg-stonewall-100 aspect-[16/10]">
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Laudo técnico de exemplo em Lisboa" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="mt-4 flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-bold text-ink-950">Laudos e consultoria (exemplo)</h3>
+              <span class="text-sm text-ink-500 tabular">Serviço de exemplo</span>
+            </div>
+            <p class="mt-1.5 text-base text-ink-600">
+              Laudos técnicos e consultoria nas áreas civil, elétrica, mecânica e ambiental para decisões seguras.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso Real en 3 Pasos + Garantía -->
+  <section id="proceso" class="py-20 sm:py-24 px-5 sm:px-8 bg-stonewall-50 border-b border-stonewall-200">
+    <div class="max-w-7xl mx-auto reveal">
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink-950 max-w-2xl">Como pedir orçamento</h2>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-stonewall-200 pt-10">
+        <div>
+          <p class="text-sm font-semibold text-cobalt-600 tabular">Passo 1</p>
+          <h3 class="mt-2 text-base font-bold text-ink-950">Descreva o serviço</h3>
+          <p class="mt-2 text-base text-ink-600 leading-relaxed">
+            Envie fotografias e uma descrição do que pretende.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-cobalt-600 tabular">Passo 2</p>
+          <h3 class="mt-2 text-base font-bold text-ink-950">Orçamento detalhado</h3>
+          <p class="mt-2 text-base text-ink-600 leading-relaxed">
+            O orçamento final depende da avaliação no local e dos materiais escolhidos.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-cobalt-600 tabular">Passo 3</p>
+          <h3 class="mt-2 text-base font-bold text-ink-950">Execução e entrega</h3>
+          <p class="mt-2 text-base text-ink-600 leading-relaxed">
+            Condições confirmadas no orçamento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto e rodapé -->
+  <footer id="contacto" class="bg-ink-950 text-white pt-16 pb-12 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Vamos falar do seu serviço em Lisboa</h2>
+          <p class="text-base text-white/75 max-w-[46ch] leading-relaxed">
+            Atendimento: Lisboa e região, a confirmar.
+          </p>
+          <div class="pt-2">
+            <a id="btn-wa-footer" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold">
+              <i class="fa-brands fa-telefone text-xl"></i>
+              <span>Chamar no telefone</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm text-white/75">
+          <p class="font-semibold text-white">Contacto</p>
+          <p>Lisboa</p>
+          <p>E-mail: afrancoieu@gmail.com</p>
+          <p>Tel / telefone: +351 218 406 725</p>
+          <p>Telefone / telefone: +351 218 406 725</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-sm text-white/75">
+          <p class="font-semibold text-white">António Franco — Instalações Elétricas, Unipessoal Lda · Página demonstrativa</p>
+          <p>Nome, cidade, telefone e e-mail euros; serviços, valores e textos são exemplos editáveis.</p>
+          <div class="flex flex-col items-start gap-2 text-cobalt-400 font-medium pt-1">
+            <button type="button" onclick="abrirLegal('aviso')" class="hover:underline">Aviso da demonstração</button>
+            <button type="button" onclick="abrirLegal('privacidad')" class="hover:underline">Privacidade</button>
+            <button type="button" onclick="abrirLegal('cookies')" class="hover:underline">Cookies</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/50">
+        <p>© 2026 António Franco · Lisboa · Página demonstrativa</p>
+        <p>Demonstração preparada para António Franco</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal-legal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-titulo">
+    <div onclick="cerrarLegal()" class="fixed inset-0 bg-ink-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-2xl bg-white border border-stonewall-200 shadow-2xl overflow-hidden">
+      <div class="p-5 bg-ink-950 text-white flex items-center justify-between">
+        <h3 id="legal-titulo" class="font-display text-lg font-bold">Informações</h3>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Cerrar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legal-contenido" class="p-6 text-sm text-ink-600 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-6 py-4 bg-stonewall-50 border-t border-stonewall-200 flex justify-end">
+        <button type="button" onclick="cerrarLegal()" class="px-5 py-2 rounded-lg bg-ink-950 text-white text-sm font-semibold">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE_CONFIG CENTRALIZADO (MOTOR B - ESPAÑA) -->
+  <script>
+    const SITE_CONFIG = {
+      pais: "BR",
+      moneda: "€",
+      nombreEmpresa: "António Franco",
+      razonSocial: "António Franco",
+      nif: "",
+      ciudad: "Lisboa",
+      direccion: "Lisboa",
+      email: "afrancoieu@gmail.com",
+      telefoneNumero: "351218406725",
+      mensajeGeneral: "Olá, vim pela página da António Franco e gostaria de pedir um orçamento.",
+      tarifasM2: {
+        integral: { base: 85, label: "Instalação elétrica nova", plazo: "conforme o âmbito" },
+        cocina: { base: 65, label: "Renovação", plazo: "conforme o âmbito" },
+        bano: { base: 45, label: "Quadro elétrico", plazo: "conforme o âmbito" },
+        parcial: { base: 30, label: "Manutenção e avarias", plazo: "conforme o âmbito" }
+      },
+      multiplicadorCalidad: {
+        estandar: 0.9,
+        media: 1.0,
+        alta: 1.25
+      }
+    };
+
+    function formatEurInt(num) {
+      return Math.round(num).toLocaleString('pt-PT') + '';
+    }
+
+    function recalcular() {
+      const tipo = document.querySelector('input[name="tipoIntervenção"]:checked')?.value || 'integral';
+      const m2 = parseInt(document.getElementById('input-m2').value, 10) || 50;
+      const calidad = document.getElementById('select-calidad').value;
+
+      document.getElementById('val-m2').innerText = m2;
+
+      const tarifa = SITE_CONFIG.tarifasM2[tipo];
+      const mult = SITE_CONFIG.multiplicadorCalidad[calidad] || 1;
+      let extras = 0;
+      document.querySelectorAll('.extra-item:checked').forEach(el => {
+        extras += parseInt(el.value, 10);
+      });
+
+      const estimadoMin = (m2 * tarifa.base * mult) + extras;
+      const estimadoMax = estimadoMin * 1.15;
+
+      document.getElementById('precio-rango').innerText = `${formatEurInt(estimadoMin)} a ${formatEurInt(estimadoMax)}`;
+      document.getElementById('plazo-estimado').innerText = `Prazo estimado: ${tarifa.plazo}`;
+    }
+
+    function enviarPresupuestotelefone() {
+      const tipo = document.querySelector('input[name="tipoIntervenção"]:checked')?.value || 'integral';
+      const m2 = document.getElementById('input-m2').value;
+      const calidadEl = document.getElementById('select-calidad');
+      const calidadTexto = calidadEl.options[calidadEl.selectedIndex].text;
+      const zona = document.getElementById('lead-zona').value.trim() || 'Lisboa';
+      const nombre = document.getElementById('lead-nombre').value.trim() || 'Cliente';
+      const rango = document.getElementById('precio-rango').innerText;
+
+      const extras = [];
+      document.querySelectorAll('.extra-item:checked').forEach(el => extras.push(el.dataset.nombre));
+
+      let msg = `*SOLICITAÇÃO DE ORÇAMENTO (${SITE_CONFIG.nombreEmpresa})*\n`;
+      msg += `• Nome: ${nombre}\n`;
+      msg += `• Cidade/localidade: ${zona}\n`;
+      msg += `• Projeto: ${SITE_CONFIG.tarifasM2[tipo].label}\n`;
+      msg += `• Área aprox.: ${m2} m²\n`;
+      msg += `• Padrão: ${calidadTexto}\n`;
+      if (extras.length) {
+        msg += `• Extras: ${extras.join(', ')}\n`;
+      }
+      msg += `• Estimativa da página: ${rango}\n\n`;
+      msg += `Gostaria de marcar uma visita técnica para orçamento fechado.`;
+
+      window.open(`tel:+351218406725'_blank', 'noopener,noreferrer');
+    }
+
+    function abrirLegal(tipo) {
+      const titulo = document.getElementById('legal-titulo');
+      const contenido = document.getElementById('legal-contenido');
+      const modal = document.getElementById('modal-legal');
+
+      if (tipo === 'aviso') {
+        titulo.innerText = 'Aviso da demonstração';
+        contenido.innerHTML = `
+          <p>Página demonstrativa:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Titular:</strong> ${SITE_CONFIG.razonSocial}</li>
+            <li><strong>Cidade:</strong> ${SITE_CONFIG.nif}</li>
+            <li><strong>Domicilio:</strong> ${SITE_CONFIG.direccion}</li>
+            <li><strong>Email:</strong> ${SITE_CONFIG.email}</li>
+          </ul>
+          <p class="text-xs text-ink-500 italic">Nota: Demostración comercial. Los datos fiscales se sustituyen por los del cliente real antes de la publicación.</p>
+        `;
+      } else if (tipo === 'privacidad') {
+        titulo.innerText = 'Privacidade';
+        contenido.innerHTML = `
+          <p>Sobre esta demonstração:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Responsável:</strong> ${SITE_CONFIG.razonSocial} (${SITE_CONFIG.direccion}).</li>
+            <li>Esta é uma página demonstrativa; nenhum dado é coletado aqui.</li>
+            <li><strong>Conservación y cesión:</strong> Esta web estática no almacena tus datos en bases de datos ni los cede a terceros.</li>
+            <li><strong>Contacto:</strong> Escreva para <strong>${SITE_CONFIG.email}</strong> .</li>
+          </ul>
+        `;
+      } else {
+        titulo.innerText = 'Cookies';
+        contenido.innerHTML = `
+          <p>Esta página demonstrativa não instala cookies publicitários.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function cerrarLegal() {
+      const modal = document.getElementById('modal-legal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      recalcular();
+      const waFooter = document.getElementById('btn-wa-footer');
+      if (waFooter) {
+        waFooter.href = `tel:+351218406725'site-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }, { passive: true });
+
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const obs = new IntersectionObserver((entries, o) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              o.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        els.forEach(el => obs.observe(el));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarLegal();
+      });
+    });
+  </script>
+<div style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#111;color:#fff;padding:10px 14px;border-radius:12px;font:14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25)">Demonstração preparada por Danilo. Nome, cidade, telefone e e-mail euros; serviços, valores e textos são de exemplo e se adaptam ao gosto do cliente antes de publicar.</div></body>
+</html>
