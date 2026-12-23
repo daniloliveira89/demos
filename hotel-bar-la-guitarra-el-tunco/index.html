@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel &amp; Bar La Guitarra | Hotel y bar en Playa El Tunco — Demo</title>
+<meta name="description" content="Demostración de sitio web para Hotel &amp; Bar La Guitarra en El Tunco: servicios, ubicación y contacto directo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F1503">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_SV">
+<meta property="og:title" content="Hotel &amp; Bar La Guitarra — Hotel y bar en Playa El Tunco (demo)">
+<meta property="og:description" content="Demostración comercial: servicios, ubicación y contacto en un solo enlace.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF6F0;
+      color: #1D120B;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Textura sutil cálida para secciones claras (Anti-AI Slop) */
+    .bg-parchment {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(rgba(133, 88, 61, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Shimmer en CTA principal */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 2.8s infinite;
+      content: '';
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    /* Scroll-Reveal ligero (JS puro) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1D120B; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 9999px; }
+  </style>
+</head>
+<body style="background:#FBF6EA">
+<div class="text-center text-xs sm:text-sm py-2 px-4 text-white" style="background:#1F1503">Demostración comercial preparada para Hotel &amp; Bar La Guitarra — no es su sitio oficial. Todo el contenido puede ajustarse a su gusto.</div>
+<header class="sticky top-0 z-40 backdrop-blur bg-white/85 border-b border-black/5">
+ <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+  <a href="#inicio" class="flex items-center gap-3 font-extrabold text-lg" style="color:#1F1503"><span>Hotel &amp; Bar La Guitarra</span></a>
+  <nav class="hidden md:flex gap-6 font-semibold text-sm"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+  <a href="https://wa.me/50323896398" target="_blank" rel="noopener" class="text-white font-bold px-4 py-2 rounded-full text-sm" style="background:#D97706"><i class="fa-brands fa-whatsapp mr-1"></i> Escríbannos</a>
+ </div>
+</header>
+<main id="inicio">
+<section class="relative text-white">
+ <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa de hotel y bar en playa el tunco" class="absolute inset-0 w-full h-full object-cover">
+ <div class="absolute inset-0" style="background:linear-gradient(100deg,#1F1503F2 20%,#1F150399 60%,#1F150333)"></div>
+ <div class="relative max-w-6xl mx-auto px-4 py-24 sm:py-32">
+  <p class="uppercase tracking-[.25em] text-sm font-bold mb-4" style="color:#FDE68A">Hotel y bar en Playa El Tunco</p>
+  <h1 class="text-4xl sm:text-6xl font-extrabold max-w-3xl leading-tight mb-5">Hotel &amp; Bar La Guitarra</h1>
+  <p class="text-lg sm:text-xl max-w-2xl text-white/90 leading-relaxed mb-8">Hotel frente al mar y bar con música en vivo en el corazón de Playa El Tunco.</p>
+  <div class="flex flex-wrap gap-3 items-center">
+   <a href="https://wa.me/50323896398" target="_blank" rel="noopener" class="bg-white font-extrabold px-6 py-3 rounded-full" style="color:#1F1503"><i class="fa-brands fa-whatsapp mr-2"></i>Consultar por WhatsApp</a>
+   <a href="#contacto" class="border border-white/70 font-bold px-6 py-3 rounded-full">Ver ubicación y contacto</a>
+   
+  </div>
+ </div>
+</section>
+<section id="servicios" class="max-w-6xl mx-auto px-4 py-16">
+ <p class="uppercase tracking-[.25em] text-xs font-extrabold mb-2" style="color:#D97706">Lo que encuentran aquí</p>
+ <h2 class="text-3xl sm:text-4xl font-extrabold mb-8" style="color:#1F1503">Servicios y experiencia</h2>
+ <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF6EA;color:#D97706"><i class="fa-solid fa-bed"></i></div><h3 class="text-xl font-bold mb-2">Habitaciones frente al mar</h3><p class="text-neutral-600 leading-relaxed">Descansen a pasos de la playa y de los spots de surf.</p></article><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF6EA;color:#D97706"><i class="fa-solid fa-guitar"></i></div><h3 class="text-xl font-bold mb-2">Música en vivo</h3><p class="text-neutral-600 leading-relaxed">Agenda semanal de bandas y ambiente bohemio.</p></article><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF6EA;color:#D97706"><i class="fa-solid fa-martini-glass"></i></div><h3 class="text-xl font-bold mb-2">Bar y menú</h3><p class="text-neutral-600 leading-relaxed">Bebidas y comida para disfrutar sin prisa.</p></article><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF6EA;color:#D97706"><i class="fa-solid fa-water-ladder"></i></div><h3 class="text-xl font-bold mb-2">Piscina</h3><p class="text-neutral-600 leading-relaxed">Para refrescarse entre el mar y la noche.</p></article></div>
+</section>
+<section id="nosotros" class="bg-white border-y border-black/5">
+ <div class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10 items-center">
+  <div><p class="uppercase tracking-[.25em] text-xs font-extrabold mb-2" style="color:#D97706">Nosotros</p>
+  <h2 class="text-3xl sm:text-4xl font-extrabold mb-5" style="color:#1F1503">Conózcannos</h2>
+  <p class="text-lg text-neutral-700 leading-relaxed mb-6">La Guitarra combina hospedaje frente al mar con uno de los bares con más ambiente de El Tunco: música en vivo, buena comida y el atardecer sobre las olas.</p>
+  <div class="space-y-3 text-neutral-800"><div class="flex gap-3"><i class="fa-solid fa-circle-check mt-1" style="color:#D97706"></i><p><strong>Ubicación:</strong> Km 42, Carretera El Litoral, Playa El Tunco, Tamanique</p></div><div class="flex gap-3"><i class="fa-solid fa-circle-check mt-1" style="color:#D97706"></i><p><strong>Ambiente:</strong> Hotel, bar y música en vivo frente al mar</p></div><div class="flex gap-3"><i class="fa-solid fa-circle-check mt-1" style="color:#D97706"></i><p><strong>Reservas:</strong> Escríbannos para consultar disponibilidad</p></div></div></div>
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-[2rem] w-full h-80 object-cover shadow-lg">
+ </div>
+</section>
+<section class="max-w-6xl mx-auto px-4 pb-16">
+ <h2 class="text-3xl font-extrabold mb-6" style="color:#1F1503">Así de fácil es contactarnos</h2>
+ <div class="grid sm:grid-cols-3 gap-5">
+  <div class="bg-white rounded-3xl p-6 border border-black/5"><p class="text-4xl font-extrabold mb-2" style="color:#D97706">1</p><h3 class="font-bold text-lg mb-1">Escríbannos</h3><p class="text-neutral-600">Por WhatsApp al +503 2389 6398, sin formularios complicados.</p></div>
+  <div class="bg-white rounded-3xl p-6 border border-black/5"><p class="text-4xl font-extrabold mb-2" style="color:#D97706">2</p><h3 class="font-bold text-lg mb-1">Consulten</h3><p class="text-neutral-600">Disponibilidad, horarios y precios actualizados, directo con el negocio.</p></div>
+  <div class="bg-white rounded-3xl p-6 border border-black/5"><p class="text-4xl font-extrabold mb-2" style="color:#D97706">3</p><h3 class="font-bold text-lg mb-1">Visítennos</h3><p class="text-neutral-600">Km 42, Carretera El Litoral, Playa El Tunco, Tamanique, La Libertad, El Salvador.</p></div>
+ </div>
+ <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover">
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover" style="filter:saturate(1.2)">
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover" style="filter:brightness(1.08)">
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover" style="filter:contrast(1.05)">
+ </div>
+ <p class="text-xs text-neutral-500 mt-3">Imágenes ilustrativas de la demostración; en el sitio final se usan las fotos reales del negocio.</p>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-16">
+ <h2 class="text-3xl font-extrabold mb-6" style="color:#1F1503">Preguntas frecuentes</h2>
+ <div class="space-y-3">
+  <details class="bg-white rounded-2xl p-5 border border-black/5"><summary class="font-bold cursor-pointer">¿Cómo pueden contactarnos?</summary><p class="mt-2 text-neutral-600">Escríbannos por WhatsApp al +503 2389 6398 y con gusto les atendemos.</p></details>
+  <details class="bg-white rounded-2xl p-5 border border-black/5"><summary class="font-bold cursor-pointer">¿Dónde estamos ubicados?</summary><p class="mt-2 text-neutral-600">Km 42, Carretera El Litoral, Playa El Tunco, Tamanique, La Libertad, El Salvador. En la sección de contacto encuentran el enlace al mapa.</p></details>
+  <details class="bg-white rounded-2xl p-5 border border-black/5"><summary class="font-bold cursor-pointer">¿Esta es la página oficial?</summary><p class="mt-2 text-neutral-600">No: es una demostración comercial. Si les gusta, el sitio final se publica con su dominio, sus fotos y sus datos actualizados.</p></details>
+ </div>
+</section>
+<section id="contacto" class="text-white" style="background:#1F1503">
+ <div class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10">
+  <div><h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Visítennos en El Tunco</h2>
+  <p class="text-white/85 text-lg leading-relaxed mb-6">Consulten disponibilidad, horarios o cualquier duda: les respondemos por WhatsApp.</p>
+  <a href="https://wa.me/50323896398" target="_blank" rel="noopener" class="inline-block bg-white font-extrabold px-6 py-3 rounded-full" style="color:#1F1503"><i class="fa-brands fa-whatsapp mr-2"></i>Escríbannos ahora</a></div>
+  <div class="bg-white text-neutral-800 rounded-[2rem] p-6 space-y-3 shadow-xl">
+   <p><i class="fa-solid fa-location-dot mr-2" style="color:#D97706"></i>Km 42, Carretera El Litoral, Playa El Tunco, Tamanique, La Libertad, El Salvador</p>
+   <p><i class="fa-solid fa-phone mr-2" style="color:#D97706"></i>Teléfono: <a class="font-semibold underline" href="tel:+50323896398">+503 2389 6398</a></p><p><i class="fa-solid fa-envelope mr-2" style="color:#D97706"></i><a class="font-semibold underline break-all" href="mailto:info@surfingeltunco.com">info@surfingeltunco.com</a></p><p><i class="fa-solid fa-share-nodes mr-2" style="color:#D97706"></i><a class="font-semibold underline" href="https://www.instagram.com/barlaguitarra/" target="_blank" rel="noopener">Instagram @barlaguitarra</a></p>
+   <p><a class="font-semibold underline" href="https://maps.google.com/?q=Hotel &amp; Bar La Guitarra+El Tunco+El+Salvador" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="bg-black text-white/75 text-sm"><div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row justify-between gap-3">
+<p><strong class="text-white">Hotel &amp; Bar La Guitarra</strong> · El Tunco, El Salvador</p>
+<p>Demostración comercial — no es el sitio oficial. Fotos ilustrativas; datos y colores a confirmar con el negocio.</p></div></footer>
+<a href="https://wa.me/50323896398" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white text-2xl flex items-center justify-center shadow-xl"><i class="fa-brands fa-whatsapp"></i></a>
+</body></html>

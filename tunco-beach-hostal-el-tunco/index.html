@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tunco Beach Hostal | Hostal en Playa El Tunco — Demo</title>
+<meta name="description" content="Demostración de sitio web para Tunco Beach Hostal en El Tunco: servicios, ubicación y contacto directo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3A2408">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_SV">
+<meta property="og:title" content="Tunco Beach Hostal — Hostal en Playa El Tunco (demo)">
+<meta property="og:description" content="Demostración comercial: servicios, ubicación y contacto en un solo enlace.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF6F0;
+      color: #1D120B;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Textura sutil cálida para secciones claras (Anti-AI Slop) */
+    .bg-parchment {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(rgba(133, 88, 61, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Shimmer en CTA principal */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 2.8s infinite;
+      content: '';
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    /* Scroll-Reveal ligero (JS puro) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1D120B; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 9999px; }
+  </style>
+</head>
+<body style="background:#FBF4EA">
+<div class="text-center text-xs sm:text-sm py-2 px-4 text-white" style="background:#3A2408">Demostración comercial preparada para Tunco Beach Hostal — no es su sitio oficial. Todo el contenido puede ajustarse a su gusto.</div>
+<header class="sticky top-0 z-40 backdrop-blur bg-white/85 border-b border-black/5">
+ <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+  <a href="#inicio" class="flex items-center gap-3 font-extrabold text-lg" style="color:#3A2408"><span>Tunco Beach Hostal</span></a>
+  <nav class="hidden md:flex gap-6 font-semibold text-sm"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+  <a href="https://wa.me/50378892552" target="_blank" rel="noopener" class="text-white font-bold px-4 py-2 rounded-full text-sm" style="background:#C2703D"><i class="fa-brands fa-whatsapp mr-1"></i> Escríbannos</a>
+ </div>
+</header>
+<main id="inicio">
+<section class="relative text-white">
+ <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa de hostal en playa el tunco" class="absolute inset-0 w-full h-full object-cover">
+ <div class="absolute inset-0" style="background:linear-gradient(100deg,#3A2408F2 20%,#3A240899 60%,#3A240833)"></div>
+ <div class="relative max-w-6xl mx-auto px-4 py-24 sm:py-32">
+  <p class="uppercase tracking-[.25em] text-sm font-bold mb-4" style="color:#FDE68A">Hostal en Playa El Tunco</p>
+  <h1 class="text-4xl sm:text-6xl font-extrabold max-w-3xl leading-tight mb-5">Tunco Beach Hostal</h1>
+  <p class="text-lg sm:text-xl max-w-2xl text-white/90 leading-relaxed mb-8">Hostal en Playa El Tunco para surfistas y viajeros que quieren estar cerca de todo.</p>
+  <div class="flex flex-wrap gap-3 items-center">
+   <a href="https://wa.me/50378892552" target="_blank" rel="noopener" class="bg-white font-extrabold px-6 py-3 rounded-full" style="color:#3A2408"><i class="fa-brands fa-whatsapp mr-2"></i>Consultar por WhatsApp</a>
+   <a href="#contacto" class="border border-white/70 font-bold px-6 py-3 rounded-full">Ver ubicación y contacto</a>
+   <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur px-4 py-2 rounded-full text-sm"><i class="fa-solid fa-star" style="color:#FCD34D"></i><span><strong>4.7</strong> · 29 reseñas en Google</span></div>
+  </div>
+ </div>
+</section>
+<section id="servicios" class="max-w-6xl mx-auto px-4 py-16">
+ <p class="uppercase tracking-[.25em] text-xs font-extrabold mb-2" style="color:#C2703D">Lo que encuentran aquí</p>
+ <h2 class="text-3xl sm:text-4xl font-extrabold mb-8" style="color:#3A2408">Servicios y experiencia</h2>
+ <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF4EA;color:#C2703D"><i class="fa-solid fa-bed"></i></div><h3 class="text-xl font-bold mb-2">Hospedaje para viajeros</h3><p class="text-neutral-600 leading-relaxed">Opciones para surfistas y grupos que recorren la costa.</p></article><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF4EA;color:#C2703D"><i class="fa-solid fa-umbrella-beach"></i></div><h3 class="text-xl font-bold mb-2">Cerca de la playa</h3><p class="text-neutral-600 leading-relaxed">A minutos de las olas de El Tunco y El Sunzal.</p></article><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF4EA;color:#C2703D"><i class="fa-solid fa-utensils"></i></div><h3 class="text-xl font-bold mb-2">Todo a mano</h3><p class="text-neutral-600 leading-relaxed">Restaurantes, bares y tiendas en la calle principal.</p></article><article class="bg-white rounded-3xl p-6 shadow-sm border border-black/5"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4" style="background:#FBF4EA;color:#C2703D"><i class="fa-solid fa-comments"></i></div><h3 class="text-xl font-bold mb-2">Reserva directa</h3><p class="text-neutral-600 leading-relaxed">Escríbannos por WhatsApp para consultar disponibilidad.</p></article></div>
+</section>
+<section id="nosotros" class="bg-white border-y border-black/5">
+ <div class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10 items-center">
+  <div><p class="uppercase tracking-[.25em] text-xs font-extrabold mb-2" style="color:#C2703D">Nosotros</p>
+  <h2 class="text-3xl sm:text-4xl font-extrabold mb-5" style="color:#3A2408">Conózcannos</h2>
+  <p class="text-lg text-neutral-700 leading-relaxed mb-6">Tunco Beach Hostal es una base práctica en El Tunco: cerca de la playa, de los restaurantes y del ambiente nocturno, con el trato cercano de un hostal de playa.</p>
+  <div class="space-y-3 text-neutral-800"><div class="flex gap-3"><i class="fa-solid fa-circle-check mt-1" style="color:#C2703D"></i><p><strong>Ubicación:</strong> Km 42, CA-2, Tamanique, Playa El Tunco</p></div><div class="flex gap-3"><i class="fa-solid fa-circle-check mt-1" style="color:#C2703D"></i><p><strong>Ambiente:</strong> Hostal de playa, relajado y social</p></div><div class="flex gap-3"><i class="fa-solid fa-circle-check mt-1" style="color:#C2703D"></i><p><strong>Reservas:</strong> Por teléfono o WhatsApp</p></div></div></div>
+  <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-[2rem] w-full h-80 object-cover shadow-lg">
+ </div>
+</section>
+<section class="max-w-6xl mx-auto px-4 pb-16">
+ <h2 class="text-3xl font-extrabold mb-6" style="color:#3A2408">Así de fácil es contactarnos</h2>
+ <div class="grid sm:grid-cols-3 gap-5">
+  <div class="bg-white rounded-3xl p-6 border border-black/5"><p class="text-4xl font-extrabold mb-2" style="color:#C2703D">1</p><h3 class="font-bold text-lg mb-1">Escríbannos</h3><p class="text-neutral-600">Por WhatsApp al +503 7889 2552, sin formularios complicados.</p></div>
+  <div class="bg-white rounded-3xl p-6 border border-black/5"><p class="text-4xl font-extrabold mb-2" style="color:#C2703D">2</p><h3 class="font-bold text-lg mb-1">Consulten</h3><p class="text-neutral-600">Disponibilidad, horarios y precios actualizados, directo con el negocio.</p></div>
+  <div class="bg-white rounded-3xl p-6 border border-black/5"><p class="text-4xl font-extrabold mb-2" style="color:#C2703D">3</p><h3 class="font-bold text-lg mb-1">Visítennos</h3><p class="text-neutral-600">Km 42, CA-2, Tamanique, Playa El Tunco, La Libertad, El Salvador.</p></div>
+ </div>
+ <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+  <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover">
+  <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover" style="filter:saturate(1.2)">
+  <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover" style="filter:brightness(1.08)">
+  <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80" alt="Imagen ilustrativa" class="rounded-3xl h-52 w-full object-cover" style="filter:contrast(1.05)">
+ </div>
+ <p class="text-xs text-neutral-500 mt-3">Imágenes ilustrativas de la demostración; en el sitio final se usan las fotos reales del negocio.</p>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-16">
+ <h2 class="text-3xl font-extrabold mb-6" style="color:#3A2408">Preguntas frecuentes</h2>
+ <div class="space-y-3">
+  <details class="bg-white rounded-2xl p-5 border border-black/5"><summary class="font-bold cursor-pointer">¿Cómo pueden contactarnos?</summary><p class="mt-2 text-neutral-600">Escríbannos por WhatsApp al +503 7889 2552 y con gusto les atendemos.</p></details>
+  <details class="bg-white rounded-2xl p-5 border border-black/5"><summary class="font-bold cursor-pointer">¿Dónde estamos ubicados?</summary><p class="mt-2 text-neutral-600">Km 42, CA-2, Tamanique, Playa El Tunco, La Libertad, El Salvador. En la sección de contacto encuentran el enlace al mapa.</p></details>
+  <details class="bg-white rounded-2xl p-5 border border-black/5"><summary class="font-bold cursor-pointer">¿Esta es la página oficial?</summary><p class="mt-2 text-neutral-600">No: es una demostración comercial. Si les gusta, el sitio final se publica con su dominio, sus fotos y sus datos actualizados.</p></details>
+ </div>
+</section>
+<section id="contacto" class="text-white" style="background:#3A2408">
+ <div class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10">
+  <div><h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Visítennos en El Tunco</h2>
+  <p class="text-white/85 text-lg leading-relaxed mb-6">Consulten disponibilidad, horarios o cualquier duda: les respondemos por WhatsApp.</p>
+  <a href="https://wa.me/50378892552" target="_blank" rel="noopener" class="inline-block bg-white font-extrabold px-6 py-3 rounded-full" style="color:#3A2408"><i class="fa-brands fa-whatsapp mr-2"></i>Escríbannos ahora</a></div>
+  <div class="bg-white text-neutral-800 rounded-[2rem] p-6 space-y-3 shadow-xl">
+   <p><i class="fa-solid fa-location-dot mr-2" style="color:#C2703D"></i>Km 42, CA-2, Tamanique, Playa El Tunco, La Libertad, El Salvador</p>
+   <p><i class="fa-solid fa-phone mr-2" style="color:#C2703D"></i>Teléfono / WhatsApp: <a class="font-semibold underline" href="tel:+50378892552">+503 7889 2552</a></p><p><i class="fa-solid fa-phone mr-2" style="color:#C2703D"></i>Teléfono: <a class="font-semibold underline" href="tel:+50377483174">+503 7748 3174</a></p><p><i class="fa-solid fa-share-nodes mr-2" style="color:#C2703D"></i><a class="font-semibold underline" href="https://www.instagram.com/tuncobeachhostal/" target="_blank" rel="noopener">Instagram @tuncobeachhostal</a></p>
+   <p><a class="font-semibold underline" href="https://maps.google.com/?q=Tunco Beach Hostal+El Tunco+El+Salvador" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="bg-black text-white/75 text-sm"><div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row justify-between gap-3">
+<p><strong class="text-white">Tunco Beach Hostal</strong> · El Tunco, El Salvador</p>
+<p>Demostración comercial — no es el sitio oficial. Fotos ilustrativas; datos y colores a confirmar con el negocio.</p></div></footer>
+<a href="https://wa.me/50378892552" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white text-2xl flex items-center justify-center shadow-xl"><i class="fa-brands fa-whatsapp"></i></a>
+</body></html>
