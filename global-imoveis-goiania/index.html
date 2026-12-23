@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Global Imóveis | Imobiliária em Goiânia, GO (Demonstração)</title>
+  <meta name="description" content="Demonstração preparada para Global Imóveis · Goiânia, GO · ★ 4,2 no Google · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Architectural Paper, Graphite & Deep Olive */
+      --bg-page: #F5F4F0;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #E8E5DC;
+      --bg-dark: #181B18;
+      --bg-dark-elevated: #232823;
+
+      --ink: #181B18;
+      --ink-muted: #555A52;
+      --ink-on-dark: #F5F4F0;
+      --ink-on-dark-muted: #C2C5BC;
+
+      --accent: #365240;
+      --accent-hover: #283E30;
+      --accent-bright: #8FB39B;
+      --accent-soft: rgba(54, 82, 64, 0.1);
+
+      --border-light: rgba(24, 27, 24, 0.12);
+      --border-dark: rgba(245, 244, 240, 0.15);
+
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --text-heading: clamp(2.15rem, 4vw, 3.3rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1240px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: clip; }
+    body { background: var(--bg-page); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: var(--text-body); color: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 60; padding-block: 1.05rem; color: #FFF; transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), padding-block 220ms var(--ease-out); border-bottom: 1px solid transparent; }
+    .site-header.is-scrolled { background: rgba(24,27,24,0.92); backdrop-filter: blur(12px); border-bottom-color: var(--border-dark); padding-block: 0.78rem; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .brand-wordmark { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 1.7rem; list-style: none; }
+    .nav-links a { font-size: var(--text-sm); font-weight: 500; color: rgba(255,255,255,0.88); transition: color 180ms var(--ease-out); }
+    .nav-links a:hover { color: var(--accent-bright); }
+    .header-cta { display: inline-flex; align-items: center; padding: 0.56rem 1.15rem; border-radius: var(--radius-sm); background: var(--accent); color: #FFF; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; transition: background-color 180ms var(--ease-out); }
+    .header-cta:hover { background: var(--accent-hover); }
+    .menu-toggle { display: none; appearance: none; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); color: #FFF; border-radius: var(--radius-sm); padding: 0.45rem 0.8rem; font-size: var(--text-sm); cursor: pointer; }
+    .mobile-drawer { display: none; position: fixed; inset: 0; z-index: 80; background: var(--bg-dark); color: #FFF; padding: 2rem var(--gutter); flex-direction: column; justify-content: space-between; }
+    .mobile-drawer.is-open { display: flex; }
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
+    .mobile-nav-list a { font-family: var(--font-display); font-size: 2.35rem; }
+
+    /* HERO FULL-BLEED ARCHITECTURE */
+    .hero { position: relative; min-height: 92dvh; display: flex; align-items: flex-end; background: var(--bg-dark); color: #FFF; overflow: hidden; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,27,24,0.42) 0%, rgba(24,27,24,0.18) 40%, rgba(24,27,24,0.84) 100%); }
+    .hero-content { position: relative; z-index: 2; padding-block: clamp(3.5rem, 8vw, 6rem); width: 100%; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(3.2rem, 7.2vw, 6.4rem); line-height: 0.94; max-width: 14ch; margin-bottom: 1.2rem; }
+    .hero-lead { max-width: 48ch; color: rgba(245,244,240,0.92); margin-bottom: 1.75rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.7rem; border-radius: var(--radius-sm); background: var(--accent); color: #FFF; border: 0; font-weight: 600; cursor: pointer; min-height: 48px; transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    .section { padding-block: clamp(4.25rem, 8vw, 6.75rem); scroll-margin-top: 4.5rem; }
+    .section--white { background: var(--bg-surface); }
+    .section--light { background: var(--bg-page); }
+    .section--dark { background: var(--bg-dark); color: var(--ink-on-dark); }
+    .section-title { font-family: var(--font-display); font-size: var(--text-heading); font-weight: 400; line-height: 1.03; max-width: 18ch; }
+    .section-subtitle { color: var(--ink-muted); max-width: 54ch; margin-top: 0.75rem; }
+    .section--dark .section-subtitle { color: var(--ink-on-dark-muted); }
+
+    /* LISTINGS FILTER */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2.5rem; margin-bottom: 2.25rem; }
+    .segmented { display: inline-flex; flex-wrap: wrap; background: var(--bg-tint); padding: 4px; border-radius: var(--radius-sm); gap: 3px; }
+    .segmented button { appearance: none; border: 0; background: transparent; color: var(--ink-muted); font-size: var(--text-sm); font-weight: 600; padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer; min-height: 40px; transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
+    .segmented button[aria-selected="true"] { background: #FFF; color: var(--ink); box-shadow: 0 1px 4px rgba(24,27,24,0.12); }
+
+    .listings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+    .listing-card { background: var(--bg-page); border: 1px solid var(--border-light); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .listing-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .listing-body { padding: 1.35rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .listing-body h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; line-height: 1.1; }
+    .listing-meta { font-size: var(--text-sm); color: var(--ink-muted); }
+    .listing-link { align-self: flex-start; appearance: none; border: 0; background: transparent; color: var(--accent); font-size: var(--text-sm); font-weight: 700; border-bottom: 1px solid var(--accent); padding-bottom: 2px; cursor: pointer; margin-top: 0.4rem; }
+
+    /* CONSULTANCY */
+    .consult-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .consult-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10.5; }
+    .consult-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .rule-list { border-top: 1px solid var(--border-dark); margin-top: 1.75rem; }
+    .rule-row { padding-block: 1.05rem; border-bottom: 1px solid var(--border-dark); font-size: var(--text-sm); }
+    .rule-row strong { display: block; color: var(--accent-bright); margin-bottom: 0.2rem; }
+    .rule-row span { color: var(--ink-on-dark-muted); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .contact-form { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: clamp(1.75rem, 3.5vw, 2.5rem); display: flex; flex-direction: column; gap: 1.15rem; }
+    .field-label { font-size: var(--text-sm); font-weight: 600; display: block; margin-bottom: 0.4rem; }
+    .input-control { width: 100%; padding: 0.78rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--bg-page); }
+    .form-feedback { display: none; padding: 1rem; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid var(--accent); font-size: var(--text-sm); }
+    .form-feedback.is-visible { display: block; }
+    .form-feedback a { font-weight: 700; color: var(--accent); text-decoration: underline; }
+
+    .site-footer { background: var(--bg-dark); color: var(--ink-on-dark-muted); padding-block: clamp(2.5rem, 5vw, 3.5rem); font-size: var(--text-sm); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+    .footer-brand { font-family: var(--font-display); font-size: 1.8rem; color: #FFF; }
+    .demo-note { margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid var(--border-dark); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) {
+      .nav-links, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .listings-grid, .consult-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body id="top">
+<div style="background:#111;color:#ddd;text-align:center;padding:.5rem 1rem;font-size:.8rem;font-family:system-ui,sans-serif">Demonstração preparada para Global Imóveis · Goiânia, GO · ★ 4,2 no Google · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente</div>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" id="brandHeader">Global Imóveis</a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#imoveis">Seleção</a></li>
+          <li><a href="#consultoria">Consultoria</a></li>
+          <li><a href="#contato">Agendar visita</a></li>
+        </ul>
+      </nav>
+      <a href="#contato" class="header-cta">Falar com corretor</a>
+      <button type="button" class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-wordmark">Global Imóveis</span><button type="button" class="menu-toggle" id="menuClose" style="display:inline-flex;">Fechar</button></div>
+    <ul class="mobile-nav-list">
+      <li><a href="#imoveis" class="mobile-nav-link">Seleção</a></li>
+      <li><a href="#consultoria" class="mobile-nav-link">Consultoria</a></li>
+      <li><a href="#contato" class="mobile-nav-link">Agendar visita</a></li>
+    </ul>
+    <a href="#contato" class="btn-primary mobile-nav-link">Falar com corretor</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=85" alt="Residência contemporânea com luz natural e arquitetura limpa" />
+      <div class="container hero-content">
+        <h1 class="hero-title">Imóveis escolhidos pela luz, planta e localização</h1>
+        <p class="hero-lead">Curadoria para compra, venda e locação com atendimento próximo do primeiro interesse até a assinatura em cartório.</p>
+        <a href="#imoveis" class="btn-primary">Explorar seleção exemplo</a>
+      </div>
+    </section>
+
+    <section class="section section--white" id="imoveis">
+      <div class="container">
+        <div class="filter-bar reveal">
+          <div>
+            <h2 class="section-title">Exemplos de vitrine filtrável</h2>
+            <p class="section-subtitle">Alterne entre compra e locação para testar o comportamento real do catálogo da imobiliária.</p>
+          </div>
+          <div class="segmented" role="tablist" id="listingTabs">
+            <button type="button" role="tab" aria-selected="true" data-filter="todos">Todos</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="compra">Compra</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="locacao">Locação</button>
+          </div>
+        </div>
+        <div class="listings-grid reveal" id="listingsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="consultoria">
+      <div class="container consult-grid reveal">
+        <div class="consult-photo">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80" alt="Interior arquitetônico amplo e iluminado" loading="lazy" />
+        </div>
+        <div>
+          <h2 class="section-title">Para quem compra e para quem anuncia</h2>
+          <p class="section-subtitle">Substituímos listas genéricas por curadoria real e acompanhamento documental transparente.</p>
+          <div class="rule-list">
+            <div class="rule-row"><strong>Curadoria para compradores</strong><span>Selecionamos apenas imóveis aderentes ao seu perfil e organizamos visitas objetivas.</span></div>
+            <div class="rule-row"><strong>Divulgação para proprietários</strong><span>Apresentação visual cuidada, qualificação de interessados e retorno claro sobre propostas.</span></div>
+            <div class="rule-row"><strong>Apoio documental</strong><span>Orientação em certidões, contrato e financiamento até a entrega das chaves.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="contato">
+      <div class="container contact-grid reveal">
+        <div>
+          <h2 class="section-title">Conte o imóvel que você procura ou deseja vender</h2>
+          <p class="section-subtitle">Receba atendimento direto de um corretor responsável, sem robôs nem disparos em massa.</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div><label class="field-label" for="rName">Seu nome</label><input id="rName" class="input-control" required placeholder="Nome completo" /></div>
+          <div><label class="field-label" for="rTopic">Interesse</label><input id="rTopic" class="input-control" value="Agendar visita / consultoria" required /></div>
+          <div><label class="field-label" for="rNotes">Detalhes (bairro, tipo ou prazo)</label><textarea id="rNotes" class="input-control" rows="3" placeholder="Ex.: apartamento 3 quartos, casa em condomínio ou anunciar imóvel"></textarea></div>
+          <button type="submit" class="btn-primary">Preparar mensagem no WhatsApp</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><p class="footer-brand" id="brandFooter">Global Imóveis</p><p id="footerCity">Imobiliária e Curadoria · Cidade e CRECI configuráveis</p></div>
+        <p>Atendimento por WhatsApp com hora marcada</p>
+      </div>
+      <p class="demo-note">Página demonstrativa de nicho (Imobiliária). Marca, imóveis exemplo, fotos e textos são fictícios e totalmente editáveis para o cliente.</p>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      nomeEmpresa: "Global Imóveis",
+      cidade: "Palmas · TO (Editável)",
+      whatsappNumero: "556232810011",
+      imoveis: [
+        { id: 1, tipo: "compra", titulo: "Casa com pátio integrado", meta: "Exemplo · Compra · 3 suítes · Área gourmet", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80" },
+        { id: 2, tipo: "compra", titulo: "Apartamento iluminado", meta: "Exemplo · Compra · 3 quartos · Varanda ampla", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80" },
+        { id: 3, tipo: "locacao", titulo: "Residência térrea contemporânea", meta: "Exemplo · Locação · Condomínio fechado", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80" }
+      ]
+    };
+    (function () {
+      'use strict';
+      document.getElementById('brandHeader').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('brandFooter').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('footerCity').textContent = `Imobiliária e Curadoria · ${SITE_CONFIG.cidade}`;
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 40), { passive: true });
+      const grid = document.getElementById('listingsGrid');
+      function render(filter) {
+        const list = filter === 'todos' ? SITE_CONFIG.imoveis : SITE_CONFIG.imoveis.filter((i) => i.tipo === filter);
+        grid.innerHTML = list.map((item) => `
+          <article class="listing-card">
+            <img src="${item.img}" alt="${item.titulo}" loading="lazy" />
+            <div class="listing-body">
+              <h3>${item.titulo}</h3>
+              <p class="listing-meta">${item.meta}</p>
+              <button type="button" class="listing-link" data-pick="${item.titulo}">Agendar visita →</button>
+            </div>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-pick]').forEach((btn) => btn.addEventListener('click', () => {
+          document.getElementById('rTopic').value = `Visita: ${btn.dataset.pick}`;
+          document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => document.getElementById('rName').focus(), 400);
+        }));
+      }
+      render('todos');
+      document.querySelectorAll('#listingTabs button').forEach((btn) => btn.addEventListener('click', () => {
+        document.querySelectorAll('#listingTabs button').forEach((b) => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        render(btn.dataset.filter);
+      }));
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('rName').value.trim();
+        const topic = document.getElementById('rTopic').value.trim();
+        const notes = document.getElementById('rNotes').value.trim();
+        const url = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(`Olá! Sou ${nome} e tenho interesse em: ${topic}. ${notes}`)}`;
+        const fb = document.getElementById('formFeedback');
+        fb.innerHTML = `Mensagem pronta para <strong>${nome}</strong>. <a href="${url}" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>.`;
+        fb.classList.add('is-visible');
+      });
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuToggle').addEventListener('click', () => drawer.classList.add('is-open'));
+      document.getElementById('menuClose').addEventListener('click', () => drawer.classList.remove('is-open'));
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => drawer.classList.remove('is-open')));
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    })();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>
