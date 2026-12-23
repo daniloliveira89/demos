@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es-ES" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurante Las Hormiguitas Gaiteras | Restaurante en Valencia — Demo</title>
+  <meta name="description" content="Demo de página web para Restaurante Las Hormiguitas Gaiteras en Valencia: carta digital, horarios y ubicación. Contenido de ejemplo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#120D0B">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="restaurant">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Restaurante Las Hormiguitas Gaiteras — Restaurante en Valencia (demo)">
+  <meta property="og:description" content="Demo con carta digital, horarios y ubicación en un solo enlace. Carta, precios y textos de ejemplo.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Schema.org JSON-LD Restaurant (España) -->
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            taberna: {
+              950: '#110C0A',
+              900: '#1C1411',
+              800: '#2D201B',
+              700: '#453129',
+              200: '#E7DDD5',
+              100: '#F4EDE7',
+              50: '#FAF7F4'
+            },
+            azafran: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#F59E0B',
+              300: '#FCD34D',
+              100: '#FEF3C7'
+            },
+            vino: {
+              600: '#9F1239',
+              500: '#BE123C',
+              400: '#FB7185'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF7F4;
+      color: #1C1411;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    .bg-stone-texture {
+      background-color: #FAF7F4;
+      background-image: radial-gradient(rgba(69, 49, 41, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmer 2.8s infinite;
+      content: '';
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #110C0A; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 9999px; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-azafran-500 selection:text-white">
+
+  <!-- Barra Superior -->
+  <div class="bg-taberna-950 text-taberna-100 py-2.5 px-4 text-xs font-medium text-center border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="topbar_hours">Horario de ejemplo — a confirmar</span>
+      </span>
+      <span class="hidden md:inline text-white/30">|</span>
+      <span class="hidden md:inline text-taberna-200/80"><i class="fa-solid fa-location-dot text-azafran-400 mr-1"></i>Valencia</span>
+    </div>
+  </div>
+
+  <!-- Header Sticky Glassmorphism -->
+  <header class="sticky top-0 z-40 bg-taberna-950/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-azafran-400 to-vino-600 text-white flex items-center justify-center text-xl shadow-lg shadow-azafran-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+          <span class="text-xl sm:text-2xl font-bold font-heading tracking-tight text-white block leading-tight">Restaurante Las Hormiguitas Gaiteras</span>
+          <span class="text-[10px] uppercase font-bold tracking-[0.18em] text-azafran-400 block">Valencia</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-wider font-semibold text-taberna-200/85">
+        <a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_menu">Carta Digital</a>
+        <a href="#menu-dia" class="hover:text-azafran-300 transition-colors" data-i18n="nav_daily">Menú del Día</a>
+        <a href="#resenas" class="hover:text-azafran-300 transition-colors" data-i18n="nav_reviews">Reseñas</a>
+        <a href="#reservar" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Reservar Mesa</a>
+        <a href="#ubicacion" class="hover:text-azafran-300 transition-colors" data-i18n="nav_location">Ubicación</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-extrabold" role="group" aria-label="Idioma / Language">
+          <button type="button" id="lang-es" onclick="setIdioma('es')" class="px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all">ES</button>
+          <button type="button" id="lang-en" onclick="setIdioma('en')" class="px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all">EN</button>
+        </div>
+        <a href="#reservar" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs shadow-lg shadow-azafran-500/20 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span data-i18n="cta_book_short">Reservar Mesa</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section Restaurante & Tapas -->
+  <section class="relative bg-taberna-950 text-white pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+    <!-- Aurora Glow cálido -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[36rem] h-[22rem] rounded-full bg-gradient-to-tr from-vino-600/20 via-azafran-500/15 to-amber-300/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[26rem] h-[20rem] rounded-full bg-azafran-600/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-azafran-400/30 backdrop-blur-md text-azafran-300 text-xs font-bold tracking-wide">
+          <i class="fa-solid fa-fire text-azafran-400"></i>
+          <span data-i18n="hero_badge">Tapas de Mercado • Brasas de Encina • Vinos D.O.</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold font-heading text-white leading-[1.08] tracking-tight" data-i18n-html="hero_title">
+          Tapas de siempre, brasas al momento y <span class="text-transparent bg-clip-text bg-gradient-to-r from-azafran-300 via-azafran-400 to-rose-400 italic">buen vino</span> para compartir.
+        </h1>
+<p style="display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:700 14px system-ui,sans-serif;">★ 4,7 en Google · 27 reseñas</p>
+
+        <p class="text-base sm:text-lg text-taberna-200/80 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed" data-i18n="hero_subtitle">
+          Producto fresco de lonja y huerta, croquetas caseras de jamón ibérico, arroces y cortes a la brasa. Consulta nuestra carta digital o reserva mesa en tres clics.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#reservar" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-azafran-400 to-azafran-500 hover:from-azafran-300 hover:to-azafran-400 text-taberna-950 font-extrabold text-sm sm:text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-azafran-500/25 active:scale-95">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span data-i18n="cta_book">Reservar Mesa por WhatsApp</span>
+          </a>
+          <a href="#carta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
+            <i class="fa-solid fa-book-open text-azafran-400"></i>
+            <span data-i18n="cta_menu">Ver Carta Digital</span>
+          </a>
+        </div>
+
+        <div class="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center lg:text-left">
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-azafran-400">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white">4,7 / 5,0 Google</p>
+              <p class="text-[11px] text-taberna-200/70" data-i18n="trust_reviews">1.605 reseñas en Google</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-azafran-300">
+              <i class="fa-solid fa-wine-glass"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_wine_title">+25 Vinos por Copa</p>
+              <p class="text-[11px] text-taberna-200/70" data-i18n="trust_wine_sub">Ribera, Rioja y Jerez</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-umbrella-beach"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_terrace_title">Salón &amp; Terraza</p>
+              <p class="text-[11px] text-taberna-200/70" data-i18n="trust_terrace_sub">Grupos y comidas de empresa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Hero -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-taberna-900 aspect-[4/5]">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Ambiente cálido del restaurante Restaurante Las Hormiguitas Gaiteras" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-taberna-950 via-taberna-950/20 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 bg-taberna-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 shadow-lg flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-azafran-400 animate-pulse"></span>
+              <span class="text-xs font-bold text-white" data-i18n="hero_pill">Carta de ejemplo</span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 bg-taberna-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-2xl flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80" alt="Presa ibérica a la brasa" class="w-12 h-12 rounded-xl object-cover border border-azafran-400/40 shrink-0">
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-azafran-400 font-bold" data-i18n="featured_kicker">Especialidad de la Casa</p>
+                  <h4 class="font-bold text-xs sm:text-sm text-white truncate" data-i18n="featured_name">Presa Ibérica a la Brasa</h4>
+                  <p class="text-[11px] text-taberna-200/70 truncate" data-i18n="featured_desc">Carbón de encina y pimientos de Padrón</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-3 py-1.5 rounded-xl bg-azafran-500/20 border border-azafran-400/40 text-azafran-300 text-xs font-extrabold">
+                21,50 €
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carta Digital Interactiva (Móvil & QR) -->
+  <section id="carta" class="bg-stone-texture py-20 px-4 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-azafran-100 border border-azafran-400/30 text-xs uppercase font-extrabold tracking-widest text-azafran-600">
+          <i class="fa-solid fa-qrcode"></i>
+          <span data-i18n="menu_kicker">Carta Digital • Móvil &amp; QR</span>
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold font-heading text-taberna-900 mt-3" data-i18n="menu_title">Nuestra carta para compartir</h2>
+        <p class="text-taberna-700/85 text-sm sm:text-base mt-3" data-i18n="menu_subtitle">
+          Precios con IVA incluido. Pregunta a nuestro equipo por las sugerencias fuera de carta del mercado de hoy.
+        </p>
+
+        <!-- Filtros por Categoría -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-8" id="filtros-categoria">
+          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-taberna-900 text-white shadow-md active:scale-95">
+            <i class="fa-solid fa-border-all mr-1.5 text-azafran-400"></i>
+            <span data-i18n="cat_all">Toda la Carta</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('tapas')" data-cat="tapas" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+            <i class="fa-solid fa-plate-wheat mr-1.5 text-azafran-600"></i>
+            <span data-i18n="cat_tapas">Tapas &amp; Para Picar</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('principales')" data-cat="principales" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+            <i class="fa-solid fa-fire-burner mr-1.5 text-azafran-600"></i>
+            <span data-i18n="cat_mains">Brasas &amp; Raciones</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('vinos')" data-cat="vinos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+            <i class="fa-solid fa-wine-bottle mr-1.5 text-vino-600"></i>
+            <span data-i18n="cat_drinks">Vinos &amp; Postres</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Dinámico de Platos -->
+      <div id="grid-productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Renderizado desde SITE_CONFIG -->
+      </div>
+
+      <!-- Nota Alérgenos -->
+      <div class="mt-10 p-5 rounded-2xl bg-white/90 backdrop-blur-sm border border-taberna-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-taberna-700 reveal">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-azafran-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-wheat-awn-circle-exclamation text-base"></i>
+          </div>
+          <p data-i18n-html="allergen_note">
+            <strong class="text-taberna-900">Información sobre alérgenos (Reglamento UE 1169/2011):</strong> Disponemos de carta específica de alérgenos y adaptamos varios platos sin gluten. Consúltanos antes de pedir.
+          </p>
+        </div>
+        <span class="shrink-0 px-3.5 py-2 rounded-xl bg-taberna-100 text-taberna-800 font-bold whitespace-nowrap" data-i18n="bread_badge">
+          Servicio de pan y picos: 1,50 €/pers.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menú del Día (Clásico Español de Mediodía) -->
+  <section id="menu-dia" class="py-16 px-4 sm:px-6 lg:px-8 bg-taberna-900 text-white border-y border-white/10">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="rounded-3xl bg-gradient-to-br from-taberna-800 to-taberna-950 border border-azafran-400/30 p-7 sm:p-10 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-8 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-azafran-500/20 text-azafran-300 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="daily_kicker">
+            Menú de ejemplo
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold font-heading" data-i18n="daily_title">Menú del Día Casero</h2>
+          <p class="text-sm text-taberna-200/80 leading-relaxed" data-i18n="daily_desc">
+            Primero a elegir (salmorejo, ensaladilla o verdura de temporada) + Segundo (pescado del día, carrillera o arroz) + Bebida + Pan + Postre casero o café.
+          </p>
+        </div>
+        <div class="md:col-span-4 text-center md:text-right space-y-3">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-taberna-200/70 block" data-i18n="daily_price_label">Precio cerrado (IVA incl.)</span>
+            <span class="text-4xl font-extrabold font-heading text-azafran-400">15,90 €</span>
+          </div>
+          <a href="#reservar" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs uppercase tracking-wider transition-all active:scale-95">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span data-i18n="cta_book_short">Reservar Mesa</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reseñas Verificadas -->
+  <section id="resenas" class="py-20 px-4 sm:px-6 lg:px-8 bg-stone-texture">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-white rounded-full border border-taberna-200 text-taberna-800 text-xs font-bold mb-3 shadow-sm">
+          <i class="fa-brands fa-google text-blue-600"></i> 4,9 ★ Google Maps
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading text-taberna-900" data-i18n="reviews_title">Reseñas de ejemplo</h2>
+        <p class="text-taberna-700/80 text-sm mt-2" data-i18n="reviews_subtitle">★ 4,7 en Google · 27 reseñas. Reseñas de ejemplo:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-azafran-100 text-azafran-600 font-bold flex items-center justify-center">AG</div>
+              <div>
+                <h4 class="font-bold text-taberna-900 text-sm">Cliente (ejemplo)</h4>
+                <p class="text-xs text-taberna-700/60">Valencia • Google</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-taberna-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-taberna-700 text-sm leading-relaxed">
+            "Las croquetas de jamón ibérico y la presa a la brasa son espectaculares. Carta muy bien cuidada, buen vino por copas y atención de diez."
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-taberna-100 text-taberna-800 font-bold flex items-center justify-center">EM</div>
+              <div>
+                <h4 class="font-bold text-taberna-900 text-sm">Cliente (ejemplo)</h4>
+                <p class="text-xs text-taberna-700/60">Valencia • ejemplo</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-taberna-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-taberna-700 text-sm leading-relaxed">
+            "Reservamos mesa para seis por WhatsApp en un minuto. El pulpo a la brasa y las bravas caseras nunca fallan. Volveremos seguro."
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-rose-100 text-vino-600 font-bold flex items-center justify-center">DR</div>
+              <div>
+                <h4 class="font-bold text-taberna-900 text-sm">Cliente (ejemplo)</h4>
+                <p class="text-xs text-taberna-700/60">Valencia • Google</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-taberna-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-taberna-700 text-sm leading-relaxed">
+            "Excelente relación calidad-precio en el menú del día y ambiente súper acogedor para cenar de tapas el viernes."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserva de Mesa Express (3 clics -> WhatsApp) -->
+  <section id="reservar" class="py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-taberna-200">
+    <div class="max-w-3xl mx-auto reveal">
+      <div class="bg-taberna-950 text-white rounded-3xl p-7 sm:p-10 shadow-2xl border border-white/10">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase font-extrabold tracking-[0.2em] text-azafran-400" data-i18n="book_kicker">Sin Comisiones de Portales</span>
+          <h2 class="text-3xl sm:text-4xl font-bold font-heading mt-2" data-i18n="book_title">Reserva tu mesa en 15 segundos</h2>
+          <p class="text-xs sm:text-sm text-taberna-200/75 mt-2" data-i18n="book_subtitle">
+            Elige día, turno y comensales. Te confirmamos directamente por WhatsApp.
+          </p>
+        </div>
+
+        <form onsubmit="enviarReservaWhatsApp(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="res-fecha" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_date">Día</label>
+              <input type="date" id="res-fecha" required class="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+            </div>
+            <div>
+              <label for="res-hora" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_time">Turno / Hora</label>
+              <select id="res-hora" class="w-full px-3.5 py-3 rounded-xl bg-taberna-900 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+                <option value="13:30">13:30 (Comida)</option>
+                <option value="14:30">14:30 (Comida)</option>
+                <option value="20:30">20:30 (Cena)</option>
+                <option value="21:30">21:30 (Cena)</option>
+                <option value="22:15">22:15 (Cena)</option>
+              </select>
+            </div>
+            <div>
+              <label for="res-personas" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_guests">Personas</label>
+              <select id="res-personas" class="w-full px-3.5 py-3 rounded-xl bg-taberna-900 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+                <option value="2 personas">2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+                <option value="5-6 personas">5–6 personas</option>
+                <option value="Grupo (+7 personas)">Grupo (+7 personas)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="res-nombre" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_name">Tu Nombre</label>
+              <input type="text" id="res-nombre" required placeholder="Ej: Carlos López" class="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+            </div>
+            <div>
+              <label for="res-zona" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_zone">Preferencia</label>
+              <select id="res-zona" class="w-full px-3.5 py-3 rounded-xl bg-taberna-900 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+                <option value="Salón interior">Salón interior</option>
+                <option value="Terraza">Terraza</option>
+                <option value="Mesa alta / Barra">Mesa alta / Barra</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-shimmer w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/30 transition-all hover:-translate-y-0.5 active:scale-95">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span data-i18n="book_submit">Solicitar Reserva por WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación & Horarios -->
+  <section id="ubicacion" class="py-20 bg-taberna-900 text-white px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+      <div class="space-y-6">
+        <span class="text-xs uppercase font-bold text-azafran-400 tracking-[0.2em]" data-i18n="loc_kicker">Dónde Estamos</span>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading" data-i18n="loc_title">Te esperamos en Valencia</h2>
+        <p class="text-taberna-200/80 leading-relaxed text-sm sm:text-base" data-i18n="loc_subtitle">
+          Dirección y horario a confirmar con el negocio. Ven a tapear en barra, comer de menú o disfrutar de una cena tranquila.
+        </p>
+
+        <div class="space-y-4 pt-2 text-sm text-taberna-100">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-azafran-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_addr_label">Dirección:</strong>
+              <span>Valencia — dirección a confirmar con el negocio</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-clock text-azafran-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_hours_label">Horario:</strong>
+              <span data-i18n="loc_hours_val">Horario de ejemplo — a confirmar con el negocio</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_wa_label">Teléfono y Reservas WhatsApp:</strong>
+              <span>+34 652 88 16 78</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span data-i18n="cta_maps">Cómo Llegar (Google Maps)</span>
+          </a>
+          <a id="btn-wa-direct" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('ubicacion_wa')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span data-i18n="cta_wa_direct">Escribir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl relative aspect-[4/3]">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="Salón y barra de Restaurante Las Hormiguitas Gaiteras" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-taberna-950/90 via-transparent to-transparent flex items-end p-5 sm:p-6">
+          <div class="bg-taberna-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 w-full flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] text-azafran-400 font-bold uppercase tracking-wider">Salón Climatizado • Terraza</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5" data-i18n="space_caption">Mesas para parejas y grupos</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30 whitespace-nowrap" data-i18n="open_badge">Demo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer con Kit Legal Obligatorio España -->
+  <footer class="bg-taberna-950 text-taberna-200/70 pt-14 pb-10 px-4 sm:px-6 lg:px-8 text-xs border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-2.5">
+          <span class="font-heading text-lg font-bold text-white block">Restaurante Las Hormiguitas Gaiteras</span>
+          <p class="leading-relaxed text-taberna-200/65" data-i18n="footer_about">
+            Tapas tradicionales, brasas de encina y vinos seleccionados en Valencia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_contact">Contacto</h4>
+          <p class="leading-relaxed">
+            Valencia<br>
+            Valencia, España<br>
+            Tel / WhatsApp: +34 652 88 16 78<br>
+            </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_nav">Navegación</h4>
+          <ul class="space-y-2">
+            <li><a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_menu">Carta Digital</a></li>
+            <li><a href="#menu-dia" class="hover:text-azafran-300 transition-colors" data-i18n="nav_daily">Menú del Día</a></li>
+            <li><a href="#resenas" class="hover:text-azafran-300 transition-colors" data-i18n="nav_reviews">Reseñas</a></li>
+            <li><a href="#reservar" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Reservar Mesa</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_legal">Cumplimiento Legal (ES)</h4>
+          <p class="leading-relaxed mb-3">
+            Reglamento (UE) 2016/679 (RGPD), LOPDGDD y Ley 34/2002 (LSSI-CE).
+          </p>
+          <div class="flex flex-wrap gap-x-3 gap-y-2 text-azafran-400 font-semibold">
+            <button type="button" onclick="abrirLegal('aviso')" class="hover:underline focus:outline-none">Aviso Legal</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('privacidad')" class="hover:underline focus:outline-none">Privacidad (RGPD)</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('cookies')" class="hover:underline focus:outline-none">Cookies</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-taberna-200/50">
+        <p>© 2026 Restaurante Las Hormiguitas Gaiteras Todos los derechos reservados. Valencia, España.</p>
+        <p>Demo Motor C (Restaurante) — <span class="text-taberna-200/75 font-semibold">CORE - Web Design (España)</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Kit Legal -->
+  <div id="modal-legal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-titulo">
+    <div onclick="cerrarLegal()" class="fixed inset-0 bg-taberna-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white border border-taberna-200 shadow-2xl overflow-hidden">
+      <div class="p-5 bg-taberna-950 text-white flex items-center justify-between">
+        <h3 id="legal-titulo" class="font-heading text-lg font-bold">Información Legal</h3>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Cerrar modal legal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legal-contenido" class="p-6 text-xs sm:text-sm text-taberna-700 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-6 py-4 bg-taberna-50 border-t border-taberna-200 flex justify-end">
+        <button type="button" onclick="cerrarLegal()" class="px-5 py-2 rounded-xl bg-taberna-900 hover:bg-taberna-800 text-white text-xs font-bold transition-colors">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante WhatsApp -->
+  <div class="fixed bottom-5 right-5 z-30 flex items-center group">
+    <span class="mr-3 px-3.5 py-2 rounded-xl bg-taberna-950/95 text-white text-xs font-semibold shadow-xl border border-white/10 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" data-i18n="fab_tooltip">
+      Reservar mesa por WhatsApp
+    </span>
+    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-all duration-300" aria-label="Reservar por WhatsApp">
+      <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-20"></span>
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- CONFIGURACIÓN CENTRALIZADA SITE_CONFIG (ESPAÑA - RESTAURANTE / TAPAS) -->
+  <script>
+    const SITE_CONFIG = {
+      pais: "ES",
+      moneda: "€",
+      nombreEmpresa: "Restaurante Las Hormiguitas Gaiteras",
+      razonSocial: "Restaurante Las Hormiguitas Gaiteras",
+      nif: "",
+      ciudad: "Valencia",
+      direccion: "Valencia",
+      googleMapsUrl: "https://maps.google.com/?q=Mi+amore+-+Restaurante+Valencia",
+      email: "",
+      whatsappNumero: "34652881678",
+      mensajeDirecto: {
+        es: "¡Hola! Vengo de la web de Restaurante Las Hormiguitas Gaiteras y me gustaría consultar disponibilidad para reservar mesa.",
+        en: "Hi! I found Restaurante Las Hormiguitas Gaiteras online and would like to check table availability."
+      },
+      i18n: {
+        es: {
+          topbar_hours: "Horario de ejemplo — a confirmar",
+          nav_menu: "Carta Digital",
+          nav_daily: "Menú del Día",
+          nav_reviews: "Reseñas",
+          nav_book: "Reservar Mesa",
+          nav_location: "Ubicación",
+          cta_book_short: "Reservar Mesa",
+          hero_badge: "Tapas de Mercado • Brasas de Encina • Vinos D.O.",
+          hero_title: 'Tapas de siempre, brasas al momento y <span class="text-transparent bg-clip-text bg-gradient-to-r from-azafran-300 via-azafran-400 to-rose-400 italic">buen vino</span> para compartir.',
+          hero_subtitle: "Producto fresco de lonja y huerta, croquetas caseras de jamón ibérico, arroces y cortes a la brasa. Consulta nuestra carta digital o reserva mesa en tres clics.",
+          cta_book: "Reservar Mesa por WhatsApp",
+          cta_menu: "Ver Carta Digital",
+          trust_reviews: "1.605 reseñas en Google",
+          trust_wine_title: "+25 Vinos por Copa",
+          trust_wine_sub: "Ribera, Rioja y Jerez",
+          trust_terrace_title: "Salón & Terraza",
+          trust_terrace_sub: "Grupos y comidas de empresa",
+          hero_pill: "Carta de ejemplo",
+          featured_kicker: "Especialidad de la Casa",
+          featured_name: "Presa Ibérica a la Brasa",
+          featured_desc: "Carbón de encina y pimientos de Padrón",
+          menu_kicker: "Carta Digital • Móvil & QR",
+          menu_title: "Nuestra carta para compartir",
+          menu_subtitle: "Precios con IVA incluido. Pregunta a nuestro equipo por las sugerencias fuera de carta del mercado de hoy.",
+          cat_all: "Toda la Carta",
+          cat_tapas: "Tapas & Para Picar",
+          cat_mains: "Brasas & Raciones",
+          cat_drinks: "Vinos & Postres",
+          allergen_note: '<strong class="text-taberna-900">Información sobre alérgenos (Reglamento UE 1169/2011):</strong> Disponemos de carta específica de alérgenos y adaptamos varios platos sin gluten. Consúltanos antes de pedir.',
+          bread_badge: "Servicio de pan y picos: 1,50 €/pers.",
+          daily_kicker: "Menú de ejemplo",
+          daily_title: "Menú del Día Casero",
+          daily_desc: "Primero a elegir (salmorejo, ensaladilla o verdura de temporada) + Segundo (pescado del día, carrillera o arroz) + Bebida + Pan + Postre casero o café.",
+          daily_price_label: "Precio cerrado (IVA incl.)",
+          reviews_title: "Reseñas de ejemplo",
+          reviews_subtitle: "★ 4,7 en Google · 27 reseñas. Reseñas de ejemplo:",
+          book_kicker: "Sin Comisiones de Portales",
+          book_title: "Reserva tu mesa en 15 segundos",
+          book_subtitle: "Elige día, turno y comensales. Te confirmamos directamente por WhatsApp.",
+          book_date: "Día",
+          book_time: "Turno / Hora",
+          book_guests: "Personas",
+          book_name: "Tu Nombre",
+          book_zone: "Preferencia",
+          book_submit: "Solicitar Reserva por WhatsApp",
+          loc_kicker: "Dónde Estamos",
+          loc_title: "Te esperamos en Valencia",
+          loc_subtitle: "Dirección y horario a confirmar con el negocio. Ven a tapear en barra, comer de menú o disfrutar de una cena tranquila.",
+          loc_addr_label: "Dirección:",
+          loc_hours_label: "Horario:",
+          loc_hours_val: "Horario de ejemplo — a confirmar con el negocio",
+          loc_wa_label: "Teléfono y Reservas WhatsApp:",
+          cta_maps: "Cómo Llegar (Google Maps)",
+          cta_wa_direct: "Escribir por WhatsApp",
+          space_caption: "Mesas para parejas y grupos",
+          open_badge: "Demo",
+          footer_about: "Tapas tradicionales, brasas de encina y vinos seleccionados en Valencia.",
+          footer_contact: "Contacto",
+          footer_nav: "Navegación",
+          footer_legal: "Cumplimiento Legal (ES)",
+          fab_tooltip: "Reservar mesa por WhatsApp"
+        },
+        en: {
+          topbar_hours: "Example opening hours — to be confirmed",
+          nav_menu: "Digital Menu",
+          nav_daily: "Daily Set Menu",
+          nav_reviews: "Reviews",
+          nav_book: "Book a Table",
+          nav_location: "Location",
+          cta_book_short: "Book a Table",
+          hero_badge: "Market Tapas • Oak-Charcoal Grill • D.O. Wines",
+          hero_title: 'Authentic Spanish tapas, charcoal grill &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-azafran-300 via-azafran-400 to-rose-400 italic">fine wine</span> to share.',
+          hero_subtitle: "Fresh fish market and seasonal produce, homemade Ibérico ham croquettes, rice dishes, and oak-grilled cuts. Browse our menu or book a table in three clicks.",
+          cta_book: "Book via WhatsApp",
+          cta_menu: "Explore Digital Menu",
+          trust_reviews: "1.605 Google reviews",
+          trust_wine_title: "25+ Wines by the Glass",
+          trust_wine_sub: "Ribera, Rioja & Sherry",
+          trust_terrace_title: "Dining Room & Terrace",
+          trust_terrace_sub: "Couples & group dining",
+          hero_pill: "Example menu",
+          featured_kicker: "House Specialty",
+          featured_name: "Charcoal-Grilled Ibérico Pork",
+          featured_desc: "Holm oak embers & Padrón peppers",
+          menu_kicker: "Digital Menu • Mobile & QR",
+          menu_title: "Our Menu to Share",
+          menu_subtitle: "Prices include VAT. Ask our staff about today's fresh market specials off the menu.",
+          cat_all: "Full Menu",
+          cat_tapas: "Tapas & Starters",
+          cat_mains: "Grill & Mains",
+          cat_drinks: "Wines & Desserts",
+          allergen_note: '<strong class="text-taberna-900">Allergen information (EU Regulation 1169/2011):</strong> Full allergen chart available and several gluten-free options on request. Please ask before ordering.',
+          bread_badge: "Bread & breadsticks service: 1,50 €/guest",
+          daily_kicker: "Example set menu",
+          daily_title: "Homemade Daily Set Menu",
+          daily_desc: "Starter of choice (salmorejo, ensaladilla, or seasonal greens) + Main (fish of the day, braised pork cheek, or rice) + Drink + Bread + Homemade dessert or coffee.",
+          daily_price_label: "Fixed price (VAT incl.)",
+          reviews_title: "Example reviews",
+          reviews_subtitle: "★ 4,7 en Google · 27 reseñas. Example reviews:",
+          book_kicker: "Direct Booking • No Fees",
+          book_title: "Book your table in 15 seconds",
+          book_subtitle: "Pick your date, time, and party size. We'll confirm directly on WhatsApp.",
+          book_date: "Date",
+          book_time: "Time Slot",
+          book_guests: "Guests",
+          book_name: "Your Name",
+          book_zone: "Seating",
+          book_submit: "Request Table via WhatsApp",
+          loc_kicker: "Find Us",
+          loc_title: "Visit us at Valencia",
+          loc_subtitle: "Address and opening hours to be confirmed. Drop by for tapas at the bar, our weekday set menu, or a relaxed dinner.",
+          loc_addr_label: "Address:",
+          loc_hours_label: "Opening Hours:",
+          loc_hours_val: "Example opening hours — to be confirmed",
+          loc_wa_label: "Phone & WhatsApp Bookings:",
+          cta_maps: "Directions (Google Maps)",
+          cta_wa_direct: "Message on WhatsApp",
+          space_caption: "Tables for couples & groups",
+          open_badge: "Demo",
+          footer_about: "Traditional Spanish tapas, oak-charcoal grill, and curated wines in Valencia.",
+          footer_contact: "Contact",
+          footer_nav: "Navigation",
+          footer_legal: "Legal Compliance (ES)",
+          fab_tooltip: "Book a table via WhatsApp"
+        }
+      },
+      platos: [
+        {
+          id: "croquetas-iberico",
+          categoria: "tapas",
+          precio: 11.50,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Croquetas Cremosas de Jamón Ibérico (8 uds.)",
+            descripcion: "Bechamel suave de leche fresca infusionada con hueso de jamón y rebozado crujiente de panko casero.",
+            etiqueta: "Top Tapas",
+            alergenos: "Lácteos • Gluten"
+          },
+          en: {
+            nombre: "Creamy Ibérico Ham Croquettes (8 pcs)",
+            descripcion: "Velvety béchamel infused with Ibérico ham bone and crisp homemade panko crust.",
+            etiqueta: "Top Tapas",
+            alergenos: "Dairy • Gluten"
+          }
+        },
+        {
+          id: "patatas-bravas",
+          categoria: "tapas",
+          precio: 8.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Bravas de la Casa con Alioli Ahumado",
+            descripcion: "Patata agria confitada y frita al momento con nuestra salsa brava casera de pimentón de la Vera y alioli suave.",
+            etiqueta: "Clásico ES",
+            alergenos: "Sin Gluten • Vegetariano"
+          },
+          en: {
+            nombre: "House Patatas Bravas & Smoked Aioli",
+            descripcion: "Crispy confit potatoes with homemade Vera paprika brava sauce and mild garlic aioli.",
+            etiqueta: "Spanish Classic",
+            alergenos: "Gluten-Free • Vegetarian"
+          }
+        },
+        {
+          id: "jamon-bellota",
+          categoria: "tapas",
+          precio: 22.00,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Jamón Ibérico de Bellota Cortado a Cuchillo",
+            descripcion: "Ración generosa (100 g) de Guijuelo D.O. servido con picos artesanos de Jerez y pan con tomate.",
+            etiqueta: "D.O. Guijuelo",
+            alergenos: "Sin Gluten (sin pan)"
+          },
+          en: {
+            nombre: "Hand-Carved Acorn-Fed Ibérico Ham",
+            descripcion: "Generous 100g plate of D.O. Guijuelo Ibérico ham served with Jerez breadsticks and tomato bread.",
+            etiqueta: "D.O. Guijuelo",
+            alergenos: "GF without bread"
+          }
+        },
+        {
+          id: "presa-iberica",
+          categoria: "principales",
+          precio: 21.50,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Presa Ibérica a la Brasa de Encina",
+            descripcion: "Corte jugoso marcado al carbón, trinchado con escamas de sal, pimientos de Padrón y patatas panaderas.",
+            etiqueta: "Brasas",
+            alergenos: "Sin Gluten • Sin Lactosa"
+          },
+          en: {
+            nombre: "Oak-Grilled Ibérico Pork Shoulder",
+            descripcion: "Juicy charcoal-seared cut sliced with flaky sea salt, Padrón peppers, and roasted potatoes.",
+            etiqueta: "Charcoal Grill",
+            alergenos: "Gluten-Free • Dairy-Free"
+          }
+        },
+        {
+          id: "pulpo-brasa",
+          categoria: "principales",
+          precio: 23.00,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Pata de Pulpo a la Brasa & Parmentier",
+            descripcion: "Pata tierna terminada en parrilla sobre parmentier cremosa de patata trufada y aceite de pimentón.",
+            etiqueta: "Para Compartir",
+            alergenos: "Moluscos • Sin Gluten"
+          },
+          en: {
+            nombre: "Grilled Octopus & Truffle Parmentier",
+            descripcion: "Tender charcoal-finished octopus leg over creamy truffled potato mash and smoked paprika oil.",
+            etiqueta: "To Share",
+            alergenos: "Molluscs • Gluten-Free"
+          }
+        },
+        {
+          id: "arroz-senyoret",
+          categoria: "principales",
+          precio: 19.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Arroz del Senyoret (Por Persona)",
+            descripcion: "Arroz bomba en caldo de roca y ñora con gamba roja pelada, calamar y alioli suave. Mínimo 2 personas.",
+            etiqueta: "Mín. 2 Pers.",
+            alergenos: "Crustáceos • Sin Gluten"
+          },
+          en: {
+            nombre: "Seafood 'Senyoret' Rice (Per Guest)",
+            descripcion: "Bomba rice simmered in rockfish broth with peeled red prawns, squid, and mild aioli. Min. 2 guests.",
+            etiqueta: "Min. 2 Guests",
+            alergenos: "Shellfish • Gluten-Free"
+          }
+        },
+        {
+          id: "ribera-copa",
+          categoria: "vinos",
+          precio: 4.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Copa Ribera del Duero Crianza",
+            descripcion: "100% Tempranillo con 12 meses en barrica de roble francés. Botella completa disponible por 21,00 €.",
+            etiqueta: "Bodega",
+            alergenos: "Sulfitos"
+          },
+          en: {
+            nombre: "Ribera del Duero Crianza (Glass)",
+            descripcion: "100% Tempranillo aged 12 months in French oak barrels. Full bottle available for 21,00 €.",
+            etiqueta: "Wine Cellar",
+            alergenos: "Sulfites"
+          }
+        },
+        {
+          id: "torrija-brioche",
+          categoria: "vinos",
+          precio: 6.90,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Torrija Caramelizada de Brioche",
+            descripcion: "Pan brioche empapado en leche infusionada con canela y limón, caramelizada al soplete con helado de vainilla.",
+            etiqueta: "Postre Estrella",
+            alergenos: "Gluten • Lácteos • Huevo"
+          },
+          en: {
+            nombre: "Caramelized Brioche Torrija",
+            descripcion: "Spanish-style brioche French toast infused with cinnamon and lemon, torched to order with vanilla gelato.",
+            etiqueta: "Top Dessert",
+            alergenos: "Gluten • Dairy • Egg"
+          }
+        },
+        {
+          id: "tarta-queso-horno",
+          categoria: "vinos",
+          precio: 6.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Tarta de Queso Manchego al Horno",
+            descripcion: "Textura cremosa al centro con mezcla de queso manchego curado y queso crema artesanal.",
+            etiqueta: "Casera",
+            alergenos: "Lácteos • Huevo"
+          },
+          en: {
+            nombre: "Baked Manchego Cheesecake",
+            descripcion: "Creamy-centered baked cheesecake made with aged Manchego and artisan cream cheese.",
+            etiqueta: "Homemade",
+            alergenos: "Dairy • Egg"
+          }
+        }
+      ]
+    };
+
+    let idiomaActual = 'es';
+    let categoriaActual = 'todos';
+
+    function formatEur(valor) {
+      return valor.toFixed(2).replace('.', ',');
+    }
+
+    function trackWhatsappClick(origen) {
+      try {
+        const key = 'wa_clicks_demo_rest';
+        const prev = JSON.parse(localStorage.getItem(key) || '[]');
+        prev.push({ origen, ts: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(prev.slice(-30)));
+      } catch (_) {}
+    }
+
+    function actualizarEnlaces() {
+      const waMsg = SITE_CONFIG.mensajeDirecto[idiomaActual] || SITE_CONFIG.mensajeDirecto.es;
+      const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(waMsg)}`;
+      ['btn-wa-direct', 'btn-floating-whatsapp'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+      const mapsEl = document.getElementById('btn-maps-location');
+      if (mapsEl) mapsEl.href = SITE_CONFIG.googleMapsUrl;
+    }
+
+    function setIdioma(lang) {
+      idiomaActual = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'es-ES';
+      const dict = SITE_CONFIG.i18n[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      const btnEs = document.getElementById('lang-es');
+      const btnEn = document.getElementById('lang-en');
+      if (lang === 'es') {
+        btnEs.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all';
+        btnEs.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all';
+      }
+
+      actualizarEnlaces();
+      renderizarCarta(categoriaActual);
+    }
+
+    function renderizarCarta(categoriaFiltro = 'todos') {
+      categoriaActual = categoriaFiltro;
+      const container = document.getElementById('grid-productos');
+      container.innerHTML = '';
+
+      const filtrados = categoriaFiltro === 'todos'
+        ? SITE_CONFIG.platos
+        : SITE_CONFIG.platos.filter(p => p.categoria === categoriaFiltro);
+
+      filtrados.forEach(plato => {
+        const t = plato[idiomaActual] || plato.es;
+        const card = document.createElement('article');
+        card.className = "bg-white rounded-3xl overflow-hidden border border-taberna-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group";
+
+        card.innerHTML = `
+          <div>
+            <div class="relative h-56 overflow-hidden bg-taberna-100">
+              <img src="${plato.imagen}" alt="${t.nombre}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-taberna-950/60 via-transparent to-transparent"></div>
+              ${t.etiqueta ? `
+                <span class="absolute top-3 left-3 ${plato.destaque ? 'bg-azafran-500 text-taberna-950' : 'bg-white/95 text-taberna-900'} backdrop-blur-sm text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                  ${t.etiqueta}
+                </span>
+              ` : ''}
+              <div class="absolute bottom-3 right-3 bg-taberna-950/90 text-azafran-300 text-sm font-extrabold px-3.5 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+                ${formatEur(plato.precio)} ${SITE_CONFIG.moneda}
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-azafran-600 bg-azafran-100/80 px-2.5 py-0.5 rounded-md">${t.alergenos}</span>
+              </div>
+              <h3 class="font-bold text-lg text-taberna-950 font-heading group-hover:text-azafran-600 transition-colors">${t.nombre}</h3>
+              <p class="text-xs text-taberna-700/85 mt-2 leading-relaxed">${t.descripcion}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filtrarCategoria(cat) {
+      document.querySelectorAll('.btn-filtro').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-taberna-900 text-white shadow-md active:scale-95";
+        } else {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95";
+        }
+      });
+      renderizarCarta(cat);
+    }
+
+    function enviarReservaWhatsApp(e) {
+      e.preventDefault();
+      const fecha = document.getElementById('res-fecha').value;
+      const hora = document.getElementById('res-hora').value;
+      const personas = document.getElementById('res-personas').value;
+      const nombre = document.getElementById('res-nombre').value.trim();
+      const zona = document.getElementById('res-zona').value;
+
+      const msg = idiomaActual === 'en'
+        ? `*🍽️ TABLE RESERVATION — ${SITE_CONFIG.nombreEmpresa}*\n• Name: ${nombre}\n• Date: ${fecha}\n• Time: ${hora}\n• Party: ${personas}\n• Seating: ${zona}\n\nCould you please confirm availability? Thanks!`
+        : `*🍽️ SOLICITUD DE RESERVA — ${SITE_CONFIG.nombreEmpresa}*\n• Nombre: ${nombre}\n• Día: ${fecha}\n• Turno: ${hora}\n• Comensales: ${personas}\n• Preferencia: ${zona}\n\n¿Me confirmáis disponibilidad? ¡Gracias!`;
+
+      trackWhatsappClick('form_reserva');
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function abrirLegal(tipo) {
+      const tituloEl = document.getElementById('legal-titulo');
+      const contenidoEl = document.getElementById('legal-contenido');
+      const modal = document.getElementById('modal-legal');
+
+      if (tipo === 'aviso') {
+        tituloEl.innerText = 'Aviso Legal (LSSI-CE)';
+        contenidoEl.innerHTML = `
+          <p>En cumplimiento del artículo 10 de la <strong>Ley 34/2002 (LSSI-CE)</strong>:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Titular / Razón Social:</strong> ${SITE_CONFIG.razonSocial}</li>
+            <li><strong>NIF / CIF:</strong> ${SITE_CONFIG.nif}</li>
+            <li><strong>Domicilio social:</strong> ${SITE_CONFIG.direccion}</li>
+            <li><strong>Correo electrónico:</strong> ${SITE_CONFIG.email}</li>
+          </ul>
+          <p class="text-xs text-taberna-700/70 italic">Nota: Página de demostración. Los datos fiscales se sustituyen por los reales del cliente antes de la publicación definitiva.</p>
+        `;
+      } else if (tipo === 'privacidad') {
+        tituloEl.innerText = 'Política de Privacidad (RGPD)';
+        contenidoEl.innerHTML = `
+          <p>De conformidad con el <strong>Reglamento (UE) 2016/679 (RGPD)</strong> y la <strong>LOPDGDD</strong>:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Responsable:</strong> ${SITE_CONFIG.razonSocial} (${SITE_CONFIG.direccion}).</li>
+            <li><strong>Finalidad:</strong> Gestión de reservas de mesa y consultas enviadas voluntariamente vía WhatsApp.</li>
+            <li><strong>Cesión de datos:</strong> No se ceden datos a terceros ni se almacenan en bases de datos propias de esta web.</li>
+            <li><strong>Derechos:</strong> Acceso, rectificación y supresión escribiendo a <strong>${SITE_CONFIG.email}</strong> (AEPD: www.aepd.es).</li>
+          </ul>
+        `;
+      } else {
+        tituloEl.innerText = 'Política de Cookies';
+        contenidoEl.innerHTML = `
+          <p>Este sitio web es 100% estático y <strong>no utiliza cookies publicitarias ni de seguimiento analítico de terceros</strong> (Google Analytics, Meta Pixel, etc.), cumpliendo con la guía de la AEPD.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function cerrarLegal() {
+      const modal = document.getElementById('modal-legal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Preseleccionar fecha de hoy en el formulario de reserva
+      const fechaEl = document.getElementById('res-fecha');
+      if (fechaEl) {
+        const hoy = new Date().toISOString().split('T')[0];
+        fechaEl.value = hoy;
+        fechaEl.min = hoy;
+      }
+
+      actualizarEnlaces();
+      renderizarCarta('todos');
+
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        els.forEach(el => observer.observe(el));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarLegal();
+      });
+    });
+  </script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111827;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:10px 14px;">Demo de muestra preparada por Danilo. Nombre y WhatsApp reales; carta, precios, horarios y textos son de ejemplo y se adaptan antes de publicar.</div>
+</body>
+</html>
