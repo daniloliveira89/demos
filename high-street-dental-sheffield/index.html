@@ -1,220 +1,1306 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>High Street Dental Limited | Dental Care in Sheffield (Mosborough) (Demo)</title>
-<meta name="description" content="Demo website prepared for High Street Dental Limited, dental care in Sheffield (Mosborough). Example layout — everything can be changed.">
-<style>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>High Street Dental Limited | Sheffield (Demo)</title>
+  <meta name="description" content="Demonstração de site de alta autoridade para clínica odontológica: diagnóstico 3D, seletor interativo de tratamentos, corpo clínico e agendamento direto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
     :root {
-      --bg: #FFFFFF;
-      --card: #FFFFFF;
-      --ink: #1B2430;
-      --muted: #556070;
-      --cobalt: #1B2430;
-      --amber: #8A8F98;
-      --line: rgba(27, 36, 48, 0.12);
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
+      /* Porcelain, Deep Ocean Slate & Surgical Teal */
+      --bg-page: #F3F6F5;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #E5ECEA;
+      --bg-dark: #0A181D;
+      --bg-dark-elevated: #11252C;
+
+      --ink: #0C1B21;
+      --ink-muted: #43575E;
+      --ink-on-dark: #F4F8F7;
+      --ink-on-dark-muted: #AFC1C6;
+
+      --accent: #0D7A72;
+      --accent-hover: #09615A;
+      --accent-bright: #3AB5AA;
+      --accent-soft: rgba(13, 122, 114, 0.1);
+
+      --border-light: rgba(12, 27, 33, 0.11);
+      --border-dark: rgba(244, 248, 247, 0.15);
+
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      --text-heading: clamp(2.15rem, 4vw, 3.35rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1220px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --radius: 16px;
+      --radius-sm: 9px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
-    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
 
-    .demo-bar { background: var(--ink); color: #DDE3EB; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; letter-spacing: 0.04em; }
-    header {
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      overflow-x: clip;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: var(--text-body); color: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ==================== SCROLL PROGRESS BAR ==================== */
+    .scroll-progress {
       position: fixed;
-      top: 29px;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 90;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent-bright);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* ==================== HEADER ==================== */
+    .site-header {
+      position: fixed;
+      top: 0;
       left: 0;
       right: 0;
-      z-index: 80;
-      padding: 1rem 5vw;
+      z-index: 60;
+      color: var(--ink-on-dark);
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      padding-block: 1.15rem;
+      transition: background-color 220ms var(--ease-out),
+                  border-color 220ms var(--ease-out),
+                  padding-block 220ms var(--ease-out),
+                  backdrop-filter 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(10, 24, 29, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-dark);
+      padding-block: 0.78rem;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      line-height: 1;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent-bright);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: rgba(244, 248, 247, 0.86);
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-bright);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.58rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .header-cta:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      appearance: none;
+      background: rgba(244, 248, 247, 0.12);
+      border: 1px solid rgba(244, 248, 247, 0.22);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.8rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background-color: var(--bg-dark);
+      color: var(--ink-on-dark);
+      padding: 2rem var(--gutter);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer.is-open { display: flex; }
+
+    .mobile-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .mobile-nav-list a {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      line-height: 1.05;
+    }
+
+    /* ==================== FULL-BLEED SCROLL HERO ==================== */
+    .hero-stage {
+      position: relative;
+      height: 135vh;
+      background-color: var(--bg-dark);
+      color: var(--ink-on-dark);
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.06);
+      will-change: transform, filter;
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10, 24, 29, 0.56) 0%, rgba(10, 24, 29, 0.16) 38%, rgba(10, 24, 29, 0.84) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-bottom: clamp(3rem, 7vh, 5.5rem);
+      padding-top: 6rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.3rem, 7.6vw, 6.9rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      max-width: 14ch;
+      color: #FFFFFF;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-lead {
+      font-size: var(--text-body);
+      color: rgba(244, 248, 247, 0.9);
+      max-width: 48ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.92rem 1.7rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 0;
+      font-size: var(--text-body);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(13, 122, 114, 0.28);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ==================== SHARED SECTIONS ==================== */
+    .section {
+      padding-block: clamp(4.25rem, 8.5vw, 7rem);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section--white { background-color: var(--bg-surface); }
+    .section--light { background-color: var(--bg-page); }
+    .section--dark { background-color: var(--bg-dark); color: var(--ink-on-dark); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+    }
+
+    .section-subtitle {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin-top: 0.85rem;
+    }
+
+    .section--dark .section-subtitle {
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* ==================== STICKY SPLIT-SCROLL TIMELINE ==================== */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.75rem);
+      align-items: start;
+    }
+
+    .timeline-media-sticky {
+      position: sticky;
+      top: 6.2rem;
+    }
+
+    .timeline-frame {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.4;
+      background-color: var(--bg-tint);
+      box-shadow: 0 22px 54px rgba(10, 24, 29, 0.12);
+    }
+
+    .timeline-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 420ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+
+    .timeline-frame img.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .timeline-caption {
+      margin-top: 0.9rem;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .timeline-steps {
+      border-top: 1px solid var(--border-light);
+      margin-top: 2.25rem;
+    }
+
+    .timeline-step {
+      padding-block: clamp(1.75rem, 3.8vw, 2.75rem);
+      border-bottom: 1px solid var(--border-light);
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+    }
+
+    .timeline-step.is-active {
+      opacity: 1;
+    }
+
+    .step-number {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 0.65rem;
+    }
+
+    .step-copy {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 50ch;
+    }
+
+    /* ==================== INTERACTIVE TREATMENT SELECTOR ==================== */
+    .selector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background-color: var(--bg-tint);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      gap: 3px;
+    }
+
+    .segmented button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.58rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 40px;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .segmented button[aria-selected="true"] {
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(12, 27, 33, 0.12);
+    }
+
+    .treatment-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--ink-on-dark);
+      box-shadow: 0 24px 60px rgba(10, 24, 29, 0.14);
+    }
+
+    .treatment-photo {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      background-color: var(--bg-dark-elevated);
+    }
+
+    .treatment-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 280ms var(--ease-out), transform 420ms var(--ease-out);
+    }
+
+    .treatment-panel {
+      padding: clamp(1.75rem, 3.8vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .treatment-name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin-bottom: 0.75rem;
+    }
+
+    .treatment-desc {
+      color: var(--ink-on-dark-muted);
+      font-size: var(--text-body);
+    }
+
+    .spec-rows {
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.85rem;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: var(--text-sm);
+    }
+
+    .spec-row span:first-child { color: var(--ink-on-dark-muted); }
+    .spec-row span:last-child { font-weight: 600; text-align: right; color: var(--ink-on-dark); }
+
+    /* ==================== STUDIO & TECHNOLOGY (DARK BAND) ==================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .studio-photo {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      background-color: var(--bg-dark-elevated);
+    }
+
+    .studio-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tech-list {
+      border-top: 1px solid var(--border-dark);
+      margin-top: 1.75rem;
+    }
+
+    .tech-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      gap: 0.5rem 1.5rem;
+      padding-block: 1.05rem;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: var(--text-sm);
+    }
+
+    .tech-row strong {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .tech-row span {
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* ==================== TEAM & TESTIMONIALS ==================== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.75rem, 3.5vw, 3rem);
+      margin-top: 2.5rem;
+    }
+
+    .doctor-photo {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      background-color: var(--bg-tint);
+      margin-bottom: 1.15rem;
+    }
+
+    .doctor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .doctor-name {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .doctor-meta {
+      font-size: var(--text-sm);
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    .doctor-bio {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    .quotes-band {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2rem, 4vw, 4rem);
+      border-top: 1px solid var(--border-light);
+      padding-top: clamp(2.5rem, 5vw, 3.75rem);
+      margin-top: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .quote-author {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* ==================== CONTACT, FAQ & FOOTER ==================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border-light);
+      margin-top: 2rem;
+    }
+
+    .faq-item { border-bottom: 1px solid var(--border-light); }
+
+    .faq-item summary {
+      list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
-      border-bottom: 1px solid transparent;
-    }
-    header.scrolled { top: 0; background: rgba(246,245,241,0.95); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
-    .brand { font-family: var(--font-display); font-size: 1.38rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
-    .brand-mark { width: 14px; height: 14px; background: var(--amber); border-radius: 3px; display: inline-block; transform: rotate(45deg); }
-    nav { display: flex; gap: 1.8rem; align-items: center; }
-    nav a { text-decoration: none; color: var(--ink); font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
-    nav a:hover { color: var(--cobalt); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.85rem 1.55rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
-      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-    }
-    .btn-primary { background: var(--cobalt); color: #fff; }
-    .btn-primary:hover { background: #20466A; transform: translateY(-2px); }
-    .btn-outline { border-color: var(--line); color: var(--ink); background: var(--card); }
-    .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); transform: translateY(-2px); }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding: 7.5rem 5vw 4.5rem;
-      overflow: hidden;
-    }
-    .hero img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center right;
-      will-change: transform;
-      animation: settle 14s ease-out forwards;
-    }
-    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
-    .hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(92deg, rgba(246,245,241,0.97) 0%, rgba(246,245,241,0.9) 42%, rgba(246,245,241,0.2) 72%, rgba(246,245,241,0.02) 100%);
-    }
-    .hero-inner { position: relative; z-index: 2; max-width: 560px; }
-    .eyebrow {
-      display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.14em; color: var(--cobalt); margin-bottom: 1rem;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.55rem, 5vw, 4.15rem);
-      font-weight: 700; line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 1.2rem;
-    }
-    .hero p { font-size: 1.06rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.2rem; }
-    .trust-row { display: flex; gap: 1.8rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); font-weight: 500; }
-    .trust-row span::before { content: "✓ "; color: var(--amber); font-weight: 700; }
-
-    section { padding: 5.2rem 5vw; }
-    .container { max-width: 1180px; margin: 0 auto; }
-    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
-    .sec-head h2 {
-      font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.8rem);
-      font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.7rem;
-    }
-    .sec-head p { color: var(--muted); }
-
-    /* Interactive Job Basket */
-    .basket-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
-      align-items: start;
-    }
-    .tasks-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
-    }
-    .task-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.25rem;
+      gap: 1rem;
+      padding-block: 1.15rem;
+      font-weight: 600;
       cursor: pointer;
+      color: var(--ink);
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-answer {
+      padding-bottom: 1.2rem;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    .contact-form {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      text-align: left;
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+      gap: 1.2rem;
     }
-    .task-card:hover { transform: translateY(-2px); border-color: var(--cobalt); }
-    .task-card.selected {
-      border-color: var(--cobalt);
-      background: rgba(45, 92, 136, 0.06);
-      box-shadow: inset 0 0 0 1px var(--cobalt);
-    }
-    .task-top { display: flex; justify-content: space-between; align-items: center; }
-    .task-card strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); }
-    .task-badge {
-      font-size: 0.75rem; font-weight: 700; color: var(--cobalt);
-      background: rgba(45,92,136,0.1); padding: 0.2rem 0.55rem; border-radius: 999px;
-    }
-    .task-card span.meta { font-size: 0.84rem; color: var(--muted); }
 
-    .summary-card {
-      background: var(--ink);
-      color: #F2F5F8;
-      border-radius: 14px;
-      padding: 2rem;
-      position: sticky;
-      top: 92px;
-    }
-    .summary-card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem; }
-    .selected-list {
-      list-style: none; min-height: 90px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 1rem 0; margin-bottom: 1.4rem;
-      display: grid; gap: 0.6rem; font-size: 0.9rem;
-    }
-    .selected-list li { display: flex; justify-content: space-between; color: #DCE3EB; }
-    .selected-list li.empty { color: #8E9BAE; justify-content: center; }
-    .sum-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
-    .sum-total strong { font-family: var(--font-display); font-size: 2rem; color: #F5B873; }
-    .sum-time { font-size: 0.85rem; color: #AEB8C6; margin-bottom: 1.5rem; }
+    .field-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .field-label { font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
 
-    /* Process */
-    .alt { background: #EBEAE4; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .step-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.8rem;
-      transition: transform 0.25s ease;
+    .input-control {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-page);
+      color: var(--ink);
     }
-    .step-card:hover { transform: translateY(-4px); }
-    .step-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--amber); margin-bottom: 0.6rem; display: block; }
-    .step-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .step-card p { font-size: 0.92rem; color: var(--muted); }
 
-    footer { background: var(--ink); color: #BCC6D2; padding: 2.8rem 5vw; font-size: 0.86rem; }
-    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 900px) {
-      .basket-grid, .steps { grid-template-columns: 1fr; }
-      .tasks-grid { grid-template-columns: 1fr; }
-      nav a:not(.btn) { display: none; }
+    .input-control:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
     }
+
+    .form-feedback {
+      display: none;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-size: var(--text-sm);
+      color: var(--ink);
+    }
+
+    .form-feedback.is-visible { display: block; }
+
+    .form-feedback a {
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: var(--ink-on-dark-muted);
+      padding-block: clamp(2.5rem, 5vw, 3.75rem);
+      font-size: var(--text-sm);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem 2rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: #FFFFFF;
+    }
+
+    .demo-note {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-dark);
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* ==================== REVEAL ==================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .timeline-grid, .treatment-stage, .studio-grid, .team-grid, .quotes-band, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-media-sticky {
+        position: relative;
+        top: 0;
+      }
+      .timeline-frame {
+        aspect-ratio: 16 / 11;
+      }
+      .treatment-photo { min-height: 250px; }
+    }
+
+    @media (max-width: 640px) {
+      .tech-row { grid-template-columns: 1fr; gap: 0.25rem; }
+      .hero-stage { height: auto; min-height: 100dvh; }
+      .hero-sticky { position: relative; min-height: 100dvh; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hero img { animation: none; }
+      html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-media img { transform: none !important; }
     }
-  
-.hero{padding:9rem 5vw 4rem;max-width:1100px;margin:auto}
-.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--muted);font-weight:600}
-h1{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.6rem 0 1rem}
-.lead{font-size:1.15rem;color:var(--muted);max-width:42rem}
-.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
-.btn.primary{background:var(--ink);color:#fff}.btn.ghost{border:1px solid var(--line);color:var(--ink)}
-section{padding:3.5rem 5vw;max-width:1100px;margin:auto}
-h2{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
-.card h3{font-family:var(--font-display);margin-bottom:.5rem}.card p{color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.num{font-family:var(--font-display);font-size:2rem;color:var(--muted)}
-.contact{background:var(--ink);color:#fff;border-radius:18px;padding:2.2rem}
-.contact p{color:#DDE3EB}.contact a{color:#fff}
-footer{padding:2rem 5vw;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
-.rating{font-weight:600;margin-top:1rem}
-@media(max-width:700px){nav{display:none}}
+  </style>
+</head>
+<body id="top">
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="progressBar"></div>
+  </div>
 
-:root{--accent:#0284C7}
-</style></head><body>
-<div class="demo-banner">Demo prepared for High Street Dental Limited · Sheffield (Mosborough) · Example layout — everything can be changed to your taste. This is a demo, not the business's official website.</div>
-<header><a class="brand" href="#top">High Street Dental Limited</a><nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn" href="tel:+441142484400">Call +44 114 248 4400</a></header>
-<main id="top"><section class="hero"><p class="eyebrow">Dental Care · Sheffield (Mosborough)</p><h1>NHS and private dental care in Mosborough, Sheffield.</h1><p class="lead">High Street Dental Care at 99 High Street, Mosborough — NHS and private dentistry, currently accepting new NHS patients (adults and children).</p>
-<p><a class="btn" href="tel:+441142484400">Call now</a> <a class="btn secondary" href="mailto:reception@highstreetdentalcare.com">Email us</a></p></section>
-<section id="services"><h2>Services</h2><div class="grid"><article class="card"><h3>NHS &amp; private dentistry</h3><p>Routine family dentistry for NHS and private patients.</p></article><article class="card"><h3>Implants &amp; cosmetic dentistry</h3><p>Dental implants, tooth whitening, tooth straightening and cosmetic dentistry.</p></article><article class="card"><h3>Hygiene &amp; CBCT scanning</h3><p>Hygiene treatments and CBCT 3D imaging for precise diagnostics.</p></article></div></section>
-<section id="how"><h2>How it works</h2><div class="grid">
-<article class="card"><h3>01 Get in touch</h3><p>Call or email and describe what you need.</p></article>
-<article class="card"><h3>02 Discuss the details</h3><p>Confirm scope, timing and next steps directly with the business.</p></article>
-<article class="card"><h3>03 Booked in</h3><p>Agree a time that works for you.</p></article></div></section>
-<section id="contact"><h2>Contact</h2><p>High Street Dental Limited · Sheffield (Mosborough)</p><p>Phone: <a href="tel:+441142484400">+44 114 248 4400</a><br>Email: <a href="mailto:reception@highstreetdentalcare.com">reception@highstreetdentalcare.com</a></p>
-<p><a class="btn" href="tel:+441142484400">Call now</a> <a class="btn secondary" href="mailto:reception@highstreetdentalcare.com">Email us</a></p></section></main>
-<footer>High Street Dental Limited · Sheffield (Mosborough) · +44 114 248 4400 · reception@highstreetdentalcare.com<br>© 2026 Demo Project · Demo only — not the official website</footer>
-<script>addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>40))</script>
-</body></html>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brandNameHeader">High Street Dental Limited</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#protocolo">Protocolo</a></li>
+          <li><a href="#tratamentos">Tratamentos</a></li>
+          <li><a href="#estrutura">Estrutura</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#avaliacao">Avaliação</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#avaliacao" class="header-cta">Agendar avaliação</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <span class="brand-wordmark" style="color: #FFFFFF;">
+        <span class="brand-dot" aria-hidden="true"></span>
+        High Street Dental Limited
+      </span>
+      <button type="button" class="menu-toggle" id="menuClose" style="display: inline-flex;">Fechar</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#protocolo" class="mobile-nav-link">Protocolo</a></li>
+      <li><a href="#tratamentos" class="mobile-nav-link">Tratamentos</a></li>
+      <li><a href="#estrutura" class="mobile-nav-link">Estrutura</a></li>
+      <li><a href="#equipe" class="mobile-nav-link">Equipe</a></li>
+      <li><a href="#avaliacao" class="mobile-nav-link">Avaliação</a></li>
+    </ul>
+    <a href="#avaliacao" class="btn-primary mobile-nav-link">Agendar avaliação</a>
+  </div>
+
+  <main>
+    <!-- ==================== FULL-BLEED SCROLL-DRIVEN HERO ==================== -->
+    <section class="hero-stage" id="heroStage">
+      <div class="hero-sticky">
+        <div class="hero-media">
+          <img id="heroImg" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=85" alt="Consultório odontológico moderno e iluminado da High Street Dental Limited" />
+        </div>
+        <div class="container hero-content">
+          <h1 class="hero-title">Odontologia precisa para sorrisos naturais</h1>
+          <p class="hero-lead">Planejamento digital em 3D, estética conservadora e atendimento calmo com hora marcada. Sem moldagens desconfortáveis nem pressa na cadeira.</p>
+          <a href="#tratamentos" class="btn-primary">Explorar tratamentos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STICKY SPLIT-SCROLL PROTOCOL ==================== -->
+    <section class="section section--white" id="protocolo">
+      <div class="container timeline-grid">
+        <div class="timeline-media-sticky">
+          <div class="timeline-frame">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&q=80" alt="Escaneamento digital e avaliação odontológica inicial" class="is-active" data-step-img="0" />
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=80" alt="Planejamento visual e apresentação do plano de tratamento" data-step-img="1" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&q=80" alt="Acompanhamento pós-tratamento e prevenção contínua" data-step-img="2" loading="lazy" />
+          </div>
+          <p class="timeline-caption" id="timelineCaption">Etapa 1: Avaliação digital completa sem moldes tradicionais.</p>
+        </div>
+
+        <div>
+          <h2 class="section-title">Um percurso claro da primeira consulta ao resultado</h2>
+          <p class="section-subtitle">Cada tratamento segue três etapas objetivas para que você entenda o diagnóstico, os prazos e o investimento antes de iniciar qualquer procedimento.</p>
+
+          <div class="timeline-steps" id="timelineSteps">
+            <article class="timeline-step is-active" data-step="0" tabindex="0">
+              <p class="step-number tabular">01</p>
+              <h3 class="step-heading">Escaneamento 3D e escuta clínica</h3>
+              <p class="step-copy">Registramos sua arcada em alta resolução em poucos minutos, sem massa de moldagem, e analisamos estética, mastigação e saúde gengival junto com você.</p>
+            </article>
+
+            <article class="timeline-step" data-step="1" tabindex="0">
+              <p class="step-number tabular">02</p>
+              <h3 class="step-heading">Plano fechado com visualização prévia</h3>
+              <p class="step-copy">Apresentamos opções conservadoras, cronograma de sessões e orçamento transparente antes de começar, respeitando o formato natural do seu rosto.</p>
+            </article>
+
+            <article class="timeline-step" data-step="2" tabindex="0">
+              <p class="step-number tabular">03</p>
+              <h3 class="step-heading">Execução calma e acompanhamento direto</h3>
+              <p class="step-copy">Consultas planejadas para conforto real, anestesia controlada e canal direto com a equipe para qualquer dúvida após o atendimento.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE TREATMENT SELECTOR ==================== -->
+    <section class="section section--light" id="tratamentos">
+      <div class="container">
+        <div class="selector-header reveal">
+          <div>
+            <h2 class="section-title">Escolha o foco do seu sorriso</h2>
+            <p class="section-subtitle">Compare duração estimada, etapas e indicação de cada especialidade antes de agendar sua avaliação.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Especialidades" id="treatmentTabs"></div>
+        </div>
+
+        <div class="treatment-stage reveal">
+          <div class="treatment-photo">
+            <img id="treatmentImg" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=80" alt="Tratamento odontológico selecionado" />
+          </div>
+          <div class="treatment-panel">
+            <div>
+              <h3 class="treatment-name" id="treatmentName">Lentes e estética dental</h3>
+              <p class="treatment-desc" id="treatmentDesc"></p>
+            </div>
+            <div class="spec-rows">
+              <div class="spec-row"><span>Tempo médio</span><span class="tabular" id="treatmentDuration"></span></div>
+              <div class="spec-row"><span>Planejamento</span><span id="treatmentTech"></span></div>
+              <div class="spec-row"><span>Conforto clínico</span><span id="treatmentComfort"></span></div>
+              <div class="spec-row"><span>Indicação principal</span><span id="treatmentIdeal"></span></div>
+            </div>
+            <div>
+              <button type="button" class="btn-primary" id="treatmentCta">Solicitar avaliação para este tratamento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO & TECHNOLOGY (DARK BAND) ==================== -->
+    <section class="section section--dark" id="estrutura">
+      <div class="container studio-grid reveal">
+        <div class="studio-photo">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80" alt="Ambiente clínico preparado com equipamentos digitais" loading="lazy" />
+        </div>
+        <div>
+          <h2 class="section-title">Ambiente desenhado para tirar o estresse do consultório</h2>
+          <p class="section-subtitle">Tecnologia silenciosa, iluminação natural e protocolos rigorosos de biossegurança reunidos em salas privativas.</p>
+
+          <div class="tech-list">
+            <div class="tech-row">
+              <strong>Scanner intraoral 3D</strong>
+              <span>Leitura digital precisa que substitui moldagens desconfortáveis e acelera a entrega de alinhadores e próteses.</span>
+            </div>
+            <div class="tech-row">
+              <strong>Anestesia controlada</strong>
+              <span>Aplicação lenta e regulada eletronicamente para reduzir desconforto e ansiedade em procedimentos clínicos.</span>
+            </div>
+            <div class="tech-row">
+              <strong>Esterilização classe B</strong>
+              <span>Ciclos monitorados e rastreáveis entre cada atendimento, garantindo segurança hospitalar em todas as salas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TEAM & TESTIMONIALS ==================== -->
+    <section class="section section--white" id="equipe">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Especialistas que explicam cada detalhe</h2>
+          <p class="section-subtitle">Equipe dedicada a tratamentos conservadores, com comunicação direta em português, sem termos complicados.</p>
+        </div>
+
+        <div class="team-grid reveal">
+          <article>
+            <div class="doctor-photo">
+              <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1200&q=80" alt="Retrato ilustrativo de dentista em ambiente clínico" loading="lazy" />
+            </div>
+            <h3 class="doctor-name">Dra. Marina Duarte</h3>
+            <p class="doctor-meta">Estética e Reabilitação Oral · Exemplo editável</p>
+            <p class="doctor-bio">Atuação focada em laminados minimamente invasivos, clareamento supervisionado e planejamento digital integrado à harmonia facial.</p>
+          </article>
+
+          <article>
+            <div class="doctor-photo">
+              <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&q=80" alt="Especialista em ortodontia e implantodontia em consultório" loading="lazy" />
+            </div>
+            <h3 class="doctor-name">Dr. Rafael Costa</h3>
+            <p class="doctor-meta">Ortodontia Digital e Implantes · Exemplo editável</p>
+            <p class="doctor-bio">Experiência em alinhadores transparentes e implantes guiados por tomografia, priorizando previsibilidade e recuperação tranquila.</p>
+          </article>
+        </div>
+
+        <div class="quotes-band reveal">
+          <div>
+            <p class="quote-text">“Entendi todo o tratamento na tela antes de começar. O ambiente é calmo e não senti o desconforto que sempre tive em dentista.”</p>
+            <p class="quote-author"><strong>Camila Ferreira</strong> · Depoimento ilustrativo</p>
+          </div>
+          <div>
+            <p class="quote-text">“Fiz o acompanhamento com alinhadores sem atrasos e com retorno rápido sempre que precisei ajustar algum horário.”</p>
+            <p class="quote-author"><strong>Henrique Almeida</strong> · Depoimento ilustrativo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & FAQ ==================== -->
+    <section class="section section--light" id="avaliacao">
+      <div class="container contact-grid reveal">
+        <div>
+          <h2 class="section-title">Tire suas dúvidas antes da consulta</h2>
+          <p class="section-subtitle">Informações diretas sobre avaliação inicial, exames e acompanhamento. Todos os textos são personalizáveis para cada clínica.</p>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span>O que acontece na primeira avaliação?</span><span>+</span></summary>
+              <p class="faq-answer">Realizamos conversa sobre seus objetivos, exame clínico e planejamento digital para entregar um plano claro com etapas e prazos.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Os procedimentos são feitos com hora marcada?</span><span>+</span></summary>
+              <p class="faq-answer">Sim. A agenda respeita intervalos confortáveis para evitar espera em sala e garantir atenção dedicada em cada consulta.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Posso agendar pelo WhatsApp?</span><span>+</span></summary>
+              <p class="faq-answer">Sim. Ao preencher o formulário ao lado, a mensagem já vai pronta com o tratamento de interesse para agilizar o atendimento.</p>
+            </details>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3 class="step-heading" style="margin-bottom: 0;">Agendar avaliação</h3>
+          <p class="section-subtitle" style="margin-top: 0;">Preencha os campos para preparar sua mensagem direta.</p>
+
+          <div class="field-group">
+            <label for="patientName" class="field-label">Seu nome</label>
+            <input id="patientName" type="text" class="input-control" placeholder="Nome completo" required />
+          </div>
+
+          <div class="field-group">
+            <label for="patientService" class="field-label">Tratamento de interesse</label>
+            <select id="patientService" class="input-control"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="patientNotes" class="field-label">Preferência de período ou observação</label>
+            <textarea id="patientNotes" rows="3" class="input-control" placeholder="Manhã, tarde ou alguma dúvida específica (opcional)"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Preparar mensagem no WhatsApp</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand" id="brandNameFooter">High Street Dental Limited</p>
+          <p id="footerLocation">Odontologia Digital e Estética · Cidade e endereço configuráveis</p>
+        </div>
+        <p id="footerContact">Atendimento por WhatsApp · Horários editáveis</p>
+      </div>
+      <p class="demo-note">Página demonstrativa de nicho (Odontologia). Marca, profissionais, depoimentos, fotos e textos são exemplos fictícios e totalmente editáveis para o projeto final do cliente.</p>
+    </div>
+  </footer>
+
+  <script>
+    // CONFIGURAÇÃO CENTRALIZADA (CORE - Web Design)
+    const SITE_CONFIG = {
+      nomeEmpresa: "High Street Dental Limited",
+      cidade: "Sheffield",
+      whatsappNumero: "441142484400",
+      mensagemPadrao: "Olá! Vim pela demonstração do site e gostaria de agendar uma avaliação odontológica.",
+      tratamentos: [
+        {
+          id: "estetica",
+          label: "Estética e lentes",
+          nome: "Lentes e estética dental",
+          descricao: "Laminados ultrafinos e clareamento supervisionado desenhados em harmonia com o formato do rosto, preservando o máximo da estrutura natural dos dentes.",
+          tempo: "2 a 3 sessões",
+          planejamento: "Mock-up e scanner 3D",
+          conforto: "Preparo minimamente invasivo",
+          indicacao: "Cor, proporção e pequenas fraturas",
+          imagem: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=80",
+          alt: "Planejamento estético dental em consultório"
+        },
+        {
+          id: "alinhadores",
+          label: "Alinhadores",
+          nome: "Alinhadores invisíveis",
+          descricao: "Ortodontia discreta e removível com simulação prévia da movimentação dos dentes, ideal para quem busca alinhamento sem bráquetes metálicos.",
+          tempo: "6 a 14 meses",
+          planejamento: "Simulação digital por etapa",
+          conforto: "Trocas suaves e consultas rápidas",
+          indicacao: "Apinhamento, espaçamento e mordida",
+          imagem: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&q=80",
+          alt: "Avaliação ortodôntica com alinhadores transparentes"
+        },
+        {
+          id: "implantes",
+          label: "Implantes",
+          nome: "Implantes e reabilitação",
+          descricao: "Reposição fixa e natural de dentes perdidos com cirurgia guiada por imagem, devolvendo segurança para mastigar e sorrir.",
+          tempo: "Cronograma individual",
+          planejamento: "Guia digital tomográfico",
+          conforto: "Anestesia eletrônica controlada",
+          indicacao: "Unitários ou reabilitação total",
+          imagem: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80",
+          alt: "Sala preparada para reabilitação oral e implantes"
+        },
+        {
+          id: "prevencao",
+          label: "Prevenção",
+          nome: "Prevenção e saúde gengival",
+          descricao: "Profilaxia ultrassônica suave, check-up fotográfico e orientação prática para manter dentes e gengivas saudáveis o ano inteiro.",
+          tempo: "1 sessão (50 min)",
+          planejamento: "Check-up visual detalhado",
+          conforto: "Jato morno e baixa sensibilidade",
+          indicacao: "Manutenção semestral preventiva",
+          imagem: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&q=80",
+          alt: "Consulta preventiva e limpeza odontológica suave"
+        }
+      ],
+      etapasLegenda: [
+        "Etapa 1: Avaliação digital completa sem moldes tradicionais.",
+        "Etapa 2: Visualização prévia e orçamento transparente antes de começar.",
+        "Etapa 3: Execução calma com retorno direto da equipe."
+      ]
+    };
+
+    (function () {
+      'use strict';
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const siteHeader = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('progressBar');
+      const heroStage = document.getElementById('heroStage');
+      const heroImg = document.getElementById('heroImg');
+
+      // Hydrate brand config
+      document.getElementById('brandNameHeader').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('brandNameFooter').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('footerLocation').textContent = `Odontologia Digital e Estética · ${SITE_CONFIG.cidade}`;
+
+      // Scroll-driven header, progress bar & hero zoom
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          siteHeader.classList.toggle('is-scrolled', y > 40);
+
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll)).toFixed(4)})`;
+
+          if (!prefersReduced && window.innerWidth > 640 && heroStage) {
+            const rect = heroStage.getBoundingClientRect();
+            const denom = Math.max(1, heroStage.offsetHeight - window.innerHeight);
+            const p = Math.min(1, Math.max(0, -rect.top / denom));
+            const scale = 1.06 + p * 0.08;
+            const brightness = 1 - p * 0.18;
+            heroImg.style.transform = `scale(${scale.toFixed(3)})`;
+            heroImg.style.filter = `brightness(${brightness.toFixed(3)})`;
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Sticky timeline interaction
+      const stepEls = Array.from(document.querySelectorAll('.timeline-step'));
+      const stepImgs = Array.from(document.querySelectorAll('[data-step-img]'));
+      const captionEl = document.getElementById('timelineCaption');
+
+      function activateStep(idx) {
+        stepEls.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+        stepImgs.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+        if (captionEl && SITE_CONFIG.etapasLegenda[idx]) {
+          captionEl.textContent = SITE_CONFIG.etapasLegenda[idx];
+        }
+      }
+
+      stepEls.forEach((el, idx) => {
+        el.addEventListener('click', () => activateStep(idx));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateStep(idx);
+          }
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const stepIo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activateStep(Number(entry.target.dataset.step));
+            }
+          });
+        }, { rootMargin: '-32% 0px -48% 0px', threshold: 0.01 });
+        stepEls.forEach((el) => stepIo.observe(el));
+      }
+
+      // Interactive treatment selector + select hydration
+      const tabsEl = document.getElementById('treatmentTabs');
+      const selectEl = document.getElementById('patientService');
+      let activeTreatment = SITE_CONFIG.tratamentos[0];
+
+      SITE_CONFIG.tratamentos.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(idx === 0));
+        btn.textContent = t.label;
+        btn.addEventListener('click', () => renderTreatment(t.id));
+        tabsEl.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = t.nome;
+        opt.textContent = t.nome;
+        selectEl.appendChild(opt);
+      });
+
+      function renderTreatment(id) {
+        const item = SITE_CONFIG.tratamentos.find((t) => t.id === id);
+        if (!item) return;
+        activeTreatment = item;
+        Array.from(tabsEl.querySelectorAll('button')).forEach((b, i) => {
+          b.setAttribute('aria-selected', String(SITE_CONFIG.tratamentos[i].id === id));
+        });
+        document.getElementById('treatmentName').textContent = item.nome;
+        document.getElementById('treatmentDesc').textContent = item.descricao;
+        document.getElementById('treatmentDuration').textContent = item.tempo;
+        document.getElementById('treatmentTech').textContent = item.planejamento;
+        document.getElementById('treatmentComfort').textContent = item.conforto;
+        document.getElementById('treatmentIdeal').textContent = item.indicacao;
+        const img = document.getElementById('treatmentImg');
+        img.src = item.imagem;
+        img.alt = item.alt;
+      }
+
+      renderTreatment(SITE_CONFIG.tratamentos[0].id);
+
+      document.getElementById('treatmentCta').addEventListener('click', () => {
+        selectEl.value = activeTreatment.nome;
+        document.getElementById('avaliacao').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('patientName').focus(), 420);
+      });
+
+      // Contact form -> formatted WhatsApp preview
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('patientName').value.trim();
+        const servico = selectEl.value;
+        const obs = document.getElementById('patientNotes').value.trim();
+        const msg = `Olá! Sou ${nome} e gostaria de agendar uma avaliação para ${servico}.${obs ? ' Observação: ' + obs : ''}`;
+        const url = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(msg)}`;
+        const fb = document.getElementById('formFeedback');
+        fb.innerHTML = `Mensagem pronta para <strong>${nome}</strong> (${servico}). Em um site ativo, este link abre diretamente o atendimento: <a href="${url}" target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a>.`;
+        fb.classList.add('is-visible');
+      });
+
+      // Mobile drawer
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuToggle = document.getElementById('menuToggle');
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        menuToggle.setAttribute('aria-expanded', String(open));
+      }
+      menuToggle.addEventListener('click', () => setDrawer(true));
+      document.getElementById('menuClose').addEventListener('click', () => setDrawer(false));
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => setDrawer(false)));
+
+      // Reveal observer
+      const reveals = document.querySelectorAll('.reveal');
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
+        reveals.forEach((el) => io.observe(el));
+      }
+    })();
+  </script>
+  <script>window.__DEMO_LANG="en";window.__DEMO_DICT_SLUG="demo-odontologia";window.__DEMO_CLIENT_REPLACEMENTS=[["Clínica Numa", "High Street Dental Limited"], ["São Paulo · SP (Editável)", "Sheffield"], ["São Paulo", "Sheffield"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>
