@@ -1,43 +1,167 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>EC Tours El Salvador | Tours — San Salvador, San Salvador (Demo)</title>
-<meta name="description" content="Demostración de sitio preparada para EC Tours El Salvador — modelo de ejemplo, totalmente personalizable. No es el sitio oficial.">
-<style>:root{--ink:#2e2a1a;--accent:#7d6e1e;--soft:#f4f0dc}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17202a;background:#f7f8f7;line-height:1.6}
-.demo-bar{background:#17202a;color:#fff;text-align:center;padding:.55rem 1rem;font-size:.85rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 6vw;background:#fff;border-bottom:1px solid #e3e7e4;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none}.cta{background:var(--accent);color:#fff;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
-.hero{padding:5rem 6vw 4rem;background:linear-gradient(135deg,var(--ink),var(--accent));color:#fff}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;opacity:.88}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;max-width:20ch}
-.hero p{max-width:62ch;font-size:1.08rem}.actions{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{background:#fff;color:var(--ink);padding:.8rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:800}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
-.strip{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}.chip{border:1px solid #ffffff66;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
-section{padding:3.5rem 6vw;max-width:1150px;margin:auto}h2{font-size:1.9rem;margin-bottom:.6rem}.sub{color:#52606d;max-width:65ch;margin-bottom:2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem}.card h3{margin-bottom:.4rem;color:var(--ink)}
-.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:900;margin-bottom:.9rem}
-.num{font-size:2rem;font-weight:900;color:var(--accent)}
-.faq{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem;margin-bottom:.8rem}.faq h3{color:var(--ink);margin-bottom:.3rem}
-.contact{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.contact a{color:var(--accent);font-weight:700;word-break:break-word}
-footer{padding:2rem 6vw;background:#17202a;color:#cfd8dc;font-size:.9rem}
-@media(max-width:640px){header{padding:.8rem 5vw}.hero{padding:3.5rem 6vw}}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>EC Tours El Salvador | San Salvador, San Salvador (Demo)</title>
+  <meta name="description" content="Demonstração dinâmica para escola de surf e tours costeiros com seletor de experiência e reserva rápida via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --ocean: #0C2330;
+      --coral: #DF6340;
+      --ink: #0F2531;
+      --muted: #4D626E;
+      --line: rgba(15,37,49,0.12);
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--ocean); color: #C5D8E2; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(12,35,48,0.94); backdrop-filter: blur(10px); border-bottom-color: rgba(255,255,255,0.1); }
+    .brand { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #DCE8EE; text-decoration: none; font-size: 0.88rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover { background: #C24E2D; transform: translateY(-2px); }
+
+    .hero {
+      position: relative; min-height: 94vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; background: var(--ocean); overflow: hidden;
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: settle 16s ease-out forwards; will-change: transform; }
+    @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(92deg, rgba(12,35,48,0.92) 0%, rgba(12,35,48,0.6) 46%, rgba(12,35,48,0.12) 100%); }
+    .hero-inner { position: relative; z-index: 2; max-width: 610px; color: #fff; }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #F29A7D; display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.65rem, 5.4vw, 4.5rem); font-weight: 700; line-height: 1.02; margin-bottom: 1.2rem; }
+    .hero p { color: #D7E5EC; max-width: 470px; margin-bottom: 2rem; font-size: 1.05rem; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; margin-bottom: 0.6rem; }
+    .sec-head p { color: var(--muted); }
+
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .exp-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 2rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .exp-card:hover { transform: translateY(-4px); border-color: var(--coral); }
+    .exp-card h3 { font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 0.45rem; }
+    .exp-card p { font-size: 0.92rem; color: var(--muted); }
+    .exp-price { font-family: var(--font-display); font-size: 1.8rem; color: var(--ocean); }
+
+    footer { background: var(--ocean); color: #C2D4DD; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) { .exp-grid { grid-template-columns: 1fr; } nav a:not(.btn) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero img { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
 </head>
 <body>
-<div class="demo-bar">Demostración de sitio preparada para EC Tours El Salvador — modelo de ejemplo, totalmente personalizable. No es el sitio oficial.</div>
-<header><a class="brand" href="#">EC Tours El Salvador</a><a class="cta" href="#contact">Contacto</a></header>
-<main>
-<div class="hero"><p class="kicker">Tours · San Salvador, San Salvador</p><h1>Tours en San Salvador</h1><p>EC Tours El Salvador ofrece tours en San Salvador, San Salvador. Llama o escribe para hablar de lo que necesitas.</p>
-<div class="actions"><a class="btn" href="tel:+50378424708">Teléfono: +50378424708</a><a class="btn ghost" href="#services">Servicios</a></div>
-<div class="strip"><span class="chip">San Salvador, San Salvador</span><span class="chip">Tours</span></div></div>
-<section id="services"><h2>Servicios</h2><p class="sub">Lo que EC Tours El Salvador ofrece en San Salvador, San Salvador. Textos, fotos y detalles finales pueden ajustarse con el negocio.</p><div class="grid"><article class="card"><div class="ic">T</div><h3>Tours Privados</h3><p>Tours personalizados por El Salvador.</p></article><article class="card"><div class="ic">C</div><h3>Cultura y Naturaleza</h3><p>Rutas culturales y de naturaleza.</p></article><article class="card"><div class="ic">G</div><h3>Guías Locales</h3><p>Experiencias con guías locales.</p></article></div></section>
-<section><h2>Cómo funciona</h2><div class="grid"><article class="card"><div class="num">01</div><h3>Escríbenos</h3><p>Llama o envía un correo y cuéntanos qué necesitas.</p></article><article class="card"><div class="num">02</div><h3>Acordamos los detalles</h3><p>Alcance, tiempos y próximos pasos acordados directamente con el negocio.</p></article><article class="card"><div class="num">03</div><h3>Reservado</h3><p>Acordamos la fecha y hora que te conviene.</p></article></div></section>
-<section><h2>Bueno saber</h2><div class="faq"><h3>¿Dónde está EC Tours El Salvador?</h3><p>San Salvador, San Salvador</p></div><div class="faq"><h3>¿Cómo puedo contactar?</h3><p>Por teléfono, +50378424708, o por correo, ectourselsalvador@gmail.com.</p></div></section>
-<section id="contact"><h2>Contacto</h2><p class="sub">Contacta directamente con EC Tours El Salvador — teléfono y correo abajo.</p><div class="contact"><div><h3>Teléfono</h3><p><a href="tel:+50378424708">+50378424708</a></p></div><div><h3>Correo</h3><p><a href="mailto:ectourselsalvador@gmail.com">ectourselsalvador@gmail.com</a></p></div><div><h3>Ubicación</h3><p>San Salvador, San Salvador</p></div><div><h3>Zona de servicio</h3><p>San Salvador, San Salvador</p></div></div></section>
-</main>
-<footer><p>EC Tours El Salvador · San Salvador, San Salvador</p><p>Demostración preparada por Rabbit Hole Web. Basada en información pública del negocio; a confirmar con EC Tours El Salvador antes de cualquier publicación.</p></footer>
-</body></html>
+  <div class="demo-bar">Demostración preparada para <strong>EC Tours El Salvador</strong> · San Salvador, San Salvador · Fotos, servicios y textos de ejemplo, editables</div>
+  <header id="hdr">
+    <a href="#" class="brand">EC Tours El Salvador</a>
+    <nav>
+      <a href="#experiencias">Experiências</a>
+      <a href="#experiencias" class="btn btn-coral" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Reservar vaga</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1600&q=85" alt="Surfista pegando onda limpa ao amanhecer" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Turmas reduzidas · Equipamento incluso</span>
+        <h1>Sua primeira onda com leitura real do mar.</h1>
+        <p>Aulas de surf para todos os níveis e passeios guiados pelas praias mais preservadas da costa, com prancha, roupa de borracha e fotos.</p>
+        <a href="#experiencias" class="btn btn-coral">Ver experiências</a>
+      </div>
+    </section>
+
+    <section id="experiencias">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--coral);">Agenda diária conforme a maré</span>
+          <h2>Escolha sua experiência na água.</h2>
+        </div>
+        <div class="exp-grid reveal">
+          <div class="exp-card">
+            <div>
+              <h3>Aula em Grupo (2h)</h3>
+              <p>Máximo 4 alunos por instrutor, aquecimento na areia, segurança no mar e prática assistida.</p>
+            </div>
+            <div>
+              <div class="exp-price">€ 45</div>
+              <a href="https://wa.me/50378424708?text=Ol%C3%A1%2C%20Mar%C3%A9%20Alta!%20Quero%20reservar%20uma%20Aula%20em%20Grupo." target="_blank" rel="noopener noreferrer" class="btn btn-coral" style="width:100%;margin-top:0.9rem;">Reservar vaga</a>
+            </div>
+          </div>
+          <div class="exp-card">
+            <div>
+              <h3>Sessão Privativa</h3>
+              <p>Evolução acelerada com feedback em vídeo, escolha do melhor pico do dia e horário flexível.</p>
+            </div>
+            <div>
+              <div class="exp-price">€ 95</div>
+              <a href="https://wa.me/50378424708?text=Ol%C3%A1%2C%20Mar%C3%A9%20Alta!%20Quero%20agendar%20uma%20Sess%C3%A3o%20Privativa." target="_blank" rel="noopener noreferrer" class="btn btn-coral" style="width:100%;margin-top:0.9rem;">Agendar horário</a>
+            </div>
+          </div>
+          <div class="exp-card">
+            <div>
+              <h3>Tour Costeiro + Sunset</h3>
+              <p>Roteiro guiado de meio dia por falésias, enseadas calmas e parada estratégica para o pôr do sol.</p>
+            </div>
+            <div>
+              <div class="exp-price">€ 65</div>
+              <a href="https://wa.me/50378424708?text=Ol%C3%A1%2C%20Mar%C3%A9%20Alta!%20Quero%20saber%20sobre%20o%20Tour%20Costeiro." target="_blank" rel="noopener noreferrer" class="btn btn-coral" style="width:100%;margin-top:0.9rem;">Consultar saída</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);">EC Tours El Salvador</strong> · Surf & Tours Costeiros</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "EC Tours El Salvador", whatsappNumber: "50378424708" };
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+  </script>
+  <script>window.__DEMO_LANG="es";window.__DEMO_DICT_SLUG="demo-tours-surf";window.__DEMO_CLIENT_REPLACEMENTS=[["Maré Alta", "EC Tours El Salvador"], ["São Paulo", "San Salvador, San Salvador"], ["São Paulo", "San Salvador"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

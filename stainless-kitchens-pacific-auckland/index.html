@@ -1,57 +1,521 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Stainless Kitchens Pacific | Auckland — Demo</title>
-<meta name="description" content="Demo prepared for Stainless Kitchens Pacific · Auckland · Example services — everything can be changed to your taste. This is a demo, not the business’s official website.">
-<meta property="og:title" content="Stainless Kitchens Pacific — Auckland (demo)">
-<meta property="og:description" content="Stainless Kitchens Pacific Ltd — Auckland office at Unit J, 119 Captain Springs Rd, Onehunga, with a Christchurch branch at 191 Main South Road, Sockburn.">
-<style>:root{--accent:#475569;--dark:#0f172a}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;background:#fff;line-height:1.6}
-a{color:inherit}.demo-bar{background:#111827;color:#f9fafb;text-align:center;padding:.65rem 1rem;font-size:.9rem}
-.demo-bar strong{color:#fbbf24}header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;z-index:10}
-.nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1rem;gap:1rem}
-.brand{font-weight:800;font-size:1.15rem;color:var(--dark);text-decoration:none}.nav nav{display:flex;gap:1.2rem;font-size:.95rem}.nav nav a{text-decoration:none}
-.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;border:0}
-.btn.ghost{background:transparent;color:var(--dark)!important;border:2px solid var(--accent)}
-.hero{background:linear-gradient(120deg,var(--dark) 30%,rgba(0,0,0,.35)),none center/cover;color:#fff;padding:6rem 1rem}
-.hero-in{max-width:1120px;margin:auto}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;opacity:.9}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:.6rem 0}h2{font-size:clamp(1.7rem,3.5vw,2.5rem);color:var(--dark);margin:.3rem 0 1rem}
-.hero p{max-width:640px;font-size:1.12rem}.rating{display:inline-block;background:rgba(255,255,255,.16);padding:.35rem .9rem;border-radius:999px;margin:.6rem 0 1.2rem}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}section{padding:4.5rem 1rem}.wrap{max-width:1120px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2rem}
-.card{border:1px solid #e5e7eb;border-radius:18px;padding:1.5rem;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.card h3{margin:.2rem 0 .5rem;color:var(--dark)}.num{font-size:1.6rem;font-weight:800;color:var(--accent)}
-.alt{background:#f8fafc}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
-details{border:1px solid #e5e7eb;border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--dark)}
-.contact{background:var(--dark);color:#fff}.contact h2{color:#fff}.contact a{color:#fde68a}
-footer{background:#0b1220;color:#cbd5e1;padding:2.5rem 1rem;font-size:.92rem}.wrap2{max-width:1120px;margin:auto}
-@media(max-width:700px){.nav nav{display:none}.hero{padding:4rem 1rem}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Stainless Kitchens Pacific | Auckland (Demo)</title>
+  <meta name="description" content="Demonstração arquitetônica para empresa de reformas residenciais com simulador de escopo, linha do tempo da obra e entrega chave na mão." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F1EC;
+      --dark: #181715;
+      --dark-alt: #22201D;
+      --ink: #1B1A17;
+      --muted: #5C5750;
+      --bronze: #946D48;
+      --line: rgba(27, 26, 23, 0.14);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
-.gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block}
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
-.about img{width:100%;height:420px;object-fit:cover;border-radius:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem;text-align:center}
-.stat{background:var(--dark);color:#fff;border-radius:18px;padding:1.6rem}.stat b{font-size:1.8rem;display:block}
-form{display:grid;gap:.9rem;max-width:560px;margin-top:1.5rem}input,textarea,select{padding:.9rem 1rem;border:1px solid #d1d5db;border-radius:12px;font:inherit;width:100%}
-.map{width:100%;height:340px;border:0;border-radius:18px;margin-top:2rem}.mobile-cta{display:none}
-.reveal{opacity:0;transform:translateY(18px);transition:all .7s ease}.reveal.on{opacity:1;transform:none}
-@media(max-width:800px){.about{grid-template-columns:1fr}.mobile-cta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20}.mobile-cta a{flex:1;text-align:center;padding:1rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.mobile-cta a:last-child{background:var(--dark)}body{padding-bottom:56px}}
-</style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.55; overflow-x: clip; }
+
+    .demo-strip {
+      background: #100F0E;
+      color: #CCC5B9;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 0.45rem 1rem;
+    }
+    header {
+      position: fixed;
+      top: 29px;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      padding: 1.2rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled {
+      top: 0;
+      background: rgba(24, 23, 21, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      color: #FAF8F4;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a {
+      color: #E7E2D9;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.25s ease;
+    }
+    nav a:hover { color: #D7B48E; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.88rem 1.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-bronze { background: var(--bronze); color: #fff; }
+    .btn-bronze:hover { background: #7A5838; transform: translateY(-2px); }
+    .btn-line { border-color: rgba(250,248,244,0.45); color: #FAF8F4; background: transparent; }
+    .btn-line:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 96vh;
+      display: flex;
+      align-items: center;
+      padding: 7.5rem 5vw 5rem;
+      background: var(--dark);
+      overflow: hidden;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      will-change: transform;
+      animation: heroPan 16s ease-out forwards;
+    }
+    @keyframes heroPan { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(92deg, rgba(20, 19, 17, 0.94) 0%, rgba(20, 19, 17, 0.72) 44%, rgba(20, 19, 17, 0.16) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      color: #F7F4EE;
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #D7B48E;
+      display: block;
+      margin-bottom: 1.1rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.1rem, 6.2vw, 5.4rem);
+      font-weight: 400;
+      line-height: 0.98;
+      margin-bottom: 1.3rem;
+    }
+    .hero h1 em { font-style: italic; color: #DFC3A2; }
+    .hero p { font-size: 1.05rem; color: #DDD6CB; max-width: 490px; margin-bottom: 2.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.8rem; }
+    .hero-metrics {
+      display: flex;
+      gap: 2.4rem;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      padding-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-metrics strong { font-family: var(--font-display); font-size: 1.9rem; font-weight: 400; display: block; line-height: 1; }
+    .hero-metrics span { font-size: 0.8rem; color: #B8B0A4; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    section { padding: 5.8rem 5vw; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.1vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      max-width: 680px;
+    }
+    .sec-sub { color: var(--muted); max-width: 560px; font-size: 1.02rem; margin-bottom: 3rem; }
+
+    /* Interactive Renovation Scope */
+    .scope-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .scope-controls {
+      border-top: 2px solid var(--ink);
+      padding-top: 2rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .lbl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; margin-bottom: 0.9rem; display: block; }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+    }
+    .opt-btn {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      background: #FAF8F4;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .opt-btn.active { background: var(--ink); color: #FAF8F4; border-color: var(--ink); }
+    .tier-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+
+    .quote-card {
+      background: var(--dark);
+      color: #F4F1EC;
+      padding: 2.5rem;
+      position: sticky;
+      top: 96px;
+    }
+    .quote-price {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 0.5rem 0 0.4rem;
+    }
+    .quote-meta { color: #C2BAB0; font-size: 0.92rem; margin-bottom: 1.6rem; }
+    .quote-list {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 1.2rem 0;
+      margin-bottom: 1.8rem;
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: #E3DDD4;
+    }
+
+    /* Timeline Scrubber */
+    .dark-section { background: var(--dark); color: #F4F1EC; }
+    .phase-rail {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      margin-bottom: 2.6rem;
+    }
+    .phase-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 1rem 0.6rem;
+      color: #9D968C;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .phase-btn.active { color: #FAF8F4; border-bottom-color: var(--bronze); }
+    .phase-detail {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .phase-detail.fading { opacity: 0.2; transform: translateY(6px); }
+    .phase-week { font-family: var(--font-display); font-size: 3.2rem; color: #D7B48E; line-height: 1; margin-bottom: 0.6rem; }
+    .phase-detail h3 { font-family: var(--font-display); font-size: 2.3rem; font-weight: 400; margin-bottom: 0.8rem; }
+    .phase-detail p { color: #C6BEB2; font-size: 1.02rem; max-width: 560px; }
+
+    /* Guarantees */
+    .guarantees {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+    }
+    .g-item { border-top: 1px solid var(--ink); padding-top: 1.4rem; }
+    .g-item h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .g-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      background: #100F0E;
+      color: #BCB4A8;
+      padding: 3rem 5vw;
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .scope-wrap, .phase-detail, .guarantees { grid-template-columns: 1fr; }
+      .phase-rail { grid-template-columns: repeat(2, 1fr); }
+      .tier-row, .opt-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar"><strong>Demo:</strong> Demo prepared for Stainless Kitchens Pacific · Auckland · Example services — everything can be changed to your taste. This is a demo, not the business’s official website.</div>
-<header><div class="nav"><a class="brand" href="#inicio">Stainless Kitchens Pacific</a><nav><a href="#servicios">Services</a><a href="#como">How it works</a><a href="#faq">Contact</a></nav><a class="btn" href="tel:+6496369763">+64 9 636 9763</a></div></header>
-<main id="inicio">
-<div class="hero"><div class="hero-in"><div class="kicker">Commercial stainless kitchens · Auckland &amp; Christchurch</div><h1>Stainless kitchens built for busy commercial kitchens.</h1><p>Stainless Kitchens Pacific Ltd — Auckland office at Unit J, 119 Captain Springs Rd, Onehunga, with a Christchurch branch at 191 Main South Road, Sockburn.</p><div class="cta"><a class="btn" href="https://wa.me/6496369763" target="_blank" rel="noopener">Message us</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+6496369763">Call +64 9 636 9763</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:sales@stainlesskitchens.co.nz">Email us</a></div></div></div>
-<section id="servicios"><div class="wrap"><div class="kicker" style="color:#475569">What we offer</div><h2>Services</h2><p>A sample of how your offer could look on your own website, clear and easy to find on Google. Example text — the final content is up to you.</p><div class="grid"><article class="card"><div class="num">01</div><h3>Commercial kitchens</h3><p>Stainless steel kitchen fit-outs for hospitality and commercial use.</p></article><article class="card"><div class="num">02</div><h3>Benches &amp; worktops</h3><p>Durable stainless benches made to suit your workspace.</p></article><article class="card"><div class="num">03</div><h3>Auckland &amp; Christchurch</h3><p>Two branches covering the North and South Island.</p></article><article class="card"><div class="num">04</div><h3>Talk to the team</h3><p>General manager Tim Crabtree and Christchurch branch manager Tony Reiner.</p></article><article class="card"><div class="num">05</div><h3>Get in touch</h3><p>Phone, fax or email — details below.</p></article><article class="card"><div class="num">06</div><h3>Request a quote</h3><p>Tell us about your project and we will come back to you.</p></article></div></div></section>
-<section class="alt" id="como"><div class="wrap"><div class="kicker" style="color:#475569">Simple and direct</div><h2>How it works</h2><div class="steps"><div class="card"><div class="num">1</div><h3>Call or message</h3><p>Reach us on +64 9 636 9763 · sales@stainlesskitchens.co.nz.</p></div><div class="card"><div class="num">2</div><h3>Tell us what you need</h3><p>We will talk through your job or booking, no obligation.</p></div><div class="card"><div class="num">3</div><h3>Agree the details</h3><p>Confirm scope, timing and price before anything starts.</p></div><div class="card"><div class="num">4</div><h3>Done</h3><p>Work completed and checked with you.</p></div></div></div></section>
-<section id="faq"><div class="wrap"><div class="kicker" style="color:#475569">Questions</div><h2>Frequently asked questions</h2><details><summary>Where are you based?</summary><p>Unit J, 119 Captain Springs Rd, Onehunga, Auckland.</p></details><details><summary>How do I get a quote or book?</summary><p>Call or message us on +64 9 636 9763 · sales@stainlesskitchens.co.nz and tell us what you need.</p></details><details><summary>Is this your official website?</summary><p>No — this is a demo prepared to show how a website could look. Everything can be changed.</p></details></div></section>
-<section class="contact" id="contacto"><div class="wrap"><h2>Get in touch</h2><p>Stainless Kitchens Pacific · Unit J, 119 Captain Springs Rd, Onehunga, Auckland</p><p>+64 9 636 9763 · <a href="mailto:sales@stainlesskitchens.co.nz">sales@stainlesskitchens.co.nz</a></p><div class="cta"><a class="btn" href="https://wa.me/6496369763" target="_blank" rel="noopener">Message us</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+6496369763">Call +64 9 636 9763</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:sales@stainlesskitchens.co.nz">Email us</a></div></div></section>
-</main>
-<footer><div class="wrap2">Stainless Kitchens Pacific · Auckland · +64 9 636 9763 · sales@stainlesskitchens.co.nz<br>© 2026 · Demo only — not the official website</div></footer>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')));document.querySelectorAll('.card,details').forEach(el=>{el.classList.add('reveal');io.observe(el)})</script>
+  <div class="demo-strip">Preview prepared for <strong>Stainless Kitchens Pacific</strong> · Auckland · Sample copy, photos and pricing, fully editable</div>
+
+  <header id="hdr">
+    <a href="#" class="brand"><img src="https://static.wixstatic.com/media/1778d9_2d1bc707faaf8c8f38fc286dc7297ce4.jpeg/v1/fill/w_315,h_99,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/1778d9_2d1bc707faaf8c8f38fc286dc7297ce4.jpeg" alt="Stainless Kitchens Pacific" style="height:28px;width:auto;max-width:130px;object-fit:contain;margin-right:8px;vertical-align:middle;border-radius:4px;" onerror="this.remove()" />Stainless Kitchens Pacific</a>
+    <nav>
+      <a href="#simulador">Simulador</a>
+      <a href="#processo">Método</a>
+      <a href="#garantias">Garantias</a>
+      <a href="#simulador" class="btn btn-bronze" style="padding:0.65rem 1.3rem;font-size:0.78rem;">Solicitar orçamento</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Arquiteto com planta avaliando ilha de travertino em cozinha recém-reformada" id="heroBg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="eyebrow">Reformas residenciais · Gestão chave na mão</span>
+        <h1>Obra limpa, <em>prazo</em> assinado e acabamento de galeria.</h1>
+        <p>Integramos projeto executivo, engenharia, marcenaria e acompanhamento semanal para entregar sua reforma sem surpresas no orçamento.</p>
+        <div class="hero-actions">
+          <a href="#simulador" class="btn btn-bronze">Simular reforma</a>
+          <a href="#processo" class="btn btn-line">Conhecer as 5 etapas</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>98%</strong><span>entregas no prazo</span></div>
+          <div><strong>5 anos</strong><span>garantia estrutural</span></div>
+          <div><strong>1 gestor</strong><span>dedicado por obra</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador">
+      <div class="container">
+        <span class="eyebrow" style="color:var(--bronze);">Transparência antes de quebrar uma parede</span>
+        <h2 class="sec-title reveal">Simule o escopo e o cronograma da sua obra.</h2>
+        <p class="sec-sub reveal">Selecione o ambiente principal e o padrão de acabamento para estimar faixa de investimento e duração média.</p>
+
+        <div class="scope-wrap reveal">
+          <div class="scope-controls">
+            <div>
+              <span class="lbl">1. Qual espaço você quer reformar?</span>
+              <div class="opt-grid" id="spaceGrid">
+                <button type="button" class="opt-btn active" data-space="cozinha">Cozinha integrada</button>
+                <button type="button" class="opt-btn" data-space="banheiro">Banheiro / suíte master</button>
+                <button type="button" class="opt-btn" data-space="apartamento">Apartamento completo</button>
+                <button type="button" class="opt-btn" data-space="gourmet">Área gourmet / terraço</button>
+              </div>
+            </div>
+            <div>
+              <span class="lbl">2. Padrão de materiais e acabamento</span>
+              <div class="tier-row" id="tierGrid">
+                <button type="button" class="opt-btn" data-tier="essencial">Essencial</button>
+                <button type="button" class="opt-btn active" data-tier="arquitetural">Arquitetural</button>
+                <button type="button" class="opt-btn" data-tier="assinado">Alto Padrão</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="quote-card">
+            <span class="eyebrow" style="margin-bottom:0.4rem;">Faixa estimada de execução</span>
+            <div class="quote-price" id="quotePrice">R$ 58.000 a R$ 82.000</div>
+            <div class="quote-meta" id="quoteMeta">Cronograma médio: 6 a 8 semanas</div>
+            <ul class="quote-list" id="quoteList"></ul>
+            <a id="waReforma" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-bronze" style="width:100%;">Agendar avaliação técnica</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo" class="dark-section">
+      <div class="container">
+        <span class="eyebrow">Como conduzimos sua obra</span>
+        <h2 class="sec-title reveal" style="color:#FAF8F4;">Cinco etapas claras do croqui às chaves.</h2>
+
+        <div class="phase-rail reveal" id="phaseRail">
+          <button type="button" class="phase-btn active" data-phase="0">01. Briefing</button>
+          <button type="button" class="phase-btn" data-phase="1">02. Demolição</button>
+          <button type="button" class="phase-btn" data-phase="2">03. Infraestrutura</button>
+          <button type="button" class="phase-btn" data-phase="3">04. Acabamentos</button>
+          <button type="button" class="phase-btn" data-phase="4">05. Entrega</button>
+        </div>
+
+        <div class="phase-detail reveal" id="phaseDetail">
+          <div>
+            <div class="phase-week" id="phaseWeek">Sem. 1 a 2</div>
+            <span class="eyebrow" style="color:#9D968C;">Previsibilidade documentada</span>
+          </div>
+          <div>
+            <h3 id="phaseTitle">Levantamento e orçamento fechado</h3>
+            <p id="phaseDesc">Visita de engenharia, medições a laser, definição de memorial descritivo e cronograma físico-financeiro aprovado antes do início.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="garantias">
+      <div class="container">
+        <span class="eyebrow" style="color:var(--bronze);">Por que clientes nos indicam</span>
+        <h2 class="sec-title reveal">Engenharia discreta e respeito absoluto ao prazo.</h2>
+        <div class="guarantees reveal">
+          <div class="g-item">
+            <h3>Contrato com prazo fechado</h3>
+            <p>Marcos semanais claros com acompanhamento fotográfico toda sexta-feira direto no seu celular.</p>
+          </div>
+          <div class="g-item">
+            <h3>Obra protegida e organizada</h3>
+            <p>Proteção de elevadores, áreas comuns e pisos existentes com descarte legalizado de resíduos.</p>
+          </div>
+          <div class="g-item">
+            <h3>Garantia de 5 anos</h3>
+            <p>Cobertura documentada sobre instalações hidráulicas, elétricas e serviços estruturais executados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="font-family:var(--font-display);font-size:1.4rem;color:#FAF8F4;">Stainless Kitchens Pacific</strong> · Reformas e Remodelação</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      brandName: "Stainless Kitchens Pacific",
+      whatsappNumber: "6496369763",
+      spaces: {
+        cozinha: { name: "Cozinha integrada", low: 45000, high: 64000, weeks: "6 a 8 semanas", items: ["Revisão elétrica e hidráulica completa", "Revestimentos, iluminação e forro", "Bancada em pedra natural ou quartzo", "Coordenação de marcenaria e eletros"] },
+        banheiro: { name: "Banheiro / suíte master", low: 24000, high: 36000, weeks: "3 a 5 semanas", items: ["Impermeabilização certificada", "Troca de registros e tubulações", "Porcelanatos de grande formato", "Instalação de box, louças e metais"] },
+        apartamento: { name: "Apartamento completo", low: 145000, high: 215000, weeks: "12 a 16 semanas", items: ["Integração de ambientes e gesso", "Infraestrutura elétrica, rede e climatização", "Pisos, portas, pintura e iluminação", "Gestão integral de fornecedores"] },
+        gourmet: { name: "Área gourmet / terraço", low: 52000, high: 76000, weeks: "5 a 7 semanas", items: ["Bancada com cuba e infraestrutura de gás", "Revestimentos externos antiderrapantes", "Iluminação cênica e proteção climática", "Limpeza técnica fina na entrega"] }
+      },
+      tierMult: { essencial: 0.85, arquitetural: 1.0, assinado: 1.38 }
+    };
+
+    const PHASES = [
+      { week: "Sem. 1 a 2", title: "Levantamento e orçamento fechado", desc: "Visita de engenharia, medições a laser, definição de memorial descritivo e cronograma físico-financeiro aprovado antes do início." },
+      { week: "Sem. 3", title: "Proteção e demolição controlada", desc: "Proteção integral de áreas vizinhas, desmontagem cuidadosa e retirada certificada de entulho." },
+      { week: "Sem. 4 a 5", title: "Infraestrutura oculta", desc: "Elétrica, hidráulica, pontos de ar-condicionado, impermeabilização e testes de pressão antes do fechamento." },
+      { week: "Sem. 6 a 7", title: "Revestimentos e marcenaria", desc: "Assentamento preciso, pedras naturais, iluminação arquitetônica e montagem acompanhada pelo gestor da obra." },
+      { week: "Entrega", title: "Vistoria fina e garantia", desc: "Checklist de qualidade ponto a ponto, limpeza pós-obra profissional e entrega das chaves com manual técnico." }
+    ];
+
+    const state = { space: "cozinha", tier: "arquitetural" };
+    const fmt = (v) => "R$ " + (Math.round(v / 1000) * 1000).toLocaleString("pt-BR");
+
+    function updateQuote() {
+      const s = SITE_CONFIG.spaces[state.space];
+      const m = SITE_CONFIG.tierMult[state.tier];
+      const low = s.low * m;
+      const high = s.high * m;
+      document.getElementById("quotePrice").textContent = `${fmt(low)} a ${fmt(high)}`;
+      document.getElementById("quoteMeta").textContent = `Cronograma médio: ${s.weeks} · Padrão ${state.tier}`;
+      document.getElementById("quoteList").innerHTML = s.items.map(i => `<li>· ${i}</li>`).join("");
+      const msg = `Olá, ${SITE_CONFIG.brandName}! Simulei uma reforma de "${s.name}" no padrão ${state.tier} (${fmt(low)} a ${fmt(high)}). Quero agendar uma avaliação técnica.`;
+      document.getElementById("waReforma").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll("#spaceGrid .opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#spaceGrid .opt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.space = btn.dataset.space;
+        updateQuote();
+      });
+    });
+    document.querySelectorAll("#tierGrid .opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tierGrid .opt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tier = btn.dataset.tier;
+        updateQuote();
+      });
+    });
+
+    document.querySelectorAll(".phase-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".phase-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const detail = document.getElementById("phaseDetail");
+        const p = PHASES[Number(btn.dataset.phase)];
+        detail.classList.add("fading");
+        setTimeout(() => {
+          document.getElementById("phaseWeek").textContent = p.week;
+          document.getElementById("phaseTitle").textContent = p.title;
+          document.getElementById("phaseDesc").textContent = p.desc;
+          detail.classList.remove("fading");
+        }, 160);
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroBg = document.getElementById("heroBg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroBg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.12}px)`;
+    }, { passive: true });
+
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    updateQuote();
+  </script>
+  <script>window.__DEMO_LANG="en";window.__DEMO_DICT_SLUG="demo-reformas";window.__DEMO_CLIENT_REPLACEMENTS=[["Ateliê Obra", "Stainless Kitchens Pacific"], ["São Paulo", "Auckland"], ["São Paulo", "Auckland"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
 </body>
 </html>

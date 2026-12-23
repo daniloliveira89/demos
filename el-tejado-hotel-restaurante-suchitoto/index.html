@@ -1,43 +1,188 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>El Tejado Hotel &amp; Restaurante | Hotel y restaurante — Suchitoto, Cuscatlán (Demo)</title>
-<meta name="description" content="Demostración de sitio web preparada para El Tejado Hotel &amp; Restaurante — modelo de ejemplo, totalmente personalizable. No es el sitio oficial.">
-<style>:root{--ink:#2e2a1a;--accent:#7d6e1e;--soft:#f4f0dc}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17202a;background:#f7f8f7;line-height:1.6}
-.demo-bar{background:#17202a;color:#fff;text-align:center;padding:.55rem 1rem;font-size:.85rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 6vw;background:#fff;border-bottom:1px solid #e3e7e4;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none}.cta{background:var(--accent);color:#fff;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
-.hero{padding:5rem 6vw 4rem;background:linear-gradient(135deg,var(--ink),var(--accent));color:#fff}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;opacity:.88}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;max-width:20ch}
-.hero p{max-width:62ch;font-size:1.08rem}.actions{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{background:#fff;color:var(--ink);padding:.8rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:800}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
-.strip{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}.chip{border:1px solid #ffffff66;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
-section{padding:3.5rem 6vw;max-width:1150px;margin:auto}h2{font-size:1.9rem;margin-bottom:.6rem}.sub{color:#52606d;max-width:65ch;margin-bottom:2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem}.card h3{margin-bottom:.4rem;color:var(--ink)}
-.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:900;margin-bottom:.9rem}
-.num{font-size:2rem;font-weight:900;color:var(--accent)}
-.faq{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem;margin-bottom:.8rem}.faq h3{color:var(--ink);margin-bottom:.3rem}
-.contact{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.contact a{color:var(--accent);font-weight:700;word-break:break-word}
-footer{padding:2rem 6vw;background:#17202a;color:#cfd8dc;font-size:.9rem}
-@media(max-width:640px){header{padding:.8rem 5vw}.hero{padding:3.5rem 6vw}}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>El Tejado Hotel &amp; Restaurante | Suchitoto, Cuscatlán (Demo)</title>
+  <meta name="description" content="Demonstração de hospitalidade boutique com seletor de suítes, estimativa de estadia e consulta direta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F3ED;
+      --surface: #FFFFFF;
+      --atlantic: #172B33;
+      --drift: #9D7D59;
+      --ink: #1B282E;
+      --muted: #5A656B;
+      --line: rgba(27,40,46,0.12);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--atlantic); color: #CEDBE0; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.15rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(23,43,51,0.94); backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,0.1); }
+    .brand { font-family: var(--font-display); font-size: 1.85rem; color: #FAF7F2; text-decoration: none; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #E4ECEF; text-decoration: none; font-size: 0.88rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.7rem; font-weight: 500; font-size: 0.88rem; letter-spacing: 0.04em;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-drift { background: var(--drift); color: #fff; }
+    .btn-drift:hover { background: #816545; transform: translateY(-2px); }
+
+    .hero {
+      position: relative; min-height: 95vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; background: var(--atlantic); overflow: hidden;
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: settle 18s ease-out forwards; will-change: transform; }
+    @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(92deg, rgba(16,32,39,0.9) 0%, rgba(16,32,39,0.6) 46%, rgba(16,32,39,0.12) 100%); }
+    .hero-inner { position: relative; z-index: 2; max-width: 600px; color: #FAF7F2; }
+    .eyebrow { font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: #DFC39F; display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.2rem); font-weight: 400; line-height: 1.0; margin-bottom: 1.25rem; }
+    .hero h1 em { font-style: italic; color: #E8D0B2; }
+    .hero p { color: #DCE6EA; max-width: 470px; margin-bottom: 2rem; font-size: 1.05rem; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 640px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 400; line-height: 1.06; margin-bottom: 0.6rem; }
+    .sec-head p { color: var(--muted); }
+
+    .suite-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.6rem; align-items: center; }
+    .suite-layout img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
+    .suite-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .suite-btn {
+      padding: 0.65rem 1.2rem; border: 1px solid var(--line); background: #fff;
+      font-family: var(--font-body); font-size: 0.86rem; font-weight: 500; color: var(--muted); cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .suite-btn.active { background: var(--atlantic); color: #fff; border-color: var(--atlantic); }
+    .stay-calc { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 1.2rem; display: grid; gap: 1rem; }
+    .night-price { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+
+    footer { background: var(--atlantic); color: #C2D2D8; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 880px) { .suite-layout { grid-template-columns: 1fr; } nav a:not(.btn) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero img { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
 </head>
 <body>
-<div class="demo-bar">Demostración de sitio web preparada para El Tejado Hotel &amp; Restaurante — modelo de ejemplo, totalmente personalizable. No es el sitio oficial.</div>
-<header><a class="brand" href="#">El Tejado Hotel &amp; Restaurante</a><a class="cta" href="#contacto">Contacto</a></header>
-<main>
-<div class="hero"><p class="kicker">Hotel y restaurante · Suchitoto, Cuscatlán</p><h1>Hotel y restaurante con vista al lago Suchitlán</h1><p>El Tejado, en Suchitoto desde 2001: 14 habitaciones, 2 ranchos de restaurante, terraza con vista al lago Suchitlán y piscina.</p>
-<div class="actions"><a class="btn" href="tel:+50323351769">Teléfono: +503 2335 1769</a><a class="btn ghost" href="#servicos">Servicios</a></div>
-<div class="strip"><span class="chip">Suchitoto, Cuscatlán</span><span class="chip">Hotel y restaurante</span><span class="chip">Suchitoto, lago Suchitlán</span></div></div>
-<section id="servicos"><h2>Servicios</h2><p class="sub">Lo que El Tejado Hotel &amp; Restaurante ofrece en Suchitoto, Cuscatlán. Los textos, fotos y detalles finales se pueden ajustar con ustedes.</p><div class="grid"><article class="card"><div class="ic">H</div><h3>Habitaciones</h3><p>14 habitaciones para huéspedes, con televisión, aire acondicionado y baño privado.</p></article><article class="card"><div class="ic">R</div><h3>Restaurante</h3><p>2 ranchos para atención en restaurante y deleite gastronómico.</p></article><article class="card"><div class="ic">T</div><h3>Terraza y piscina</h3><p>Terraza con vista al lago Suchitlán y piscina refrescante.</p></article></div></section>
-<section><h2>Cómo funciona</h2><div class="grid"><article class="card"><div class="num">01</div><h3>Escríbannos</h3><p>Llamen o escriban y cuéntennos qué necesitan.</p></article><article class="card"><div class="num">02</div><h3>Acordamos los detalles</h3><p>Alcance, tiempos y próximos pasos, directamente con ustedes.</p></article><article class="card"><div class="num">03</div><h3>Reservado</h3><p>Acordamos la fecha y hora que les convenga.</p></article></div></section>
-<section><h2>Bueno saber</h2><div class="faq"><h3>¿Dónde está El Tejado Hotel &amp; Restaurante?</h3><p>Suchitoto, Cuscatlán</p></div><div class="faq"><h3>¿Cómo pueden contactarles?</h3><p>Por teléfono, +503 2335 1769, o por correo, eltejadorestaurante@gmail.com.</p></div></section>
-<section id="contacto"><h2>Contacto</h2><p class="sub">Contáctenlos directamente — teléfono y correo abajo. Reserven sin intermediarios.</p><div class="contact"><div><h3>Teléfono</h3><p><a href="tel:+50323351769">+503 2335 1769</a></p></div><div><h3>Correo</h3><p><a href="mailto:eltejadorestaurante@gmail.com">eltejadorestaurante@gmail.com</a></p></div><div><h3>Ubicación</h3><p>Suchitoto, Cuscatlán</p></div><div><h3>Zona de servicio</h3><p>Suchitoto, lago Suchitlán</p></div></div></section>
-</main>
-<footer><p>El Tejado Hotel &amp; Restaurante · Suchitoto, Cuscatlán</p><p>Demostración preparada por Rabbit Hole Web. Basada en información pública del negocio; a confirmar con ustedes antes de cualquier publicación.</p></footer>
-</body></html>
+  <div class="demo-bar">Demostración preparada para <strong>El Tejado Hotel &amp; Restaurante</strong> · Suchitoto, Cuscatlán · Fotos, servicios y textos de ejemplo, editables</div>
+  <header id="hdr">
+    <a href="#" class="brand">El Tejado Hotel & Restaurante</a>
+    <nav>
+      <a href="#suites">Suítes</a>
+      <a href="#suites" class="btn btn-drift" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Consultar datas</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85" alt="Pousada boutique iluminada com piscina e jardim" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Hospitalidade calma · Apenas 14 suítes</span>
+        <h1>Acorde com a brisa do mar e <em>silêncio</em> de verdade.</h1>
+        <p>Café da manhã artesanal servido até 11h, piscina climatizada e curadoria local de passeios e gastronomia sem intermediários.</p>
+        <a href="#suites" class="btn btn-drift">Explorar suítes e tarifas</a>
+      </div>
+    </section>
+
+    <section id="suites">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--drift);">Reserva direta sem comissão</span>
+          <h2>Escolha sua suíte e estime a estadia.</h2>
+        </div>
+        <div class="suite-btns reveal" id="suiteBtns">
+          <button type="button" class="suite-btn active" data-s="jardim">Suíte Jardim</button>
+          <button type="button" class="suite-btn" data-s="terra">Suíte Terraço</button>
+          <button type="button" class="suite-btn" data-s="master">Suíte Horizonte</button>
+        </div>
+        <div class="suite-layout reveal">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="Interior minimalista e iluminado de suíte boutique" />
+          <div>
+            <h3 id="sTitle" style="font-family:var(--font-display);font-size:2.2rem;font-weight:400;margin-bottom:0.5rem;">Suíte Jardim</h3>
+            <p id="sDesc" style="color:var(--muted);">34 m², cama king com enxoval 400 fios, varanda privativa voltada para o jardim de oliveiras.</p>
+            <div class="stay-calc">
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:600;">
+                <span>Noites de estadia</span><span id="nOut">3 noites</span>
+              </div>
+              <input type="range" id="nRange" min="1" max="10" value="3" style="width:100%;accent-color:var(--drift);" />
+              <div>
+                <small style="color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-size:0.75rem;">Estimativa total</small>
+                <div class="night-price" id="stayTotal">€ 540</div>
+              </div>
+              <a id="waHotel" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-drift" style="width:100%;">Consultar disponibilidade direta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);font-size:1.35rem;">El Tejado Hotel & Restaurante</strong> · Pousada Boutique</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "El Tejado Hotel & Restaurante", whatsappNumber: "50323351769" };
+    const SUITES = {
+      jardim: { name: "Suíte Jardim", rate: 180, desc: "34 m², cama king com enxoval 400 fios, varanda privativa voltada para o jardim de oliveiras." },
+      terra: { name: "Suíte Terraço", rate: 235, desc: "42 m², espreguiçadeiras privativas, banheira de imersão e luz dourada no fim da tarde." },
+      master: { name: "Suíte Horizonte", rate: 310, desc: "58 m², vista panorâmica aberta, sala de estar integrada e garrafa de boas-vindas." }
+    };
+    let cur = "jardim";
+    const nRange = document.getElementById("nRange");
+    function updateStay() {
+      const n = Number(nRange.value);
+      const s = SUITES[cur];
+      const total = n * s.rate;
+      document.getElementById("sTitle").textContent = s.name;
+      document.getElementById("sDesc").textContent = s.desc;
+      document.getElementById("nOut").textContent = `${n} ${n === 1 ? "noite" : "noites"}`;
+      document.getElementById("stayTotal").textContent = `€ ${total.toLocaleString("pt-BR")}`;
+      document.getElementById("waHotel").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Olá, El Tejado Hotel & Restaurante! Quero consultar disponibilidade para a ${s.name} por ${n} noite(s) (~€ ${total}).`)}`;
+    }
+    nRange.addEventListener("input", updateStay);
+    document.querySelectorAll(".suite-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".suite-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        cur = btn.dataset.s;
+        updateStay();
+      });
+    });
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    updateStay();
+  </script>
+  <script>window.__DEMO_LANG="es";window.__DEMO_DICT_SLUG="demo-hotel";window.__DEMO_CLIENT_REPLACEMENTS=[["Sal & Pedra", "El Tejado Hotel & Restaurante"], ["São Paulo", "Suchitoto, Cuscatlán"], ["São Paulo", "Suchitoto"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

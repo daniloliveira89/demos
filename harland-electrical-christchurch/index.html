@@ -1,57 +1,302 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Harland Electrical | Christchurch — Demo</title>
-<meta name="description" content="Demo prepared for Harland Electrical · Christchurch · Example services — everything can be changed to your taste. This is a demo, not the business’s official website.">
-<meta property="og:title" content="Harland Electrical — Christchurch (demo)">
-<meta property="og:description" content="20+ years of experience in residential and commercial electrical work — from a small wiring fix to a state-of-the-art smart home.">
-<style>:root{--accent:#f59e0b;--dark:#1c1917}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;background:#fff;line-height:1.6}
-a{color:inherit}.demo-bar{background:#111827;color:#f9fafb;text-align:center;padding:.65rem 1rem;font-size:.9rem}
-.demo-bar strong{color:#fbbf24}header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;z-index:10}
-.nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1rem;gap:1rem}
-.brand{font-weight:800;font-size:1.15rem;color:var(--dark);text-decoration:none}.nav nav{display:flex;gap:1.2rem;font-size:.95rem}.nav nav a{text-decoration:none}
-.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;border:0}
-.btn.ghost{background:transparent;color:var(--dark)!important;border:2px solid var(--accent)}
-.hero{background:linear-gradient(120deg,var(--dark) 30%,rgba(0,0,0,.35)),none center/cover;color:#fff;padding:6rem 1rem}
-.hero-in{max-width:1120px;margin:auto}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;opacity:.9}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:.6rem 0}h2{font-size:clamp(1.7rem,3.5vw,2.5rem);color:var(--dark);margin:.3rem 0 1rem}
-.hero p{max-width:640px;font-size:1.12rem}.rating{display:inline-block;background:rgba(255,255,255,.16);padding:.35rem .9rem;border-radius:999px;margin:.6rem 0 1.2rem}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}section{padding:4.5rem 1rem}.wrap{max-width:1120px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2rem}
-.card{border:1px solid #e5e7eb;border-radius:18px;padding:1.5rem;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.card h3{margin:.2rem 0 .5rem;color:var(--dark)}.num{font-size:1.6rem;font-weight:800;color:var(--accent)}
-.alt{background:#f8fafc}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
-details{border:1px solid #e5e7eb;border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--dark)}
-.contact{background:var(--dark);color:#fff}.contact h2{color:#fff}.contact a{color:#fde68a}
-footer{background:#0b1220;color:#cbd5e1;padding:2.5rem 1rem;font-size:.92rem}.wrap2{max-width:1120px;margin:auto}
-@media(max-width:700px){.nav nav{display:none}.hero{padding:4rem 1rem}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Harland Electrical | Christchurch, Canterbury (Demo)</title>
+  <meta name="description" content="Demonstração de site de alta precisão para eletricista certificado com diagnóstico de carga, emergência 24h e conformidade técnica." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0E1115;
+      --surface: #151A21;
+      --surface-light: #F3F4F6;
+      --ink: #F2F4F7;
+      --muted: #9AA5B4;
+      --copper: #E08A3E;
+      --line: rgba(255,255,255,0.12);
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
-.gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block}
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
-.about img{width:100%;height:420px;object-fit:cover;border-radius:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem;text-align:center}
-.stat{background:var(--dark);color:#fff;border-radius:18px;padding:1.6rem}.stat b{font-size:1.8rem;display:block}
-form{display:grid;gap:.9rem;max-width:560px;margin-top:1.5rem}input,textarea,select{padding:.9rem 1rem;border:1px solid #d1d5db;border-radius:12px;font:inherit;width:100%}
-.map{width:100%;height:340px;border:0;border-radius:18px;margin-top:2rem}.mobile-cta{display:none}
-.reveal{opacity:0;transform:translateY(18px);transition:all .7s ease}.reveal.on{opacity:1;transform:none}
-@media(max-width:800px){.about{grid-template-columns:1fr}.mobile-cta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20}.mobile-cta a{flex:1;text-align:center;padding:1rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.mobile-cta a:last-child{background:var(--dark)}body{padding-bottom:56px}}
-</style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar { background: #07090C; color: #8F9AAA; text-align: center; font-size: 0.75rem; letter-spacing: 0.05em; padding: 0.42rem 1rem; border-bottom: 1px solid var(--line); }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(14,17,21,0.95); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: -0.01em; }
+    .brand span { color: var(--copper); }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #CFD6E0; text-decoration: none; font-size: 0.88rem; transition: color 0.2s ease; }
+    nav a:hover { color: var(--copper); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-copper { background: var(--copper); color: #0E1115; }
+    .btn-copper:hover { background: #F09C52; transform: translateY(-2px); }
+    .btn-ghost { border-color: rgba(255,255,255,0.28); color: #fff; background: transparent; }
+    .btn-ghost:hover { border-color: var(--copper); color: var(--copper); }
+
+    .hero {
+      position: relative; min-height: 95vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      animation: heroZoom 16s ease-out forwards; will-change: transform;
+    }
+    @keyframes heroZoom { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(14,17,21,0.96) 0%, rgba(14,17,21,0.78) 46%, rgba(14,17,21,0.18) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 620px; }
+    .eyebrow {
+      font-size: 0.76rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.16em; color: var(--copper); display: block; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5.1vw, 4.3rem);
+      font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; margin-bottom: 1.2rem;
+    }
+    .hero p { color: #C5CDD9; font-size: 1.05rem; max-width: 500px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.4rem; }
+    .status-line {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.84rem; color: #B8C2CF;
+      border-top: 1px solid var(--line); padding-top: 1.2rem;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #4ADE80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 3rem; }
+    .sec-head h2 {
+      font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.7rem;
+    }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive Circuit / Diagnosis Selector */
+    .diag-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: stretch; }
+    .diag-menu { display: grid; gap: 0.65rem; }
+    .diag-btn {
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      padding: 1.2rem 1.3rem; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-body); font-size: 0.96rem; font-weight: 500;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+    .diag-btn:hover { border-color: var(--copper); transform: translateX(4px); }
+    .diag-btn.active { border-color: var(--copper); background: rgba(224,138,62,0.1); }
+    .diag-panel {
+      background: var(--surface); border: 1px solid var(--line); padding: 2.3rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: opacity 0.25s ease;
+    }
+    .diag-panel.fading { opacity: 0.3; }
+    .diag-panel h3 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.75rem; color: #fff; }
+    .diag-panel p { color: var(--muted); margin-bottom: 1.4rem; }
+    .diag-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 1.1rem 0; margin-bottom: 1.6rem;
+    }
+    .diag-specs small { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .diag-specs strong { font-size: 1.05rem; color: var(--copper); }
+
+    /* Light Contrast Band for Safety Standards */
+    .light-band { background: var(--surface-light); color: #11161D; }
+    .light-band .sec-head p { color: #525D6B; }
+    .standards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .std-card {
+      border-top: 2px solid #11161D; padding-top: 1.3rem;
+    }
+    .std-card span { font-family: var(--font-display); color: #B4631D; font-weight: 700; display: block; margin-bottom: 0.4rem; }
+    .std-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .std-card p { font-size: 0.92rem; color: #4A5563; }
+
+    footer { background: #07090C; color: #8F9AAA; padding: 2.8rem 5vw; font-size: 0.85rem; border-top: 1px solid var(--line); }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .diag-grid, .standards-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img, .pulse-dot { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar"><strong>Demo:</strong> Demo prepared for Harland Electrical · Christchurch · Example services — everything can be changed to your taste. This is a demo, not the business’s official website.</div>
-<header><div class="nav"><a class="brand" href="#inicio">Harland Electrical</a><nav><a href="#servicios">Services</a><a href="#como">How it works</a><a href="#faq">Contact</a></nav><a class="btn" href="tel:+642108948412">+64 21 089 48412</a></div></header>
-<main id="inicio">
-<div class="hero"><div class="hero-in"><div class="kicker">Electricians · Christchurch</div><h1>Reliable and professional electricians.</h1><p>20+ years of experience in residential and commercial electrical work — from a small wiring fix to a state-of-the-art smart home.</p><div class="cta"><a class="btn" href="https://wa.me/642108948412" target="_blank" rel="noopener">Message us</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+642108948412">Call +64 21 089 48412</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:toddyz@slingshot.co.nz">Email us</a></div></div></div>
-<section id="servicios"><div class="wrap"><div class="kicker" style="color:#f59e0b">What we offer</div><h2>Services</h2><p>A sample of how your offer could look on your own website, clear and easy to find on Google. Example text — the final content is up to you.</p><div class="grid"><article class="card"><div class="num">01</div><h3>Residential electrical</h3><p>Wiring fixes, lighting and home electrical work.</p></article><article class="card"><div class="num">02</div><h3>Commercial services</h3><p>Electrical services for your business.</p></article><article class="card"><div class="num">03</div><h3>Smart homes</h3><p>Installation of state-of-the-art smart home systems.</p></article><article class="card"><div class="num">04</div><h3>Consultation</h3><p>A thorough consultation to explain your options and budget.</p></article><article class="card"><div class="num">05</div><h3>Free quote</h3><p>Get in touch to discuss your job.</p></article><article class="card"><div class="num">06</div><h3>Christchurch based</h3><p>136 Rothesay Road, Parklands, Christchurch 8083.</p></article></div></div></section>
-<section class="alt" id="como"><div class="wrap"><div class="kicker" style="color:#f59e0b">Simple and direct</div><h2>How it works</h2><div class="steps"><div class="card"><div class="num">1</div><h3>Call or message</h3><p>Reach us on +64 21 089 48412 · toddyz@slingshot.co.nz.</p></div><div class="card"><div class="num">2</div><h3>Tell us what you need</h3><p>We will talk through your job or booking, no obligation.</p></div><div class="card"><div class="num">3</div><h3>Agree the details</h3><p>Confirm scope, timing and price before anything starts.</p></div><div class="card"><div class="num">4</div><h3>Done</h3><p>Work completed and checked with you.</p></div></div></div></section>
-<section id="faq"><div class="wrap"><div class="kicker" style="color:#f59e0b">Questions</div><h2>Frequently asked questions</h2><details><summary>Where are you based?</summary><p>136 Rothesay Road, Parklands, Christchurch 8083.</p></details><details><summary>How do I get a quote or book?</summary><p>Call or message us on +64 21 089 48412 · toddyz@slingshot.co.nz and tell us what you need.</p></details><details><summary>Is this your official website?</summary><p>No — this is a demo prepared to show how a website could look. Everything can be changed.</p></details></div></section>
-<section class="contact" id="contacto"><div class="wrap"><h2>Get in touch</h2><p>Harland Electrical · 136 Rothesay Road, Parklands, Christchurch 8083</p><p>+64 21 089 48412 · <a href="mailto:toddyz@slingshot.co.nz">toddyz@slingshot.co.nz</a></p><div class="cta"><a class="btn" href="https://wa.me/642108948412" target="_blank" rel="noopener">Message us</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+642108948412">Call +64 21 089 48412</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:toddyz@slingshot.co.nz">Email us</a></div></div></section>
-</main>
-<footer><div class="wrap2">Harland Electrical · Christchurch · +64 21 089 48412 · toddyz@slingshot.co.nz<br>© 2026 · Demo only — not the official website</div></footer>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')));document.querySelectorAll('.card,details').forEach(el=>{el.classList.add('reveal');io.observe(el)})</script>
+  <div class="demo-bar">Preview prepared for <strong>Harland Electrical</strong> · Christchurch, Canterbury · Sample copy, photos and pricing, fully editable</div>
+
+  <header id="hdr">
+    <a href="#" class="brand">Volt<span>&</span>Linha</a>
+    <nav>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#seguranca">Padrão técnico</a>
+      <a href="#diagnostico" class="btn btn-copper" style="padding:0.6rem 1.2rem;font-size:0.84rem;">Chamar eletricista</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Eletricista certificado inspecionando quadro de distribuição moderno com multímetro" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">NBR 5410 · Residencial e comercial</span>
+        <h1>Precisão elétrica sem risco e sem improviso.</h1>
+        <p>Adequação de quadros, detecção de curto-circuito, carregadores veiculares, iluminação arquitetônica e laudos técnicos executados por profissionais habilitados.</p>
+        <div class="hero-actions">
+          <a href="#diagnostico" class="btn btn-copper">Diagnosticar meu problema</a>
+          <a href="#seguranca" class="btn btn-ghost">Ver protocolo de segurança</a>
+        </div>
+        <div class="status-line">
+          <span class="pulse-dot"></span>
+          <span>Plantão técnico ativo para emergências e revisões programadas</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostico">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Triagem rápida</span>
+          <h2>Qual cenário melhor descreve o que você precisa hoje?</h2>
+          <p>Selecione o serviço para consultar escopo recomendado, prazo típico e abrir o atendimento técnico já contextualizado.</p>
+        </div>
+
+        <div class="diag-grid reveal">
+          <div class="diag-menu" id="diagMenu">
+            <button type="button" class="diag-btn active" data-k="quadro"><span>Disjuntor desarmando / troca de quadro</span><span>→</span></button>
+            <button type="button" class="diag-btn" data-k="ev"><span>Carregador para carro elétrico (Wallbox)</span><span>→</span></button>
+            <button type="button" class="diag-btn" data-k="iluminacao"><span>Iluminação LED, perfis e automação</span><span>→</span></button>
+            <button type="button" class="diag-btn" data-k="emergencia"><span>Cheiro de queimado ou falta de fase</span><span>→</span></button>
+          </div>
+
+          <div class="diag-panel" id="diagPanel">
+            <div>
+              <span class="eyebrow" id="dTag">Balanceamento de carga</span>
+              <h3 id="dTitle">Modernização de quadro de distribuição</h3>
+              <p id="dDesc">Medição térmica e de corrente para eliminar aquecimento, organizar circuitos e instalar proteção DR e DPS contra choques e surtos.</p>
+              <div class="diag-specs">
+                <div><small>Prazo típico</small><strong id="dTime">1 dia útil</strong></div>
+                <div><small>Prioridade</small><strong id="dPrio">Avaliação agendada</strong></div>
+              </div>
+            </div>
+            <a id="waElec" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-copper" style="width:100%;">Solicitar técnico no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguranca" class="light-band">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:#B4631D;">Protocolo certificado</span>
+          <h2>Obra limpa, circuito identificado e documento na mão.</h2>
+        </div>
+        <div class="standards-grid reveal">
+          <div class="std-card">
+            <span>01</span>
+            <h3>Identificação completa</h3>
+            <p>Todos os disjuntores são etiquetados e acompanhados de mapa de circuitos atualizado na porta do quadro.</p>
+          </div>
+          <div class="std-card">
+            <span>02</span>
+            <h3>Instrumentação calibrada</h3>
+            <p>Diagnóstico com alicate amperímetro, terrômetro e câmera termográfica para encontrar falhas ocultas sem quebrar paredes.</p>
+          </div>
+          <div class="std-card">
+            <span>03</span>
+            <h3>Garantia documentada</h3>
+            <p>Materiais homologados, conformidade com NBR 5410 e garantia formal sobre mão de obra executada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);">Harland Electrical</strong> · Engenharia Elétrica</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = { brandName: "Harland Electrical", whatsappNumber: "642108948412" };
+    const DIAGS = {
+      quadro: { tag: "Balanceamento de carga", title: "Modernização de quadro de distribuição", desc: "Medição térmica e de corrente para eliminar aquecimento, organizar circuitos e instalar proteção DR e DPS contra choques e surtos.", time: "1 dia útil", prio: "Avaliação agendada" },
+      ev: { tag: "Mobilidade elétrica", title: "Instalação de Wallbox residencial", desc: "Estudo de demanda da residência, cabeamento dedicado com proteção correta e teste de recarga segura para o seu veículo.", time: "1 a 2 dias", prio: "Vistoria prévia" },
+      iluminacao: { tag: "Arquitetura da luz", title: "Perfis LED, spots e dimmers", desc: "Instalação precisa de iluminação linear, fitas, drivers ocultos e cenas inteligentes para sala, cozinha e áreas externas.", time: "1 dia útil", prio: "Conforme projeto" },
+      emergencia: { tag: "Atendimento prioritário", title: "Curto-circuito ou falha de fase", desc: "Desligamento seguro, isolamento do circuito defeituoso e correção definitiva para restabelecer sua energia com tranquilidade.", time: "Atendimento rápido", prio: "Urgente" }
+    };
+
+    function selectDiag(k) {
+      const panel = document.getElementById("diagPanel");
+      const d = DIAGS[k];
+      panel.classList.add("fading");
+      setTimeout(() => {
+        document.getElementById("dTag").textContent = d.tag;
+        document.getElementById("dTitle").textContent = d.title;
+        document.getElementById("dDesc").textContent = d.desc;
+        document.getElementById("dTime").textContent = d.time;
+        document.getElementById("dPrio").textContent = d.prio;
+        document.getElementById("waElec").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Olá, Harland Electrical! Preciso de ajuda com: " + d.title)}`;
+        panel.classList.remove("fading");
+      }, 150);
+    }
+
+    document.querySelectorAll(".diag-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".diag-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectDiag(btn.dataset.k);
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    selectDiag("quadro");
+  </script>
+  <script>window.__DEMO_LANG="en";window.__DEMO_DICT_SLUG="demo-eletricista";window.__DEMO_CLIENT_REPLACEMENTS=[["Volt & Linha", "Harland Electrical"], ["São Paulo", "Christchurch, Canterbury"], ["São Paulo", "Christchurch"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
 </body>
 </html>

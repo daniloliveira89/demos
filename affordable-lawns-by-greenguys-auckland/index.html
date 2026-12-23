@@ -1,57 +1,553 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Affordable Lawns by Greenguys | Auckland — Demo</title>
-<meta name="description" content="Demo prepared for Affordable Lawns by Greenguys · Auckland · Example services — everything can be changed to your taste. This is a demo, not the business’s official website.">
-<meta property="og:title" content="Affordable Lawns by Greenguys — Auckland (demo)">
-<meta property="og:description" content="Lawn mowing and weed spraying across central Auckland suburbs — Mt Roskill, Mt Albert, Mt Eden, New Lynn, Onehunga, Ellerslie and more. All quotes are free.">
-<style>:root{--accent:#16a34a;--dark:#052e16}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;background:#fff;line-height:1.6}
-a{color:inherit}.demo-bar{background:#111827;color:#f9fafb;text-align:center;padding:.65rem 1rem;font-size:.9rem}
-.demo-bar strong{color:#fbbf24}header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;z-index:10}
-.nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1rem;gap:1rem}
-.brand{font-weight:800;font-size:1.15rem;color:var(--dark);text-decoration:none}.nav nav{display:flex;gap:1.2rem;font-size:.95rem}.nav nav a{text-decoration:none}
-.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;border:0}
-.btn.ghost{background:transparent;color:var(--dark)!important;border:2px solid var(--accent)}
-.hero{background:linear-gradient(120deg,var(--dark) 30%,rgba(0,0,0,.35)),none center/cover;color:#fff;padding:6rem 1rem}
-.hero-in{max-width:1120px;margin:auto}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;opacity:.9}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:.6rem 0}h2{font-size:clamp(1.7rem,3.5vw,2.5rem);color:var(--dark);margin:.3rem 0 1rem}
-.hero p{max-width:640px;font-size:1.12rem}.rating{display:inline-block;background:rgba(255,255,255,.16);padding:.35rem .9rem;border-radius:999px;margin:.6rem 0 1.2rem}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}section{padding:4.5rem 1rem}.wrap{max-width:1120px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2rem}
-.card{border:1px solid #e5e7eb;border-radius:18px;padding:1.5rem;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.card h3{margin:.2rem 0 .5rem;color:var(--dark)}.num{font-size:1.6rem;font-weight:800;color:var(--accent)}
-.alt{background:#f8fafc}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
-details{border:1px solid #e5e7eb;border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--dark)}
-.contact{background:var(--dark);color:#fff}.contact h2{color:#fff}.contact a{color:#fde68a}
-footer{background:#0b1220;color:#cbd5e1;padding:2.5rem 1rem;font-size:.92rem}.wrap2{max-width:1120px;margin:auto}
-@media(max-width:700px){.nav nav{display:none}.hero{padding:4rem 1rem}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Affordable Lawns by Greenguys | Auckland (Demo)</title>
+  <meta name="description" content="Demonstração de site editorial para paisagismo e manutenção de jardins com planejador sazonal e simulador por metragem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3EFE7;
+      --surface: #FBF9F5;
+      --ink: #1C261B;
+      --ink-soft: #535E51;
+      --moss: #4E6343;
+      --terracotta: #B2683F;
+      --line: rgba(28, 38, 27, 0.14);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
-.gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block}
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
-.about img{width:100%;height:420px;object-fit:cover;border-radius:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem;text-align:center}
-.stat{background:var(--dark);color:#fff;border-radius:18px;padding:1.6rem}.stat b{font-size:1.8rem;display:block}
-form{display:grid;gap:.9rem;max-width:560px;margin-top:1.5rem}input,textarea,select{padding:.9rem 1rem;border:1px solid #d1d5db;border-radius:12px;font:inherit;width:100%}
-.map{width:100%;height:340px;border:0;border-radius:18px;margin-top:2rem}.mobile-cta{display:none}
-.reveal{opacity:0;transform:translateY(18px);transition:all .7s ease}.reveal.on{opacity:1;transform:none}
-@media(max-width:800px){.about{grid-template-columns:1fr}.mobile-cta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20}.mobile-cta a{flex:1;text-align:center;padding:1rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.mobile-cta a:last-child{background:var(--dark)}body{padding-bottom:56px}}
-</style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar {
+      background: var(--ink);
+      color: #DCE2D8;
+      text-align: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 1rem;
+    }
+    header {
+      position: fixed;
+      top: 29px;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      padding: 1.15rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.35s ease, top 0.3s ease, border-color 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled {
+      top: 0;
+      background: rgba(28, 38, 27, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #F8F6F0;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a {
+      color: #ECEEE7;
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      transition: color 0.25s ease;
+    }
+    nav a:hover { color: #D8A985; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.7rem;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-terra { background: var(--terracotta); color: #fff; }
+    .btn-terra:hover { background: #965531; transform: translateY(-2px); }
+    .btn-outline-light { border-color: rgba(248,246,240,0.45); color: #F8F6F0; background: transparent; }
+    .btn-outline-light:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 96vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 7rem 5vw 5.5rem;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.06);
+      animation: settleHero 14s ease-out forwards;
+      will-change: transform;
+    }
+    @keyframes settleHero { from { transform: scale(1.1); } to { transform: scale(1.02); } }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(20, 27, 19, 0.88) 0%, rgba(20, 27, 19, 0.62) 45%, rgba(20, 27, 19, 0.14) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      color: #F7F4EE;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #D8B190;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.1rem);
+      font-weight: 400;
+      line-height: 0.98;
+      margin-bottom: 1.3rem;
+    }
+    .hero h1 em { font-style: italic; color: #DFC0A4; }
+    .hero p { font-size: 1.06rem; color: #E2E4DC; max-width: 490px; margin-bottom: 2.1rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    section { padding: 5.8rem 5vw; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.2rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.6rem;
+    }
+    .head-row h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      max-width: 620px;
+    }
+    .head-row p { max-width: 380px; color: var(--ink-soft); font-size: 0.98rem; }
+
+    /* Services 4-column editorial rules */
+    .disciplines {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .disc-card {
+      padding: 2rem 1.6rem;
+      border-right: 1px solid var(--line);
+      transition: background-color 0.3s ease;
+    }
+    .disc-card:last-child { border-right: none; }
+    .disc-card:hover { background: #EAE4D9; }
+    .disc-idx {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--terracotta);
+      margin-bottom: 1.1rem;
+      display: block;
+    }
+    .disc-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+    }
+    .disc-card p { font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* Interactive Area Estimator */
+    .dark-band { background: var(--ink); color: #F2EFE9; }
+    .dark-band .kicker { color: #D8B190; }
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .calc-panel h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+    .range-wrap { margin: 2rem 0; }
+    .range-top { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.8rem; }
+    .range-top strong { font-family: var(--font-display); font-size: 1.8rem; color: #DFC0A4; font-weight: 400; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .scope-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #DCE2D8;
+      padding: 0.95rem 1rem;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .scope-btn.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+    .result-box {
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 2.5rem;
+      background: rgba(255,255,255,0.03);
+    }
+    .result-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: #B9C4B4; }
+    .result-range {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+      color: #F7F4EE;
+      margin: 0.6rem 0 0.4rem;
+      line-height: 1.1;
+    }
+    .result-meta { color: #C2CCB9; font-size: 0.92rem; margin-bottom: 1.8rem; }
+    .result-list {
+      list-style: none;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1.2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: #DFE5DA;
+    }
+
+    /* Seasonal calendar */
+    .season-tabs {
+      display: flex;
+      gap: 0.6rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.2rem;
+      flex-wrap: wrap;
+    }
+    .season-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.9rem 1.4rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .season-tab.active { color: var(--ink); border-bottom-color: var(--terracotta); }
+    .season-view {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .season-view.fading { opacity: 0.2; transform: translateY(8px); }
+    .season-view h3 { font-family: var(--font-display); font-size: 2.1rem; font-weight: 400; margin-bottom: 0.8rem; }
+    .season-view p { color: var(--ink-soft); }
+    .season-tasks { list-style: none; display: grid; gap: 1rem; }
+    .season-tasks li {
+      border-left: 2px solid var(--moss);
+      padding: 0.2rem 0 0.2rem 1.2rem;
+      font-size: 0.98rem;
+    }
+
+    footer {
+      background: #141B13;
+      color: #C7D0C2;
+      padding: 3rem 5vw;
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .disciplines { grid-template-columns: 1fr 1fr; }
+      .disc-card { border-bottom: 1px solid var(--line); }
+      .calc-layout, .season-view { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (max-width: 580px) {
+      .disciplines, .scope-grid { grid-template-columns: 1fr; }
+      .disc-card { border-right: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar"><strong>Demo:</strong> Demo prepared for Affordable Lawns by Greenguys · Auckland · Example services — everything can be changed to your taste. This is a demo, not the business’s official website.</div>
-<header><div class="nav"><a class="brand" href="#inicio">Affordable Lawns by Greenguys</a><nav><a href="#servicios">Services</a><a href="#como">How it works</a><a href="#faq">Contact</a></nav><a class="btn" href="tel:+64212669560">+64 21 266 9560</a></div></header>
-<main id="inicio">
-<div class="hero"><div class="hero-in"><div class="kicker">Lawn mowing &amp; gardens · Auckland</div><h1>Affordable lawns, done properly.</h1><p>Lawn mowing and weed spraying across central Auckland suburbs — Mt Roskill, Mt Albert, Mt Eden, New Lynn, Onehunga, Ellerslie and more. All quotes are free.</p><div class="cta"><a class="btn" href="https://wa.me/64212669560" target="_blank" rel="noopener">Message us</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+64212669560">Call +64 21 266 9560</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:waynegriffiths9@gmail.com">Email us</a></div></div></div>
-<section id="servicios"><div class="wrap"><div class="kicker" style="color:#16a34a">What we offer</div><h2>Services</h2><p>A sample of how your offer could look on your own website, clear and easy to find on Google. Example text — the final content is up to you.</p><div class="grid"><article class="card"><div class="num">01</div><h3>Lawn mowing</h3><p>Regular mowing for residential and commercial properties.</p></article><article class="card"><div class="num">02</div><h3>Weed spraying</h3><p>Keep edges and paths tidy.</p></article><article class="card"><div class="num">03</div><h3>Ride-on mowing</h3><p>For larger areas, commercial and residential.</p></article><article class="card"><div class="num">04</div><h3>Hedge trimming</h3><p>Trimming and pruning to keep gardens in shape.</p></article><article class="card"><div class="num">05</div><h3>Free quotes</h3><p>Call or text Wayne for a free quote.</p></article><article class="card"><div class="num">06</div><h3>Central Auckland</h3><p>Mt Roskill to Greenlane and surrounds — ask about your area.</p></article></div></div></section>
-<section class="alt" id="como"><div class="wrap"><div class="kicker" style="color:#16a34a">Simple and direct</div><h2>How it works</h2><div class="steps"><div class="card"><div class="num">1</div><h3>Call or message</h3><p>Reach us on +64 21 266 9560 · waynegriffiths9@gmail.com.</p></div><div class="card"><div class="num">2</div><h3>Tell us what you need</h3><p>We will talk through your job or booking, no obligation.</p></div><div class="card"><div class="num">3</div><h3>Agree the details</h3><p>Confirm scope, timing and price before anything starts.</p></div><div class="card"><div class="num">4</div><h3>Done</h3><p>Work completed and checked with you.</p></div></div></div></section>
-<section id="faq"><div class="wrap"><div class="kicker" style="color:#16a34a">Questions</div><h2>Frequently asked questions</h2><details><summary>Where are you based?</summary><p>Auckland, New Zealand.</p></details><details><summary>How do I get a quote or book?</summary><p>Call or message us on +64 21 266 9560 · waynegriffiths9@gmail.com and tell us what you need.</p></details><details><summary>Is this your official website?</summary><p>No — this is a demo prepared to show how a website could look. Everything can be changed.</p></details></div></section>
-<section class="contact" id="contacto"><div class="wrap"><h2>Get in touch</h2><p>Affordable Lawns by Greenguys · Auckland, New Zealand</p><p>+64 21 266 9560 · <a href="mailto:waynegriffiths9@gmail.com">waynegriffiths9@gmail.com</a></p><div class="cta"><a class="btn" href="https://wa.me/64212669560" target="_blank" rel="noopener">Message us</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+64212669560">Call +64 21 266 9560</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:waynegriffiths9@gmail.com">Email us</a></div></div></section>
-</main>
-<footer><div class="wrap2">Affordable Lawns by Greenguys · Auckland · +64 21 266 9560 · waynegriffiths9@gmail.com<br>© 2026 · Demo only — not the official website</div></footer>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')));document.querySelectorAll('.card,details').forEach(el=>{el.classList.add('reveal');io.observe(el)})</script>
+  <div class="demo-bar">Preview prepared for <strong>Affordable Lawns by Greenguys</strong> · Auckland · Sample copy, photos and pricing, fully editable</div>
+
+  <header id="hdr">
+    <a href="#" class="logo">Affordable Lawns by Greenguys</a>
+    <nav>
+      <a href="#disciplinas">Serviços</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#calendario">Ciclo do Jardim</a>
+      <a href="#simulador" class="btn btn-terra" style="padding:0.6rem 1.25rem;font-size:0.82rem;">Agendar visita técnica</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Paisagista cuidando de jardim residencial contemporâneo ao pôr do sol" id="heroPhoto" />
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <span class="kicker">Arquitetura viva · Execução e cuidado contínuo</span>
+        <h1>Jardins que <em>amadurecem</em> com a casa.</h1>
+        <p>Projetamos, implantamos e cuidamos de áreas externas com espécies nativas, irrigação inteligente e estética natural o ano inteiro.</p>
+        <div class="hero-ctas">
+          <a href="#simulador" class="btn btn-terra">Estimar meu projeto</a>
+          <a href="#calendario" class="btn btn-outline-light">Ver cuidado sazonal</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="disciplinas">
+      <div class="container">
+        <div class="head-row reveal">
+          <h2>Do estudo solar à manutenção mensal silenciosa.</h2>
+          <p>Cada jardim nasce do microclima real do seu terreno para exigir menos água e ganhar beleza com o passar das estações.</p>
+        </div>
+        <div class="disciplines reveal">
+          <div class="disc-card">
+            <span class="disc-idx">I</span>
+            <h3>Projeto Botânico</h3>
+            <p>Estudo de insolação, solo, drenagem e composição em camadas com vegetação perene e nativa.</p>
+          </div>
+          <div class="disc-card">
+            <span class="disc-idx">II</span>
+            <h3>Implantação</h3>
+            <p>Execução completa com caminhos em pedra natural, gramados, canteiros e mudas selecionadas em viveiro.</p>
+          </div>
+          <div class="disc-card">
+            <span class="disc-idx">III</span>
+            <h3>Irrigação e Luz</h3>
+            <p>Gotejamento automatizado por setor e iluminação cênica quente que valoriza texturas à noite.</p>
+          </div>
+          <div class="disc-card">
+            <span class="disc-idx">IV</span>
+            <h3>Manutenção</h3>
+            <p>Equipe recorrente para poda técnica, adubação orgânica, controle preventivo e renovação de vasos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="dark-band">
+      <div class="container">
+        <div class="calc-layout reveal">
+          <div class="calc-panel">
+            <span class="kicker">Planejamento inicial</span>
+            <h2>Simule a faixa de investimento por metragem.</h2>
+            <p style="color:#C2CCB9;font-size:0.98rem;">Ajuste a área aproximada e o tipo de intervenção para ter uma referência clara antes da visita técnica presencial.</p>
+
+            <div class="range-wrap">
+              <div class="range-top">
+                <span>Área externa aproximada</span>
+                <strong id="areaOut">80 m²</strong>
+              </div>
+              <input type="range" id="areaRange" min="20" max="400" step="10" value="80" />
+            </div>
+
+            <div class="scope-grid" id="scopeGrid">
+              <button type="button" class="scope-btn active" data-scope="jardim">Jardim completo + plantio</button>
+              <button type="button" class="scope-btn" data-scope="terraco">Terraço / varanda com vasos</button>
+              <button type="button" class="scope-btn" data-scope="irrigacao">Irrigação automatizada</button>
+              <button type="button" class="scope-btn" data-scope="manutencao">Manutenção mensal</button>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label" id="resLabel">Estimativa de implantação</span>
+            <div class="result-range" id="resRange">R$ 16.800 a R$ 23.200</div>
+            <div class="result-meta" id="resMeta">Prazo médio: 2 a 3 semanas · Inclui garantia de pega</div>
+            <ul class="result-list" id="resList"></ul>
+            <a id="waLandscape" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-terra" style="width:100%;">Solicitar visita técnica no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calendario">
+      <div class="container">
+        <div class="head-row reveal">
+          <h2>Um calendário pensado para cada estação.</h2>
+          <p>O cuidado certo no mês certo mantém o jardim denso, colorido e econômico em água.</p>
+        </div>
+        <div class="season-tabs reveal" id="seasonTabs">
+          <button type="button" class="season-tab active" data-season="primavera">Primavera</button>
+          <button type="button" class="season-tab" data-season="verao">Verão</button>
+          <button type="button" class="season-tab" data-season="outono">Outono</button>
+          <button type="button" class="season-tab" data-season="inverno">Inverno</button>
+        </div>
+        <div class="season-view reveal" id="seasonView">
+          <div>
+            <h3 id="seasonTitle">Despertar e floração</h3>
+            <p id="seasonDesc">É o melhor período para adubação orgânica de liberação lenta e renovação de forrações.</p>
+          </div>
+          <ul class="season-tasks" id="seasonTasks"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="font-size:1.45rem;margin-bottom:0.4rem;">Affordable Lawns by Greenguys</div>
+        <p style="color:#9BA795;">Paisagismo autoral, irrigação inteligente e cuidado contínuo.</p>
+      </div>
+      <div style="text-align:right;">
+        <p>© 2026 Affordable Lawns by Greenguys Paisagismo (Demo)</p>
+        <p style="color:#8F9B8A;">Página demonstrativa sem vínculo comercial real</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      brandName: "Affordable Lawns by Greenguys",
+      whatsappNumber: "64212669560",
+      scopes: {
+        jardim: { label: "Estimativa de implantação", low: 210, high: 290, time: "2 a 3 semanas", items: ["Curadoria de espécies nativas e perenes", "Preparação técnica de solo e drenagem", "Plantio completo e cobertura natural", "Orientação inicial de rega"] },
+        terraco: { label: "Estimativa para terraço", low: 180, high: 250, time: "5 a 10 dias", items: ["Vasos leves com impermeabilização", "Substrato aerado de baixa manutenção", "Espécies resistentes a vento e sol", "Acabamento com seixos e casca"] },
+        irrigacao: { label: "Estimativa de irrigação", low: 95, high: 140, time: "3 a 5 dias", items: ["Setorização inteligente por gotejamento", "Controlador programável com sensor de chuva", "Testes de pressão e economia hídrica", "Manual simples de operação"] },
+        manutencao: { label: "Mensalidade estimada", low: 11, high: 16, time: "Visitas quinzenais", items: ["Poda de formação e limpeza de canteiros", "Adubação orgânica recorrente", "Checagem do sistema de irrigação", "Controle preventivo de pragas"] }
+      }
+    };
+
+    const SEASONS = {
+      primavera: { title: "Despertar e floração", desc: "Período ideal para nutrir o solo, dividir touceiras e preparar os canteiros para a estação chuvosa.", tasks: ["Adubação orgânica completa em árvores e arbustos", "Reposição de forrações e gramado em pontos de sombra", "Ajuste dos ciclos de irrigação para dias mais longos", "Inspeção preventiva de pulgões e cochonilhas"] },
+      verao: { title: "Crescimento e frescor", desc: "Foco em retenção de umidade, controle de vigor das cercas vivas e proteção das raízes.", tasks: ["Cobertura morta (mulch) para conservar água no solo", "Poda de contenção em trepadeiras e gramados", "Rega automatizada preferencialmente ao amanhecer", "Aeração leve em vasos de sol pleno"] },
+      outono: { title: "Equilíbrio e estrutura", desc: "Hora de limpar ramos secos, recalibrar a iluminação e fortalecer o jardim antes do frio.", tasks: ["Podas estruturais suaves em arbustos e oliveiras", "Limpeza de folhas em calhas e ralos de jardim", "Redução gradual da frequência de irrigação", "Complemento com composto orgânico curado"] },
+      inverno: { title: "Repouso e planejamento", desc: "Época estratégica para podas técnicas mais profundas e novos projetos de implantação.", tasks: ["Poda de limpeza em espécies caducas", "Manutenção preventiva de bombas e aspersores", "Proteção de folhagens tropicais sensíveis", "Planejamento de plantios para a próxima primavera"] }
+    };
+
+    let currentScope = "jardim";
+    const areaRange = document.getElementById("areaRange");
+    const fmt = (n) => "R$ " + (Math.round(n / 100) * 100 || Math.round(n)).toLocaleString("pt-BR");
+
+    function updateCalc() {
+      const m2 = Number(areaRange.value);
+      const s = SITE_CONFIG.scopes[currentScope];
+      const low = currentScope === "manutencao" ? Math.max(480, m2 * s.low) : m2 * s.low;
+      const high = currentScope === "manutencao" ? Math.max(720, m2 * s.high) : m2 * s.high;
+      document.getElementById("areaOut").textContent = `${m2} m²`;
+      document.getElementById("resLabel").textContent = s.label;
+      document.getElementById("resRange").textContent = currentScope === "manutencao" ? `${fmt(low)} a ${fmt(high)}/mês` : `${fmt(low)} a ${fmt(high)}`;
+      document.getElementById("resMeta").textContent = `Prazo / rotina: ${s.time}`;
+      document.getElementById("resList").innerHTML = s.items.map(i => `<li>· ${i}</li>`).join("");
+      const msg = `Olá, ${SITE_CONFIG.brandName}! Simulei ${m2} m² para "${currentScope}" (${fmt(low)} a ${fmt(high)}). Quero agendar uma visita técnica.`;
+      document.getElementById("waLandscape").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    areaRange.addEventListener("input", updateCalc);
+    document.querySelectorAll(".scope-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".scope-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentScope = btn.dataset.scope;
+        updateCalc();
+      });
+    });
+
+    function showSeason(key) {
+      const view = document.getElementById("seasonView");
+      view.classList.add("fading");
+      setTimeout(() => {
+        const d = SEASONS[key];
+        document.getElementById("seasonTitle").textContent = d.title;
+        document.getElementById("seasonDesc").textContent = d.desc;
+        document.getElementById("seasonTasks").innerHTML = d.tasks.map(t => `<li>${t}</li>`).join("");
+        view.classList.remove("fading");
+      }, 160);
+    }
+    document.querySelectorAll(".season-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".season-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        showSeason(tab.dataset.season);
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroPhoto = document.getElementById("heroPhoto");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroPhoto.style.transform = `scale(${1.02 + y * 0.00014}) translateY(${y * 0.12}px)`;
+    }, { passive: true });
+
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    updateCalc();
+    showSeason("primavera");
+  </script>
+  <script>window.__DEMO_LANG="en";window.__DEMO_DICT_SLUG="demo-paisagismo";window.__DEMO_CLIENT_REPLACEMENTS=[["Verde Vivo", "Affordable Lawns by Greenguys"], ["São Paulo", "Auckland"], ["São Paulo", "Auckland"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
 </body>
 </html>
