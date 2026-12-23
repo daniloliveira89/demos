@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CSW Advocacia | Advocacia em Belo Horizonte, MG (Demonstração)</title>
+  <meta name="description" content="Demonstração preparada para CSW Advocacia · Belo Horizonte, MG · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Obsidian Charcoal, Warm Ivory & Burnished Brass */
+      --bg-page: #F6F4EF;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EAE5DA;
+      --bg-dark: #121417;
+      --bg-dark-elevated: #1B1F24;
+
+      --ink: #14171A;
+      --ink-muted: #525860;
+      --ink-on-dark: #F5F2EB;
+      --ink-on-dark-muted: #B8BEC6;
+
+      --accent: #9A783C;
+      --accent-hover: #7D602E;
+      --accent-bright: #D1B27A;
+      --accent-soft: rgba(154, 120, 60, 0.11);
+
+      --border-light: rgba(20, 23, 26, 0.13);
+      --border-dark: rgba(245, 242, 235, 0.15);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --text-heading: clamp(2.1rem, 3.8vw, 3.15rem);
+      --text-body: 1.05rem;
+      --text-sm: 0.9rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1200px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.62; overflow-x: clip; }
+    body { background: var(--bg-page); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: var(--text-body); color: inherit; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background: rgba(18, 20, 23, 0.95); backdrop-filter: blur(12px); color: var(--ink-on-dark); border-bottom: 1px solid var(--border-dark); padding-block: 0.95rem; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .brand-wordmark { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+    .nav-links a { font-size: var(--text-sm); font-weight: 500; color: rgba(245,242,235,0.82); transition: color 180ms var(--ease-out); }
+    .nav-links a:hover { color: var(--accent-bright); }
+    .header-cta { display: inline-flex; align-items: center; padding: 0.52rem 1.15rem; border-radius: var(--radius-sm); border: 1px solid var(--accent-bright); color: var(--accent-bright); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
+    .header-cta:hover { background: var(--accent-bright); color: var(--bg-dark); }
+    .menu-toggle { display: none; appearance: none; background: rgba(255,255,255,0.1); border: 1px solid var(--border-dark); color: #FFF; border-radius: var(--radius-sm); padding: 0.45rem 0.8rem; font-size: var(--text-sm); cursor: pointer; }
+    .mobile-drawer { display: none; position: fixed; inset: 0; z-index: 80; background: var(--bg-dark); color: #FFF; padding: 2rem var(--gutter); flex-direction: column; justify-content: space-between; }
+    .mobile-drawer.is-open { display: flex; }
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
+    .mobile-nav-list a { font-family: var(--font-display); font-size: 2.1rem; }
+
+    /* HERO: EDITORIAL EXECUTIVE PORTRAIT */
+    .hero { background: var(--bg-dark); color: var(--ink-on-dark); position: relative; min-height: 88dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 18%; opacity: 0.92; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,20,23,0.94) 0%, rgba(18,20,23,0.72) 44%, rgba(18,20,23,0.22) 100%), linear-gradient(180deg, rgba(18,20,23,0.18) 0%, rgba(18,20,23,0.82) 100%); }
+    .hero-content { position: relative; z-index: 2; padding-block: clamp(4rem, 9vw, 6.5rem); width: 100%; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(2.9rem, 6.5vw, 5.6rem); font-weight: 600; line-height: 1.01; letter-spacing: -0.02em; max-width: 15ch; margin-bottom: 1.25rem; }
+    .hero-lead { max-width: 50ch; color: var(--ink-on-dark-muted); margin-bottom: 1.85rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.7rem; border-radius: var(--radius-sm); background: var(--accent); color: #FFF; border: 0; font-weight: 600; cursor: pointer; min-height: 48px; transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    .section { padding-block: clamp(4.25rem, 8vw, 6.75rem); scroll-margin-top: 4.5rem; }
+    .section--white { background: var(--bg-surface); }
+    .section--light { background: var(--bg-page); }
+    .section--dark { background: var(--bg-dark); color: var(--ink-on-dark); }
+    .section-title { font-family: var(--font-display); font-size: var(--text-heading); font-weight: 600; line-height: 1.08; max-width: 19ch; }
+    .section-subtitle { color: var(--ink-muted); max-width: 54ch; margin-top: 0.75rem; }
+    .section--dark .section-subtitle { color: var(--ink-on-dark-muted); }
+
+    /* PRACTICE AREAS INTERACTIVE */
+    .practice-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 2.5rem; align-items: start; }
+    .practice-tabs { display: flex; flex-direction: column; border-top: 1px solid var(--border-light); }
+    .practice-tab { appearance: none; background: transparent; border: 0; border-bottom: 1px solid var(--border-light); padding: 1.35rem 0.65rem; text-align: left; font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; transition: color 180ms var(--ease-out), padding-left 180ms var(--ease-out), background-color 180ms var(--ease-out); }
+    .practice-tab:hover { color: var(--ink); padding-left: 1rem; }
+    .practice-tab.is-active { color: var(--ink); padding-left: 1.1rem; background: var(--accent-soft); border-bottom-color: var(--accent); }
+    .practice-panel { background: var(--bg-dark); color: var(--ink-on-dark); border-radius: var(--radius); padding: clamp(2rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.35rem; }
+    .practice-panel h3 { font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; line-height: 1.08; }
+    .practice-panel p { color: var(--ink-on-dark-muted); }
+    .practice-items { border-top: 1px solid var(--border-dark); list-style: none; }
+    .practice-items li { padding-block: 0.85rem; border-bottom: 1px solid var(--border-dark); font-size: var(--text-sm); color: var(--ink-on-dark); }
+
+    /* APPROACH & OFFICE */
+    .office-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .office-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10.5; }
+    .office-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .values-list { border-top: 1px solid var(--border-dark); margin-top: 1.75rem; }
+    .value-row { padding-block: 1.1rem; border-bottom: 1px solid var(--border-dark); font-size: var(--text-sm); }
+    .value-row strong { display: block; color: var(--accent-bright); margin-bottom: 0.2rem; }
+    .value-row span { color: var(--ink-on-dark-muted); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .partner-card { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.25rem; align-items: center; padding-block: 1.35rem; border-bottom: 1px solid var(--border-light); }
+    .partner-card img { width: 110px; height: 110px; object-fit: cover; border-radius: var(--radius-sm); }
+    .partner-card h3 { font-family: var(--font-display); font-size: 1.4rem; }
+    .partner-card p { font-size: var(--text-sm); color: var(--ink-muted); }
+
+    .contact-form { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: clamp(1.75rem, 3.5vw, 2.5rem); display: flex; flex-direction: column; gap: 1.15rem; }
+    .field-label { font-size: var(--text-sm); font-weight: 600; display: block; margin-bottom: 0.4rem; }
+    .input-control { width: 100%; padding: 0.78rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--bg-page); }
+    .form-feedback { display: none; padding: 1rem; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid var(--accent); font-size: var(--text-sm); }
+    .form-feedback.is-visible { display: block; }
+    .form-feedback a { font-weight: 700; color: var(--accent); text-decoration: underline; }
+
+    .site-footer { background: var(--bg-dark); color: var(--ink-on-dark-muted); padding-block: clamp(2.5rem, 5vw, 3.5rem); font-size: var(--text-sm); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+    .footer-brand { font-family: var(--font-display); font-size: 1.5rem; color: #FFF; }
+    .demo-note { margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid var(--border-dark); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) {
+      .nav-links, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .practice-grid, .office-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body id="top">
+<div style="background:#111;color:#ddd;text-align:center;padding:.5rem 1rem;font-size:.8rem;font-family:system-ui,sans-serif">Demonstração preparada para CSW Advocacia · Belo Horizonte, MG · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" id="brandHeader">CSW Advocacia</a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#atuacao">Áreas de atuação</a></li>
+          <li><a href="#escritorio">O escritório</a></li>
+          <li><a href="#contato">Consulta sigilosa</a></li>
+        </ul>
+      </nav>
+      <a href="#contato" class="header-cta">Falar com advogado</a>
+      <button type="button" class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-wordmark">CSW Advocacia</span><button type="button" class="menu-toggle" id="menuClose" style="display:inline-flex;">Fechar</button></div>
+    <ul class="mobile-nav-list">
+      <li><a href="#atuacao" class="mobile-nav-link">Áreas de atuação</a></li>
+      <li><a href="#escritorio" class="mobile-nav-link">O escritório</a></li>
+      <li><a href="#contato" class="mobile-nav-link">Consulta sigilosa</a></li>
+    </ul>
+    <a href="#contato" class="btn-primary mobile-nav-link">Falar com advogado</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1600&q=85" alt="Retrato de sócio advogado em postura executiva" />
+      <div class="container hero-content">
+        <h1 class="hero-title">Segurança jurídica para decisões decisivas</h1>
+        <p class="hero-lead">Atuação consultiva e contenciosa com estratégia objetiva, comunicação direta com os sócios e sigilo absoluto em cada etapa.</p>
+        <a href="#atuacao" class="btn-primary">Conhecer áreas de atuação</a>
+      </div>
+    </section>
+
+    <section class="section section--white" id="atuacao">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Especialidades estruturadas com foco preventivo e resolutivo</h2>
+          <p class="section-subtitle">Selecione a frente jurídica para visualizar os principais serviços e preparar seu contato.</p>
+        </div>
+        <div class="practice-grid reveal">
+          <div class="practice-tabs" id="practiceTabs"></div>
+          <aside class="practice-panel">
+            <h3 id="pTitle"></h3>
+            <p id="pDesc"></p>
+            <ul class="practice-items" id="pItems"></ul>
+            <div><button type="button" class="btn-primary" id="pCta">Solicitar análise desta área</button></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="escritorio">
+      <div class="container office-grid reveal">
+        <div class="office-photo">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80" alt="Sala de reunião de escritório de advocacia" loading="lazy" />
+        </div>
+        <div>
+          <h2 class="section-title">Atendimento direto, sem linguagem inacessível</h2>
+          <p class="section-subtitle">Traduzimos riscos e caminhos legais em recomendações claras para você tomar decisões com tranquilidade.</p>
+          <div class="values-list">
+            <div class="value-row"><strong>Diagnóstico objetivo</strong><span>Antes de propor ação ou contrato, analisamos riscos reais, prazos e cenários possíveis.</span></div>
+            <div class="value-row"><strong>Sigilo e ética rigorosos</strong><span>Todas as informações e documentos compartilhados na consulta são tratados com total confidencialidade.</span></div>
+            <div class="value-row"><strong>Atualizações previsíveis</strong><span>Acompanhamento claro do andamento de processos e negociações, sem depender de cobranças.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="contato">
+      <div class="container contact-grid reveal">
+        <div>
+          <h2 class="section-title">Atendimento conduzido por sócios</h2>
+          <div class="partner-card" style="margin-top:1.5rem;">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&q=80" alt="Retrato ilustrativo de sócio advogado" loading="lazy" />
+            <div>
+              <h3>Sócio responsável (exemplo)</h3>
+              <p>Direito Empresarial e Contratos · Exemplo editável</p>
+            </div>
+          </div>
+          <p style="font-size:var(--text-sm);color:var(--ink-muted);margin-top:1.25rem;">Atendimento presencial com hora marcada ou reunião online por vídeo para clientes em todo o país.</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <h3 style="font-family:var(--font-display);font-size:1.85rem;">Solicitar contato sigiloso</h3>
+          <div><label class="field-label" for="aName">Seu nome ou empresa</label><input id="aName" class="input-control" required placeholder="Nome completo" /></div>
+          <div><label class="field-label" for="aArea">Área de interesse</label><input id="aArea" class="input-control" value="Direito Empresarial" required /></div>
+          <div><label class="field-label" for="aNotes">Resumo breve do caso</label><textarea id="aNotes" class="input-control" rows="3" placeholder="Conte em poucas linhas sua necessidade (sem dados sensíveis)."></textarea></div>
+          <button type="submit" class="btn-primary">Preparar contato no WhatsApp</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><p class="footer-brand" id="brandFooter">CSW Advocacia</p><p id="footerCity">Advocacia · Belo Horizonte, MG · (31) 97136-2543 · atendimento@cswadvocacia.com.br</p></div>
+        <p>Conteúdo informativo conforme diretrizes éticas</p>
+      </div>
+      <p class="demo-note">Página demonstrativa preparada para CSW Advocacia. Nome, cidade, telefone e e-mail reais; áreas, fotos e textos são exemplos editáveis ao gosto do cliente. Áreas, fotos e textos são exemplos editáveis ao gosto do cliente.</p>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      nomeEmpresa: "CSW Advocacia",
+      cidade: "Belo Horizonte · MG",
+      whatsappNumero: "5531971362543",
+      areas: [
+        { nome: "Empresarial e Contratos", desc: "Estruturação societária, revisão contratual e prevenção de litígios para empresas em crescimento.", itens: ["Elaboração e revisão de contratos comerciais", "Acordos societários e governança", "Notificações e negociação extrajudicial"] },
+        { nome: "Cível e Patrimonial", desc: "Proteção de patrimônio, responsabilidade civil e resolução estratégica de conflitos complexos.", itens: ["Planejamento patrimonial e sucessório", "Indenizações e obrigações contratuais", "Atuação em mediação e contencioso"] },
+        { nome: "Imobiliário", desc: "Segurança em compras, vendas, locações comerciais e regularização de imóveis.", itens: ["Due diligence para compra e venda", "Contratos de locação e garantias", "Regularização documental e distratos"] },
+        { nome: "Trabalhista Consultivo", desc: "Orientação preventiva para relações de trabalho claras e defesa técnica quando necessário.", itens: ["Auditoria preventiva de rotinas internas", "Acordos e desligamentos seguros", "Defesa estratégica em reclamações"] }
+      ]
+    };
+    (function () {
+      'use strict';
+      document.getElementById('brandHeader').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('brandFooter').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('footerCity').textContent = `Advocacia · ${SITE_CONFIG.cidade}`;
+      const tabs = document.getElementById('practiceTabs');
+      let current = SITE_CONFIG.areas[0];
+      function render(a) {
+        current = a;
+        document.getElementById('pTitle').textContent = a.nome;
+        document.getElementById('pDesc').textContent = a.desc;
+        document.getElementById('pItems').innerHTML = a.itens.map((i) => `<li>${i}</li>`).join('');
+      }
+      SITE_CONFIG.areas.forEach((a, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'practice-tab' + (idx === 0 ? ' is-active' : '');
+        b.textContent = a.nome;
+        b.addEventListener('click', () => {
+          tabs.querySelectorAll('.practice-tab').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          render(a);
+        });
+        tabs.appendChild(b);
+      });
+      render(SITE_CONFIG.areas[0]);
+      document.getElementById('pCta').addEventListener('click', () => {
+        document.getElementById('aArea').value = current.nome;
+        document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('aName').focus(), 400);
+      });
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('aName').value.trim();
+        const area = document.getElementById('aArea').value.trim();
+        const notes = document.getElementById('aNotes').value.trim();
+        const url = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(`Olá! Sou ${nome} e busco orientação em ${area}. ${notes}`)}`;
+        const fb = document.getElementById('formFeedback');
+        fb.innerHTML = `Contato preparado para <strong>${nome}</strong>. <a href="${url}" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>.`;
+        fb.classList.add('is-visible');
+      });
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuToggle').addEventListener('click', () => drawer.classList.add('is-open'));
+      document.getElementById('menuClose').addEventListener('click', () => drawer.classList.remove('is-open'));
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => drawer.classList.remove('is-open')));
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    })();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>
