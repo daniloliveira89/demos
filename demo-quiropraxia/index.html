@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Atlas Quiropraxia | Alinhamento e Saúde da Coluna (Demo de Nicho)</title>
+  <meta name="description" content="Demonstração de site de alta autoridade para clínica de quiropraxia: mapa interativo de sintomas da coluna, sessão inicial e agendamento direto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Stone, Deep Forest & Ochre Terracotta */
+      --bg-page: #F4F1EC;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #E7E1D7;
+      --bg-dark: #10261E;
+      --bg-dark-elevated: #173429;
+
+      --ink: #16241E;
+      --ink-muted: #4C5F56;
+      --ink-on-dark: #F4F1EC;
+      --ink-on-dark-muted: #BAC9C1;
+
+      --accent: #B86034;
+      --accent-hover: #984D28;
+      --accent-bright: #E5A07D;
+      --accent-soft: rgba(184, 96, 52, 0.1);
+
+      --border-light: rgba(22, 36, 30, 0.12);
+      --border-dark: rgba(244, 241, 236, 0.15);
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --text-heading: clamp(2.1rem, 3.9vw, 3.2rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1200px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --radius: 16px;
+      --radius-sm: 9px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-page); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: clip; }
+    body { background: var(--bg-page); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: var(--text-body); color: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background: rgba(244, 241, 236, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); padding-block: 0.9rem; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .brand-wordmark { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 1.7rem; list-style: none; }
+    .nav-links a { font-size: var(--text-sm); font-weight: 500; color: var(--ink-muted); transition: color 180ms var(--ease-out); }
+    .nav-links a:hover { color: var(--accent); }
+    .header-cta { display: inline-flex; align-items: center; padding: 0.56rem 1.15rem; border-radius: var(--radius-sm); background: var(--bg-dark); color: #FFF; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; transition: background-color 180ms var(--ease-out); }
+    .header-cta:hover { background: var(--accent); }
+    .menu-toggle { display: none; appearance: none; background: var(--bg-tint); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 0.45rem 0.8rem; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+    .mobile-drawer { display: none; position: fixed; inset: 0; z-index: 80; background: var(--bg-dark); color: #FFF; padding: 2rem var(--gutter); flex-direction: column; justify-content: space-between; }
+    .mobile-drawer.is-open { display: flex; }
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
+    .mobile-nav-list a { font-family: var(--font-display); font-size: 2.2rem; }
+
+    /* HERO: FULL-BLEED NATURAL LIGHT TAKEOVER */
+    .hero { position: relative; min-height: 90dvh; display: flex; align-items: flex-end; background: var(--bg-dark); color: #FFF; overflow: hidden; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,38,30,0.28) 0%, rgba(16,38,30,0.82) 100%); }
+    .hero-content { position: relative; z-index: 2; padding-block: clamp(3.5rem, 8vw, 6rem); width: 100%; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6.2rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.025em; max-width: 14ch; margin-bottom: 1.25rem; }
+    .hero-lead { max-width: 48ch; color: rgba(244,241,236,0.9); margin-bottom: 1.75rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.92rem 1.7rem; border-radius: var(--radius-sm); background: var(--accent); color: #FFF; border: 0; font-weight: 600; cursor: pointer; min-height: 48px; transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    .section { padding-block: clamp(4.25rem, 8vw, 6.75rem); scroll-margin-top: 4.5rem; }
+    .section--white { background: var(--bg-surface); }
+    .section--light { background: var(--bg-page); }
+    .section--dark { background: var(--bg-dark); color: var(--ink-on-dark); }
+    .section-title { font-family: var(--font-display); font-size: var(--text-heading); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; max-width: 18ch; }
+    .section-subtitle { color: var(--ink-muted); max-width: 54ch; margin-top: 0.75rem; }
+    .section--dark .section-subtitle { color: var(--ink-on-dark-muted); }
+
+    /* SPINE MAP INTERACTIVE */
+    .spine-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 2.5rem; align-items: start; }
+    .zone-list { border-top: 1px solid var(--border-light); }
+    .zone-btn { width: 100%; appearance: none; background: transparent; border: 0; border-bottom: 1px solid var(--border-light); text-align: left; padding: 1.3rem 0.65rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; transition: background-color 180ms var(--ease-out), padding-left 180ms var(--ease-out); }
+    .zone-btn:hover { padding-left: 1rem; background: rgba(184,96,52,0.04); }
+    .zone-btn.is-active { padding-left: 1.1rem; background: var(--accent-soft); }
+    .zone-btn strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+    .zone-btn span { font-size: var(--text-sm); color: var(--ink-muted); }
+
+    .zone-detail { background: var(--bg-dark); color: var(--ink-on-dark); border-radius: var(--radius); overflow: hidden; }
+    .zone-detail img { width: 100%; aspect-ratio: 16 / 9.5; object-fit: cover; }
+    .zone-detail-body { padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; }
+    .zone-detail-body h3 { font-family: var(--font-display); font-size: 1.95rem; font-weight: 600; line-height: 1.08; }
+    .zone-detail-body p { color: var(--ink-on-dark-muted); font-size: var(--text-sm); }
+
+    /* JOURNEY ROWS */
+    .journey-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .journey-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3.4; }
+    .journey-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .rule-list { border-top: 1px solid var(--border-dark); margin-top: 1.75rem; }
+    .rule-row { padding-block: 1.15rem; border-bottom: 1px solid var(--border-dark); font-size: var(--text-sm); }
+    .rule-row strong { display: block; color: var(--accent-bright); margin-bottom: 0.2rem; }
+    .rule-row span { color: var(--ink-on-dark-muted); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .faq-list { border-top: 1px solid var(--border-light); margin-top: 1.75rem; }
+    .faq-item { border-bottom: 1px solid var(--border-light); }
+    .faq-item summary { list-style: none; display: flex; justify-content: space-between; padding-block: 1.1rem; font-weight: 600; cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-answer { padding-bottom: 1.15rem; font-size: var(--text-sm); color: var(--ink-muted); }
+    .contact-form { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: clamp(1.75rem, 3.5vw, 2.5rem); display: flex; flex-direction: column; gap: 1.15rem; }
+    .field-label { font-size: var(--text-sm); font-weight: 600; display: block; margin-bottom: 0.4rem; }
+    .input-control { width: 100%; padding: 0.78rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--bg-page); }
+    .form-feedback { display: none; padding: 1rem; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid var(--accent); font-size: var(--text-sm); }
+    .form-feedback.is-visible { display: block; }
+    .form-feedback a { font-weight: 700; color: var(--accent); text-decoration: underline; }
+
+    .site-footer { background: var(--bg-dark); color: var(--ink-on-dark-muted); padding-block: clamp(2.5rem, 5vw, 3.5rem); font-size: var(--text-sm); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+    .footer-brand { font-family: var(--font-display); font-size: 1.65rem; color: #FFF; }
+    .demo-note { margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid var(--border-dark); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) {
+      .nav-links, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .spine-grid, .journey-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" id="brandHeader">Atlas Quiropraxia</a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#coluna">Áreas da coluna</a></li>
+          <li><a href="#sessao">Primeira sessão</a></li>
+          <li><a href="#contato">Agendar</a></li>
+        </ul>
+      </nav>
+      <a href="#contato" class="header-cta">Agendar avaliação</a>
+      <button type="button" class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-wordmark">Atlas Quiropraxia</span><button type="button" class="menu-toggle" id="menuClose" style="display:inline-flex;color:#FFF;background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);">Fechar</button></div>
+    <ul class="mobile-nav-list">
+      <li><a href="#coluna" class="mobile-nav-link">Áreas da coluna</a></li>
+      <li><a href="#sessao" class="mobile-nav-link">Primeira sessão</a></li>
+      <li><a href="#contato" class="mobile-nav-link">Agendar</a></li>
+    </ul>
+    <a href="#contato" class="btn-primary mobile-nav-link">Agendar avaliação</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1600&q=85" alt="Mobilidade e cuidado postural em ambiente calmo" />
+      <div class="container hero-content">
+        <h1 class="hero-title">Coluna livre para viver e se mover bem</h1>
+        <p class="hero-lead">Ajustes quiropráticos precisos, avaliação postural completa e orientações práticas para quem passa horas sentado ou sofre com tensão recorrente.</p>
+        <a href="#coluna" class="btn-primary">Identificar minha queixa</a>
+      </div>
+    </section>
+
+    <section class="section section--white" id="coluna">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Onde o corpo pede alívio hoje?</h2>
+          <p class="section-subtitle">Toque na região para entender como a avaliação quiroprática aborda cada tipo de desconforto.</p>
+        </div>
+        <div class="spine-grid reveal">
+          <div class="zone-list" id="zoneList"></div>
+          <aside class="zone-detail">
+            <img id="zoneImg" src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1200&q=80" alt="Atendimento quiroprático" />
+            <div class="zone-detail-body">
+              <h3 id="zoneTitle"></h3>
+              <p id="zoneDesc"></p>
+              <p style="color:var(--accent-bright);font-weight:600;" id="zoneApproach"></p>
+              <button type="button" class="btn-primary" id="zoneCta">Quero avaliar esta região</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="sessao">
+      <div class="container journey-grid reveal">
+        <div class="journey-photo">
+          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1200&q=80" alt="Ambiente sereno de cuidado postural" loading="lazy" />
+        </div>
+        <div>
+          <h2 class="section-title">Como funciona a primeira consulta</h2>
+          <p class="section-subtitle">Sem pressa nem ajustes genéricos: cada movimento é explicado antes de ser realizado.</p>
+          <div class="rule-list">
+            <div class="rule-row"><strong>Conversa e histórico</strong><span>Entendemos sua rotina de trabalho, sono, histórico de lesões e os gatilhos da dor.</span></div>
+            <div class="rule-row"><strong>Testes de mobilidade e postura</strong><span>Avaliação física segura para mapear restrições articulares e assimetrias musculares.</span></div>
+            <div class="rule-row"><strong>Ajuste + plano de cuidado</strong><span>Quando indicado, o primeiro ajuste já acontece na sessão junto com orientações simples para casa.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="contato">
+      <div class="container contact-grid reveal">
+        <div>
+          <h2 class="section-title">Dúvidas comuns</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span>O ajuste quiroprático dói?</span><span>+</span></summary>
+              <p class="faq-answer">Não. As técnicas são suaves, precisas e adaptadas ao conforto e à sensibilidade de cada pessoa.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Quantas sessões são necessárias?</span><span>+</span></summary>
+              <p class="faq-answer">Depende do tempo e da causa do desconforto. O plano inicial é sempre combinado após a avaliação.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Posso ir mesmo sem dor aguda?</span><span>+</span></summary>
+              <p class="faq-answer">Sim. Muitos pacientes buscam manutenção preventiva de mobilidade, sono e postura.</p>
+            </details>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <h3 style="font-family:var(--font-display);font-size:1.85rem;">Agendar avaliação inicial</h3>
+          <div><label class="field-label" for="qName">Seu nome</label><input id="qName" class="input-control" required placeholder="Nome completo" /></div>
+          <div><label class="field-label" for="qZone">Região de interesse</label><input id="qZone" class="input-control" value="Avaliação postural completa" required /></div>
+          <div><label class="field-label" for="qNotes">Período preferido</label><textarea id="qNotes" class="input-control" rows="3" placeholder="Manhã, tarde ou observações (opcional)"></textarea></div>
+          <button type="submit" class="btn-primary">Preparar mensagem no WhatsApp</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><p class="footer-brand" id="brandFooter">Atlas Quiropraxia</p><p id="footerCity">Saúde da Coluna e Postura · Cidade configurável</p></div>
+        <p>Atendimento individual com hora marcada</p>
+      </div>
+      <p class="demo-note">Página demonstrativa de nicho (Quiropraxia). Marca, fotos e textos são exemplos fictícios e editáveis para o cliente.</p>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      nomeEmpresa: "Atlas Quiropraxia",
+      cidade: "Curitiba · PR (Editável)",
+      whatsappNumero: "5500000000000",
+      regioes: [
+        { nome: "Cervical e pescoço", resumo: "Tensão no computador e dor de cabeça", desc: "Alivia sobrecarga em trapézio e pescoço provocada por telas, postura projetada e estresse diário.", abordagem: "Ajustes suaves + liberação miofascial cervical", img: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1200&q=80" },
+        { nome: "Torácica e ombros", resumo: "Rigidez entre as escápulas", desc: "Restaura mobilidade da caixa torácica, melhora a respiração e reduz aquela sensação de peso nas costas.", abordagem: "Mobilização torácica + exercícios respiratórios", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&q=80" },
+        { nome: "Lombar e ciático", resumo: "Dor ao levantar ou ficar sentado", desc: "Trabalha a mecânica da pelve e da região lombar para descomprimir sobrecargas e facilitar o movimento diário.", abordagem: "Alinhamento lombopélvico + orientações ergonômicas", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1200&q=80" },
+        { nome: "Postura preventiva", resumo: "Mais mobilidade e sono leve", desc: "Ideal para quem quer cuidar da coluna antes que o desconforto limite treinos, viagens ou trabalho.", abordagem: "Check-up postural trimestral", img: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1200&q=80" }
+      ]
+    };
+    (function () {
+      'use strict';
+      document.getElementById('brandHeader').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('brandFooter').textContent = SITE_CONFIG.nomeEmpresa;
+      document.getElementById('footerCity').textContent = `Saúde da Coluna e Postura · ${SITE_CONFIG.cidade}`;
+      const list = document.getElementById('zoneList');
+      let current = SITE_CONFIG.regioes[0];
+      function render(item) {
+        current = item;
+        document.getElementById('zoneTitle').textContent = item.nome;
+        document.getElementById('zoneDesc').textContent = item.desc;
+        document.getElementById('zoneApproach').textContent = `Abordagem: ${item.abordagem}`;
+        document.getElementById('zoneImg').src = item.img;
+      }
+      SITE_CONFIG.regioes.forEach((r, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'zone-btn' + (idx === 0 ? ' is-active' : '');
+        b.innerHTML = `<strong>${r.nome}</strong><span>${r.resumo}</span>`;
+        b.addEventListener('click', () => {
+          list.querySelectorAll('.zone-btn').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          render(r);
+        });
+        list.appendChild(b);
+      });
+      render(SITE_CONFIG.regioes[0]);
+      document.getElementById('zoneCta').addEventListener('click', () => {
+        document.getElementById('qZone').value = current.nome;
+        document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('qName').focus(), 400);
+      });
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('qName').value.trim();
+        const zone = document.getElementById('qZone').value.trim();
+        const notes = document.getElementById('qNotes').value.trim();
+        const url = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(`Olá! Sou ${nome} e quero agendar quiropraxia para ${zone}. ${notes}`)}`;
+        const fb = document.getElementById('formFeedback');
+        fb.innerHTML = `Mensagem pronta para <strong>${nome}</strong>. <a href="${url}" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>.`;
+        fb.classList.add('is-visible');
+      });
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuToggle').addEventListener('click', () => drawer.classList.add('is-open'));
+      document.getElementById('menuClose').addEventListener('click', () => drawer.classList.remove('is-open'));
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => drawer.classList.remove('is-open')));
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    })();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

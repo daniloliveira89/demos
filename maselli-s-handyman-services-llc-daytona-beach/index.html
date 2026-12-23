@@ -196,7 +196,6 @@
 </head>
 <body>
   <div style="background:#11161C;color:#F5EFE4;font-size:.78rem;text-align:center;padding:.5rem 1rem;letter-spacing:.03em;font-family:system-ui,sans-serif;position:relative;z-index:200;">Demonstração preparada para Maselli&#x27;s Handyman Services LLC · Daytona Beach, FL · ★ 5.0 no Google (37 avaliações) · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente</div>
-  <div class="demo-bar">Demonstração de portfólio para Handyman e Reparos Residenciais · Marca fictícia, valores ilustrativos</div>
 
   <header id="hdr">
     <a href="#" class="brand"><span class="brand-mark"></span>Maselli&#x27;s Handyman Services LLC</a>
@@ -355,5 +354,20 @@
   </script>
   <script src="../_i18n/i18n.js" defer></script>
 <div style="background:#11161C;color:#F5EFE4;text-align:center;padding:1rem;font-family:system-ui,sans-serif;font-size:.9rem;">Maselli&#x27;s Handyman Services LLC · Daytona Beach, FL · +1 386-846-4851 · <a href="tel:+13868464851" style="color:#F5C97B;font-weight:700;text-decoration:none;">Ligar agora</a> · <a href="sms:+13868464851" style="color:#F5C97B;font-weight:700;text-decoration:none;">Enviar SMS</a> · <a href="sms:+13868464851?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20estimate." style="color:#F5C97B;font-weight:700;text-decoration:none;">Orçamento gratuito</a></div>
+  <script>
+  (() => {
+    const bar = document.querySelector('[style*="z-index:200"]') || document.querySelector('.demo-bar, .demo-banner, .demo-strip');
+    const hdr = document.querySelector('header, .site-header');
+    if (!bar || !hdr) return;
+    const sync = () => {
+      if (getComputedStyle(hdr).position !== 'fixed') return;
+      const h = bar.getBoundingClientRect().height || 34;
+      hdr.style.top = Math.max(0, Math.round(h - window.scrollY)) + 'px';
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+  })();
+  </script>
 </body>
 </html>

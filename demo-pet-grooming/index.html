@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Banho & Afeto | Pet Grooming Boutique (Demo)</title>
+  <meta name="description" content="Demonstração acolhedora para banho e tosa boutique com simulador por porte do pet e atendimento sem estresse." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFFFF;
+      --teal: #1E5450;
+      --peach: #D97E54;
+      --ink: #1F2B2A;
+      --muted: #586563;
+      --line: rgba(31,43,42,0.12);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--teal); color: #D4EAE8; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.05rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(250,246,238,0.95); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.55rem; color: var(--teal); text-decoration: none; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-peach { background: var(--peach); color: #fff; }
+    .btn-peach:hover { background: #BE663E; transform: translateY(-2px); }
+
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; overflow: hidden;
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: settle 16s ease-out forwards; will-change: transform; }
+    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(92deg, rgba(250,246,238,0.97) 0%, rgba(250,246,238,0.88) 44%, rgba(250,246,238,0.16) 100%); }
+    .hero-inner { position: relative; z-index: 2; max-width: 560px; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--teal); display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 5.4vw, 4.5rem); font-weight: 400; line-height: 1.04; margin-bottom: 1.2rem; }
+    .hero h1 em { font-style: italic; color: var(--peach); }
+    .hero p { color: var(--muted); max-width: 470px; margin-bottom: 2rem; font-size: 1.05rem; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .sec-head { max-width: 620px; margin-bottom: 2.6rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.1rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.6rem; }
+
+    .pet-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 2.4rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.4rem; align-items: center;
+    }
+    .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin: 0.8rem 0 1.4rem; }
+    .opt {
+      padding: 0.8rem 0.6rem; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--bg); font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .opt.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .pet-out { background: var(--teal); color: #fff; border-radius: 16px; padding: 2.2rem; }
+    .pet-price { font-family: var(--font-display); font-size: 3rem; line-height: 1.05; margin: 0.4rem 0; color: #FAD6C4; }
+
+    footer { background: var(--teal); color: #D4EAE8; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) { .pet-card, .btn-row { grid-template-columns: 1fr; } nav a:not(.btn) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero img { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Demonstração de portfólio para Pet Grooming · Marca fictícia, valores ilustrativos</div>
+  <header id="hdr">
+    <a href="#" class="brand">Banho & Afeto</a>
+    <nav>
+      <a href="#simulador">Simulador</a>
+      <a href="#simulador" class="btn btn-peach" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Agendar banho</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1600&q=85" alt="Cão recebendo banho e cuidado carinhoso em pet grooming boutique" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Sem gaiolas · Atendimento individual</span>
+        <h1>Um spa <em>calmo</em> para o seu melhor amigo.</h1>
+        <p>Secagem silenciosa, cosméticos veganos hipoalergênicos, vidro panorâmico e carinho de verdade do primeiro minuto à entrega.</p>
+        <a href="#simulador" class="btn btn-peach">Estimar banho e tosa</a>
+      </div>
+    </section>
+
+    <section id="simulador">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Transparência antes da visita</span>
+          <h2>Simule o valor conforme o porte do seu pet.</h2>
+        </div>
+        <div class="pet-card reveal">
+          <div>
+            <strong style="font-size:0.9rem;">1. Porte do pet</strong>
+            <div class="btn-row" id="sizeRow">
+              <button type="button" class="opt active" data-size="pequeno">Pequeno (até 10kg)</button>
+              <button type="button" class="opt" data-size="medio">Médio (10 a 22kg)</button>
+              <button type="button" class="opt" data-size="grande">Grande (22kg+)</button>
+            </div>
+            <strong style="font-size:0.9rem;">2. Serviço desejado</strong>
+            <div class="btn-row" id="svcRow">
+              <button type="button" class="opt active" data-svc="banho">Banho Relax</button>
+              <button type="button" class="opt" data-svc="higienica">Banho + Higiênica</button>
+              <button type="button" class="opt" data-svc="tosa">Banho + Tosa</button>
+            </div>
+          </div>
+          <div class="pet-out">
+            <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:#CBE6E3;">Valor estimado</span>
+            <div class="pet-price" id="petPrice">R$ 85</div>
+            <p style="font-size:0.9rem;color:#DCEFED;margin-bottom:1.5rem;">Inclui corte de unhas, limpeza de ouvidos e cosméticos hipoalergênicos.</p>
+            <a id="waPet" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-peach" style="width:100%;">Agendar horário no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);font-size:1.35rem;">Banho & Afeto</strong> · Pet Grooming</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "Banho & Afeto", whatsappNumber: "5511999990016" };
+    const state = { size: "pequeno", svc: "banho" };
+    const BASE = { pequeno: 85, medio: 115, grande: 155 };
+    const ADD = { banho: 0, higienica: 25, tosa: 65 };
+    function updatePet() {
+      const price = BASE[state.size] + ADD[state.svc];
+      document.getElementById("petPrice").textContent = `R$ ${price}`;
+      document.getElementById("waPet").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Olá, Banho & Afeto! Simulei "${state.svc}" para pet porte ${state.size} (~R$ ${price}). Quais horários têm livres?`)}`;
+    }
+    document.querySelectorAll("#sizeRow .opt").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#sizeRow .opt").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.size = b.dataset.size; updatePet();
+    }));
+    document.querySelectorAll("#svcRow .opt").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#svcRow .opt").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.svc = b.dataset.svc; updatePet();
+    }));
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    updatePet();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pressão Pura | Lavagem de Alta Pressão e Restauração (Demo)</title>
+  <meta name="description" content="Demonstração interativa para lavagem de pressão com simulador visual de antes/depois e orçamento por área externa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F5F7;
+      --ink: #121B24;
+      --muted: #51606E;
+      --blue: #1D6E9E;
+      --line: rgba(18,27,36,0.12);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--ink); color: #CBD6E0; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.05rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(18,27,36,0.94); backdrop-filter: blur(10px); border-bottom-color: rgba(255,255,255,0.1); }
+    .brand { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .brand span { color: #5BC0EB; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #DCE5EE; text-decoration: none; font-size: 0.88rem; transition: color 0.2s ease; }
+    nav a:hover { color: #5BC0EB; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: #16567C; transform: translateY(-2px); }
+    .btn-line { border-color: rgba(255,255,255,0.35); color: #fff; background: transparent; }
+
+    .hero {
+      position: relative; min-height: 94vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; background: var(--ink); overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: settle 15s ease-out forwards; will-change: transform;
+    }
+    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(18,27,36,0.94) 0%, rgba(18,27,36,0.68) 45%, rgba(18,27,36,0.14) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 590px; color: #fff; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #5BC0EB; display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5.2vw, 4.35rem); font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; margin-bottom: 1.2rem; }
+    .hero p { font-size: 1.05rem; color: #D1DCE6; max-width: 480px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.95rem, 3.5vw, 2.9rem); line-height: 1.1; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive Before/After Reveal Slider */
+    .ba-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.4rem; align-items: center; }
+    .ba-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line); background: #222;
+    }
+    .ba-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .ba-before {
+      filter: brightness(0.62) sepia(0.32) contrast(0.9) saturate(0.7);
+      clip-path: inset(0 50% 0 0);
+    }
+    .ba-handle {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff;
+      pointer-events: none;
+    }
+    .ba-handle::after {
+      content: "⇄"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--ink);
+      display: flex; align-items: center; justify-content: center; font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .ba-range {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5;
+    }
+    .ba-label {
+      position: absolute; bottom: 14px; padding: 0.3rem 0.75rem; border-radius: 999px;
+      background: rgba(18,27,36,0.78); color: #fff; font-size: 0.75rem; font-weight: 600; z-index: 3;
+    }
+    .ba-label.left { left: 14px; }
+    .ba-label.right { right: 14px; }
+
+    .calc-box {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 2.1rem;
+      display: grid; gap: 1.4rem;
+    }
+    .surf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .surf-btn {
+      padding: 0.75rem; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--bg); font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .surf-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .price-out { font-family: var(--font-display); font-size: 2.3rem; color: var(--ink); line-height: 1.05; }
+
+    footer { background: var(--ink); color: #B4C2CE; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .ba-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Demonstração de portfólio para Lavagem de Pressão · Marca fictícia, efeito comparativo ilustrativo</div>
+  <header id="hdr">
+    <a href="#" class="brand">Pressão<span>Pura</span></a>
+    <nav>
+      <a href="#comparativo">Antes e depois</a>
+      <a href="#comparativo" class="btn btn-blue" style="padding:0.6rem 1.2rem;font-size:0.84rem;">Orçar área</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85" alt="Fachada e área externa em pedra restaurada e iluminada" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Restauração externa · Soft-wash e alta pressão</span>
+        <h1>Devolva a cor original da pedra, da calçada e da fachada.</h1>
+        <p>Remoção profunda de limo, fuligem, manchas de óleo e desgaste do tempo sem danificar rejuntes, madeira ou pintura.</p>
+        <div class="hero-actions">
+          <a href="#comparativo" class="btn btn-blue">Arrastar antes e depois</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparativo">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--blue);">Resultado imediato</span>
+          <h2>Arraste para comparar o impacto da limpeza técnica.</h2>
+          <p>Efeito ilustrativo de restauração superficial. Ajuste a área abaixo para estimar seu orçamento em segundos.</p>
+        </div>
+        <div class="ba-grid reveal">
+          <div class="ba-wrap">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80" alt="Área restaurada" class="ba-img" />
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80" alt="Área antes da lavagem" class="ba-img ba-before" id="baBefore" />
+            <div class="ba-handle" id="baHandle"></div>
+            <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Comparar antes e depois" />
+            <span class="ba-label left">Antes</span>
+            <span class="ba-label right">Depois</span>
+          </div>
+
+          <div class="calc-box">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-weight:600;font-size:0.9rem;margin-bottom:0.5rem;">
+                <span>Área estimada</span><strong id="areaLbl">60 m²</strong>
+              </div>
+              <input type="range" id="areaRange" min="20" max="250" step="10" value="60" style="width:100%;accent-color:var(--blue);" />
+            </div>
+            <div class="surf-row" id="surfRow">
+              <button type="button" class="surf-btn active" data-rate="14">Calçada / Pedra</button>
+              <button type="button" class="surf-btn" data-rate="18">Telhado / Soft-wash</button>
+              <button type="button" class="surf-btn" data-rate="16">Fachada / Muro</button>
+              <button type="button" class="surf-btn" data-rate="20">Deck de madeira</button>
+            </div>
+            <div style="border-top:1px solid var(--line);padding-top:1rem;">
+              <small style="color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-size:0.76rem;font-weight:700;">Estimativa</small>
+              <div class="price-out" id="washPrice">R$ 840</div>
+            </div>
+            <a id="waWash" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="width:100%;">Solicitar lavagem no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);">Pressão Pura</strong> · Lavagem de Alta Pressão</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "Pressão Pura", whatsappNumber: "5511999990013" };
+    const baRange = document.getElementById("baRange");
+    const baBefore = document.getElementById("baBefore");
+    const baHandle = document.getElementById("baHandle");
+    baRange.addEventListener("input", () => {
+      const v = baRange.value;
+      baBefore.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      baHandle.style.left = `${v}%`;
+    });
+
+    let rate = 14;
+    let surfName = "Calçada / Pedra";
+    const areaRange = document.getElementById("areaRange");
+    function updateWash() {
+      const m2 = Number(areaRange.value);
+      const total = Math.max(320, m2 * rate);
+      document.getElementById("areaLbl").textContent = `${m2} m²`;
+      document.getElementById("washPrice").textContent = "R$ " + total.toLocaleString("pt-BR");
+      document.getElementById("waWash").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Olá, Pressão Pura! Simulei ${m2} m² de ${surfName} (~R$ ${total}). Quero confirmar disponibilidade.`)}`;
+    }
+    areaRange.addEventListener("input", updateWash);
+    document.querySelectorAll(".surf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".surf-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        rate = Number(btn.dataset.rate);
+        surfName = btn.textContent;
+        updateWash();
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    updateWash();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

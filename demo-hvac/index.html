@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Brisa Clima | Climatização e Ar-Condicionado (Demo)</title>
+  <meta name="description" content="Demonstração de site escandinavo-técnico para HVAC e climatização com calculadora de BTUs, manutenção preventiva e atendimento ágil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F6F7;
+      --surface: #FFFFFF;
+      --ink: #122129;
+      --muted: #50636D;
+      --teal: #1C7280;
+      --teal-dark: #13505B;
+      --line: rgba(18, 33, 41, 0.12);
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar { background: var(--ink); color: #CFE0E5; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; letter-spacing: 0.04em; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(243,246,247,0.95); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-body); font-size: 1.25rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--teal); }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
+    nav a:hover { color: var(--teal); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      animation: settle 15s ease-out forwards; will-change: transform;
+    }
+    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(243,246,247,0.97) 0%, rgba(243,246,247,0.88) 42%, rgba(243,246,247,0.16) 74%, rgba(243,246,247,0.02) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 570px; }
+    .eyebrow {
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.15em; color: var(--teal); display: block; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(2.7rem, 5.2vw, 4.4rem);
+      font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--teal); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.2rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive BTU Calculator */
+    .btu-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 2.5rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center;
+    }
+    .control { margin-bottom: 1.6rem; }
+    .control:last-child { margin-bottom: 0; }
+    .control label { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .control input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+    .sun-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .sun-btn {
+      padding: 0.78rem; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--bg); font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .sun-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .btu-result {
+      background: var(--ink); color: #EEF4F6; border-radius: 16px; padding: 2.2rem;
+    }
+    .btu-big { font-family: var(--font-display); font-size: 3rem; line-height: 1.05; color: #7DD3DF; margin: 0.4rem 0; }
+    .btu-meta { font-size: 0.9rem; color: #B4C8D0; margin-bottom: 1.5rem; }
+    .btu-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1rem; margin-bottom: 1.6rem; display: grid; gap: 0.5rem; font-size: 0.88rem; color: #D5E4E9; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .svc { border-top: 2px solid var(--ink); padding-top: 1.3rem; }
+    .svc h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .svc p { color: var(--muted); font-size: 0.94rem; }
+
+    footer { background: var(--ink); color: #B4C8D0; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .btu-card, .services-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Demonstração de portfólio para HVAC e Climatização · Marca fictícia, cálculo orientativo</div>
+
+  <header id="hdr">
+    <a href="#" class="brand">Brisa<span>Clima</span></a>
+    <nav>
+      <a href="#calculadora">Calculadora BTU</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#calculadora" class="btn btn-teal" style="padding:0.6rem 1.2rem;font-size:0.84rem;">Agendar técnico</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Técnico de climatização analisando fluxo de ar com tablet em sala moderna" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Climatização silenciosa · Residencial e comercial</span>
+        <h1>Conforto térmico exato em cada <em>estação</em> do ano.</h1>
+        <p>Projeto, instalação inverter, difusores lineares e higienização técnica com garantia estendida e ar mais puro para sua família.</p>
+        <div class="hero-actions">
+          <a href="#calculadora" class="btn btn-teal">Calcular BTUs ideais</a>
+          <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculadora">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Dimensionamento sem chute</span>
+          <h2>Descubra a capacidade ideal para o seu ambiente.</h2>
+          <p>Ajuste a metragem, número de pessoas e incidência solar antes de solicitar a visita técnica.</p>
+        </div>
+
+        <div class="btu-card reveal">
+          <div>
+            <div class="control">
+              <label><span>Área do ambiente</span><strong id="areaLbl">24 m²</strong></label>
+              <input type="range" id="areaIn" min="8" max="90" value="24" />
+            </div>
+            <div class="control">
+              <label><span>Pessoas frequentes</span><strong id="pplLbl">2 pessoas</strong></label>
+              <input type="range" id="pplIn" min="1" max="12" value="2" />
+            </div>
+            <div class="control">
+              <label><span>Incidência de sol</span></label>
+              <div class="sun-row">
+                <button type="button" class="sun-btn active" data-sun="manha">Sol da manhã / sombra</button>
+                <button type="button" class="sun-btn" data-sun="tarde">Sol forte da tarde</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btu-result">
+            <span class="eyebrow" style="color:#7DD3DF;margin-bottom:0.2rem;">Capacidade recomendada</span>
+            <div class="btu-big" id="btuOut">18.000 BTUs</div>
+            <div class="btu-meta" id="btuNote">Linha recomendada: Split Inverter classe A</div>
+            <ul class="btu-list">
+              <li>· Tubulação de cobre com isolamento térmico</li>
+              <li>· Teste de estanqueidade com nitrogênio e vácuo</li>
+              <li>· Garantia documentada de instalação</li>
+            </ul>
+            <a id="waHvac" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="width:100%;">Solicitar instalação no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" style="background:#E6EEF0;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Cuidado completo</span>
+          <h2>Da infraestrutura na obra à manutenção preventiva.</h2>
+        </div>
+        <div class="services-grid reveal">
+          <div class="svc">
+            <h3>Instalação Inverter & Multi-Split</h3>
+            <p>Acabamento discreto com tubulação embutida, dreno testado e eficiência energética máxima.</p>
+          </div>
+          <div class="svc">
+            <h3>Higienização Profunda</h3>
+            <p>Limpeza bactericida de serpentina, bandeja e turbina para eliminar odores, mofo e alergias.</p>
+          </div>
+          <div class="svc">
+            <h3>Contratos PMOC</h3>
+            <p>Manutenção periódica certificada para clínicas, escritórios, lojas e residências de alto padrão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;">Brisa Clima</strong> · Climatização Residencial e Comercial</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = { brandName: "Brisa Clima", whatsappNumber: "5511999990007" };
+    let sun = "manha";
+    const areaIn = document.getElementById("areaIn");
+    const pplIn = document.getElementById("pplIn");
+    const tiers = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+
+    function calcBtu() {
+      const m2 = Number(areaIn.value);
+      const ppl = Number(pplIn.value);
+      const factor = sun === "tarde" ? 800 : 600;
+      const raw = m2 * factor + Math.max(0, ppl - 1) * factor;
+      const rec = tiers.find(t => t >= raw) || 60000;
+      document.getElementById("areaLbl").textContent = `${m2} m²`;
+      document.getElementById("pplLbl").textContent = `${ppl} ${ppl === 1 ? "pessoa" : "pessoas"}`;
+      document.getElementById("btuOut").textContent = `${rec.toLocaleString("pt-BR")} BTUs`;
+      document.getElementById("btuNote").textContent = rec >= 30000 ? "Sugestão: Cassete, Piso-Teto ou Multi-Split" : "Linha recomendada: Split Inverter classe A";
+      const msg = `Olá, ${SITE_CONFIG.brandName}! Calculei um ambiente de ${m2} m² (${ppl} pessoas, sol da ${sun}) e recomendou ${rec.toLocaleString("pt-BR")} BTUs. Quero orçamento de instalação.`;
+      document.getElementById("waHvac").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    areaIn.addEventListener("input", calcBtu);
+    pplIn.addEventListener("input", calcBtu);
+    document.querySelectorAll(".sun-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sun-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        sun = btn.dataset.sun;
+        calcBtu();
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    calcBtu();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Grão Norte | Cafeteria Especial e Padaria Artesanal (Demo)</title>
+  <meta name="description" content="Demonstração editorial para cafeteria de especialidade com carta sazonal, métodos de extração, horários e localização." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1E9;
+      --surface: #FFFDF9;
+      --espresso: #211813;
+      --ink: #241A15;
+      --muted: #64554C;
+      --caramel: #AD723E;
+      --line: rgba(36,26,21,0.13);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--espresso); color: #DECDBB; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(33,24,19,0.94); backdrop-filter: blur(10px); border-bottom-color: rgba(255,255,255,0.1); }
+    .brand { font-family: var(--font-display); font-size: 1.6rem; color: #FAF5EE; text-decoration: none; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #EFE5D8; text-decoration: none; font-size: 0.9rem; transition: color 0.2s ease; }
+    nav a:hover { color: #DFB081; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-caramel { background: var(--caramel); color: #fff; }
+    .btn-caramel:hover { background: #8E5B2E; transform: translateY(-2px); }
+    .btn-line { border-color: rgba(250,245,238,0.42); color: #FAF5EE; background: transparent; }
+
+    .hero {
+      position: relative; min-height: 94vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; background: var(--espresso); overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: settle 18s ease-out forwards; will-change: transform;
+    }
+    @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(24,17,13,0.94) 0%, rgba(24,17,13,0.68) 46%, rgba(24,17,13,0.18) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 590px; color: #FAF5EE; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #E2B383; display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.9rem, 5.8vw, 4.9rem); font-weight: 400; line-height: 1.02; margin-bottom: 1.25rem; }
+    .hero h1 em { font-style: italic; color: #E8C094; }
+    .hero p { font-size: 1.06rem; color: #E4D8CA; max-width: 470px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .sec-head { max-width: 640px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.2rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    .menu-tabs { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 2.2rem; border-bottom: 1px solid var(--line); }
+    .menu-tab {
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      padding: 0.85rem 1.2rem; font-family: var(--font-display); font-size: 1.25rem;
+      color: var(--muted); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-tab.active { color: var(--ink); border-bottom-color: var(--caramel); }
+    .menu-list {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem;
+      transition: opacity 0.22s ease;
+    }
+    .menu-list.fading { opacity: 0.25; }
+    .menu-item {
+      display: flex; justify-content: space-between; gap: 1rem;
+      border-bottom: 1px solid var(--line); padding-bottom: 1.1rem;
+    }
+    .menu-item h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; margin-bottom: 0.2rem; }
+    .menu-item p { font-size: 0.88rem; color: var(--muted); }
+    .menu-price { font-weight: 600; color: var(--caramel); white-space: nowrap; }
+
+    .visit-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+      background: var(--espresso); color: #F5ECE1; border-radius: 20px; padding: 3rem;
+    }
+    .visit-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
+    .visit-grid h2 { font-family: var(--font-display); font-size: 2.3rem; font-weight: 400; margin-bottom: 1rem; }
+    .hours-list { list-style: none; display: grid; gap: 0.6rem; margin: 1.3rem 0 1.8rem; color: #DECDBB; font-size: 0.94rem; }
+
+    footer { background: #160F0C; color: #BDAA96; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .menu-list, .visit-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Demonstração editorial para Cafeteria Especial · Sem pedido online ou reservas (foco em visita e carta)</div>
+  <header id="hdr">
+    <a href="#" class="brand">Grão Norte</a>
+    <nav>
+      <a href="#carta">Nossa Carta</a>
+      <a href="#visita">Horários e Mapa</a>
+      <a href="#visita" class="btn btn-caramel" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Como chegar</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=85" alt="Interior acolhedor de cafeteria artesanal com luz natural" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Torrefação própria · Todos os dias</span>
+        <h1>Café calmo, <em>grão</em> de origem e pão ainda morno.</h1>
+        <p>Microlotes sazonais torrados toda semana, filtrados na hora e confeitaria de fermentação natural servida sem pressa.</p>
+        <div class="hero-actions">
+          <a href="#carta" class="btn btn-caramel">Explorar a carta</a>
+          <a href="#visita" class="btn btn-line">Ver horários</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="carta">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--caramel);">Feito no balcão</span>
+          <h2>Nossa carta de cafés e fornadas do dia.</h2>
+          <p>Preços e itens ilustrativos para demonstração. Atendimento por ordem de chegada.</p>
+        </div>
+        <div class="menu-tabs reveal" id="menuTabs">
+          <button type="button" class="menu-tab active" data-tab="cafes">Cafés Especiais</button>
+          <button type="button" class="menu-tab" data-tab="frios">Bebidas Frias</button>
+          <button type="button" class="menu-tab" data-tab="padaria">Padaria & Brunch</button>
+        </div>
+        <div class="menu-list reveal" id="menuList"></div>
+      </div>
+    </section>
+
+    <section id="visita">
+      <div class="container">
+        <div class="visit-grid reveal">
+          <div>
+            <span class="eyebrow">Venha tomar um café</span>
+            <h2>Um canto silencioso para começar bem o dia.</h2>
+            <p style="color:#DFD0C0;">Mesas iluminadas, Wi-Fi estável e atendimento presencial sem necessidade de reserva.</p>
+            <ul class="hours-list">
+              <li><strong>Segunda a Sexta:</strong> 08h00 às 19h30</li>
+              <li><strong>Sábado e Domingo:</strong> 09h00 às 18h00</li>
+              <li><strong>Endereço (Demo):</strong> Calle de la Palma, 42 · Centro</li>
+            </ul>
+            <a href="https://maps.google.com/?q=Madrid+Centro" target="_blank" rel="noopener noreferrer" class="btn btn-caramel">Abrir rota no Google Maps</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=1200&q=80" alt="Latte art servido em xícara artesanal" />
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);font-size:1.3rem;">Grão Norte</strong> · Cafeteria Especial</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "Grão Norte" };
+    const MENU = {
+      cafes: [
+        { name: "Espresso Duplo da Casa", desc: "Blend sazonal com notas de cacau e avelã", price: "€ 2,80" },
+        { name: "Flat White", desc: "Duplo ristretto com leite vaporizado sedoso", price: "€ 3,60" },
+        { name: "Filtrado V60 (Microlote)", desc: "Extração limpa, acidez doce e floral", price: "€ 4,20" },
+        { name: "Cortado", desc: "Equilíbrio preciso entre espresso e leite quente", price: "€ 2,90" }
+      ],
+      frios: [
+        { name: "Cold Brew 18h", desc: "Infusão a frio servida sobre gelo cristalino", price: "€ 4,00" },
+        { name: "Espresso Tônica", desc: "Duplo espresso, tônica botânica e casca de laranja", price: "€ 4,80" },
+        { name: "Iced Matcha Latte", desc: "Matcha cerimonial batido na hora com leite de aveia", price: "€ 4,90" },
+        { name: "Limonada de Yuzu", desc: "Refrescante, cítrica e levemente gaseificada", price: "€ 4,20" }
+      ],
+      padaria: [
+        { name: "Tostada de Sourdough e Abacate", desc: "Pão de fermentação natural, ovo caipira e sementes", price: "€ 8,50" },
+        { name: "Croissant de Manteiga", desc: "Laminação artesanal assada toda manhã", price: "€ 3,20" },
+        { name: "Bolo de Limão e Alecrim", desc: "Fatia úmida com calda cítrica leve", price: "€ 4,40" },
+        { name: "Bowl de Iogurte e Granola", desc: "Frutas da estação, mel cru e castanhas tostadas", price: "€ 7,20" }
+      ]
+    };
+    function renderMenu(k) {
+      const el = document.getElementById("menuList");
+      el.classList.add("fading");
+      setTimeout(() => {
+        el.innerHTML = MENU[k].map(i => `<div class="menu-item"><div><h3>${i.name}</h3><p>${i.desc}</p></div><span class="menu-price">${i.price}</span></div>`).join("");
+        el.classList.remove("fading");
+      }, 150);
+    }
+    document.querySelectorAll(".menu-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".menu-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.tab);
+      });
+    });
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    renderMenu("cafes");
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

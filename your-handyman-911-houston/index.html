@@ -195,7 +195,6 @@
 </head>
 <body>
   <div style="background:#11161C;color:#F5EFE4;font-size:.78rem;text-align:center;padding:.5rem 1rem;letter-spacing:.03em;font-family:system-ui,sans-serif;position:relative;z-index:200;">Demonstração preparada para Your Handyman 911 · Houston, TX · ★ 5.0 no Google (26 avaliações) · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente</div>
-  <div class="demo-bar">Demonstração de portfólio para Handyman e Reparos Residenciais · Marca fictícia, valores ilustrativos</div>
 
   <header id="hdr">
     <a href="#" class="brand"><span class="brand-mark"></span>Your Handyman 911</a>
@@ -354,5 +353,20 @@
   </script>
   <script src="../_i18n/i18n.js" defer></script>
 <div style="background:#11161C;color:#F5EFE4;text-align:center;padding:1rem;font-family:system-ui,sans-serif;font-size:.9rem;">Your Handyman 911 · Houston, TX · +1 346-213-8194 · <a href="tel:+13462138194" style="color:#F5C97B;font-weight:700;text-decoration:none;">Ligar agora</a></div>
+  <script>
+  (() => {
+    const bar = document.querySelector('[style*="z-index:200"]') || document.querySelector('.demo-bar, .demo-banner, .demo-strip');
+    const hdr = document.querySelector('header, .site-header');
+    if (!bar || !hdr) return;
+    const sync = () => {
+      if (getComputedStyle(hdr).position !== 'fixed') return;
+      const h = bar.getBoundingClientRect().height || 34;
+      hdr.style.top = Math.max(0, Math.round(h - window.scrollY)) + 'px';
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+  })();
+  </script>
 </body>
 </html>

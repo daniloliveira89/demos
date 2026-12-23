@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Escudo Verde | Controle Integrado de Pragas (Demo)</title>
+  <meta name="description" content="Demonstração moderna e acolhedora para dedetização ecológica segura para crianças e pets, com seletor de proteção." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6F2;
+      --surface: #FFFFFF;
+      --forest: #173026;
+      --leaf: #387051;
+      --ink: #172720;
+      --muted: #506158;
+      --line: rgba(23,48,38,0.12);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--forest); color: #CBE0D3; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.05rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(244,246,242,0.95); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.45rem; color: var(--forest); text-decoration: none; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
+    nav a:hover { color: var(--leaf); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-forest { background: var(--forest); color: #fff; }
+    .btn-forest:hover { background: var(--leaf); transform: translateY(-2px); }
+    .btn-line { border-color: var(--line); color: var(--ink); background: rgba(255,255,255,0.7); }
+
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: settle 15s ease-out forwards; will-change: transform;
+    }
+    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(244,246,242,0.97) 0%, rgba(244,246,242,0.88) 44%, rgba(244,246,242,0.18) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 570px; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--leaf); display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.65rem, 5.1vw, 4.3rem); font-weight: 400; line-height: 1.04; margin-bottom: 1.2rem; }
+    .hero h1 em { font-style: italic; color: var(--leaf); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.1rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    .target-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 2rem; }
+    .target-btn {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.4rem 1.2rem; text-align: left; cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+    .target-btn:hover { transform: translateY(-2px); border-color: var(--leaf); }
+    .target-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .target-btn strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
+    .target-btn span { font-size: 0.82rem; opacity: 0.78; }
+
+    .proto-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 2.3rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .proto-box h3 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .proto-box p { color: var(--muted); max-width: 580px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .safe-card { border-top: 2px solid var(--forest); padding-top: 1.3rem; }
+    .safe-card h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin-bottom: 0.45rem; }
+    .safe-card p { color: var(--muted); font-size: 0.94rem; }
+
+    footer { background: var(--forest); color: #CBE0D3; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .target-grid { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Demonstração de portfólio para Dedetização e Controle de Pragas · Marca fictícia</div>
+  <header id="hdr">
+    <a href="#" class="brand">Escudo Verde</a>
+    <nav>
+      <a href="#protecao">Protocolos</a>
+      <a href="#seguranca">Família e Pets</a>
+      <a href="#protecao" class="btn btn-forest" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Proteger minha casa</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1706164971293-2d58eb66242b?auto=format&fit=crop&w=1600&q=85" alt="Varanda residencial limpa cercada por jardim verde bem cuidado" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Controle ecológico · Sem cheiro forte</span>
+        <h1>Proteção <em>invisível</em> para quem você ama.</h1>
+        <p>Barreira perimetral inteligente com insumos registrados e aplicação em gel sem necessidade de esvaziar armários ou sair de casa por dias.</p>
+        <div class="hero-actions">
+          <a href="#protecao" class="btn btn-forest">Escolher meu protocolo</a>
+          <a href="#seguranca" class="btn btn-line">Segurança para pets</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="protecao">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Plano sob medida</span>
+          <h2>Qual praga você precisa prevenir ou eliminar?</h2>
+        </div>
+        <div class="target-grid reveal" id="targetGrid">
+          <button type="button" class="target-btn active" data-t="gerais"><strong>Formigas e baratas</strong><span>Gel inodoro de precisão</span></button>
+          <button type="button" class="target-btn" data-t="cupins"><strong>Cupins e brocas</strong><span>Barreira química estrutural</span></button>
+          <button type="button" class="target-btn" data-t="escorpioes"><strong>Aranhas e escorpiões</strong><span>Vedação + perímetro externo</span></button>
+          <button type="button" class="target-btn" data-t="roedores"><strong>Roedores</strong><span>Iscagem segura travada</span></button>
+        </div>
+        <div class="proto-box reveal">
+          <div>
+            <h3 id="pTitle">Controle de formigas e baratas</h3>
+            <p id="pDesc">Aplicação microencapsulada sem odor combinada com gel de baixa toxicidade em pontos estratégicos. Retorno rápido à rotina e garantia de 6 meses.</p>
+          </div>
+          <a id="waPest" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-forest">Agendar inspeção</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguranca" style="background:#E7EFE9;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Certificação e transparência</span>
+          <h2>Tranquilidade real para residências, clínicas e restaurantes.</h2>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="safe-card"><h3>Seguro para crianças e pets</h3><p>Produtos autorizados pela vigilância sanitária com baixíssimo risco residual e orientação clara de secagem.</p></div>
+          <div class="safe-card"><h3>Certificado válido</h3><p>Emissão imediata de laudo técnico e comprovante exigido para condomínios e estabelecimentos comerciais.</p></div>
+          <div class="safe-card"><h3>Garantia com retorno</h3><p>Se houver reincidência no período garantido, reforçamos a barreira sem custo adicional.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);font-size:1.3rem;">Escudo Verde</strong> · Controle Integrado de Pragas</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "Escudo Verde", whatsappNumber: "5511999990012" };
+    const PROTOS = {
+      gerais: { title: "Controle de formigas e baratas", desc: "Aplicação microencapsulada sem odor combinada com gel de baixa toxicidade em pontos estratégicos. Retorno rápido à rotina e garantia de 6 meses." },
+      cupins: { title: "Tratamento preventivo e curativo de cupins", desc: "Injeção localizada em madeiramento e barreira de solo perimetral com garantia estendida e acompanhamento técnico." },
+      escorpioes: { title: "Proteção contra aranhas e escorpiões", desc: "Mapeamento de frestas, ralos e jardins combinado com barreira residual externa para manter o interior protegido." },
+      roedores: { title: "Desratização com estações blindadas", desc: "Porta-iscas trancados inacessíveis para pets e crianças, com vedação de pontos de acesso e revisão programada." }
+    };
+    function setProto(k) {
+      const p = PROTOS[k];
+      document.getElementById("pTitle").textContent = p.title;
+      document.getElementById("pDesc").textContent = p.desc;
+      document.getElementById("waPest").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Olá, Escudo Verde! Quero orçamento para: " + p.title)}`;
+    }
+    document.querySelectorAll(".target-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".target-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        setProto(btn.dataset.t);
+      });
+    });
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    setProto("gerais");
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

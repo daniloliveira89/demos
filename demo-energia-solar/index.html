@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Solis Energia | Energia Solar Arquitetônica (Demo)</title>
+  <meta name="description" content="Demonstração de site clean-tech para energia solar com calculadora interativa de economia na conta de luz e payback estimado." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --night: #0D1726;
+      --ink: #111D2D;
+      --muted: #526073;
+      --sun: #D98F2B;
+      --line: rgba(17,29,45,0.12);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar { background: #08101B; color: #BAC6D8; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; letter-spacing: 0.04em; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(13,23,38,0.94); backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,0.1); }
+    .brand { font-family: var(--font-body); font-size: 1.25rem; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
+    .sun-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--sun); }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #DCE4F0; text-decoration: none; font-size: 0.88rem; transition: color 0.2s ease; }
+    nav a:hover { color: #F5C370; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-sun { background: var(--sun); color: #0D1726; }
+    .btn-sun:hover { background: #E9A03C; transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(255,255,255,0.35); color: #fff; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); }
+
+    .hero {
+      position: relative; min-height: 95vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 5rem; background: var(--night); overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      animation: drift 16s ease-out forwards; will-change: transform;
+    }
+    @keyframes drift { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(13,23,38,0.92) 0%, rgba(13,23,38,0.68) 44%, rgba(13,23,38,0.12) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 600px; color: #fff; }
+    .eyebrow {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em;
+      color: #F3C271; font-weight: 700; display: block; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 400; line-height: 1.0; margin-bottom: 1.25rem;
+    }
+    .hero h1 em { font-style: italic; color: #F4CE8A; }
+    .hero p { font-size: 1.06rem; color: #D5DFEC; max-width: 480px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 660px; margin-bottom: 3rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive Solar Calculator */
+    .solar-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 2.6rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.8rem; align-items: center;
+    }
+    .bill-readout { font-family: var(--font-display); font-size: 3.1rem; color: var(--ink); line-height: 1; margin: 0.5rem 0 1.2rem; }
+    input[type="range"] { width: 100%; accent-color: var(--sun); cursor: pointer; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+    .roof-opts { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.8rem; }
+    .roof-btn {
+      padding: 0.65rem 1.2rem; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); font-family: var(--font-body); font-size: 0.86rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .roof-btn.active { background: var(--night); color: #fff; border-color: var(--night); }
+
+    .solar-output {
+      background: var(--night); color: #fff; border-radius: 16px; padding: 2.2rem;
+    }
+    .out-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.2rem 0 1.8rem; }
+    .out-box { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 0.9rem; }
+    .out-box small { display: block; font-size: 0.78rem; color: #9FB0C7; }
+    .out-box strong { font-family: var(--font-display); font-size: 1.95rem; font-weight: 400; color: #F5C370; }
+
+    /* Bar visual */
+    .bar-wrap { margin-bottom: 1.6rem; }
+    .bar-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: #B8C7DA; margin-bottom: 0.35rem; }
+    .bar-track { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--sun); border-radius: 999px; transition: width 0.45s cubic-bezier(0.22,1,0.36,1); }
+
+    /* Features */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; margin-top: 1rem; }
+    .feat { border-top: 2px solid var(--ink); padding-top: 1.3rem; }
+    .feat h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .feat p { font-size: 0.94rem; color: var(--muted); }
+
+    footer { background: var(--night); color: #9FB0C7; padding: 2.8rem 5vw; font-size: 0.86rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .solar-card, .feat-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Demonstração de portfólio para Energia Solar · Marca fictícia, projeções ilustrativas</div>
+
+  <header id="hdr">
+    <a href="#" class="brand"><span class="sun-dot"></span>Solis Energia</a>
+    <nav>
+      <a href="#simulador">Calculadora</a>
+      <a href="#diferenciais">Tecnologia</a>
+      <a href="#simulador" class="btn btn-sun" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Simular economia</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Residência contemporânea com painéis solares integrados ao pôr do sol" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Energia solar residencial e empresarial</span>
+        <h1>Transforme o seu telhado em <em>autonomia</em> elétrica.</h1>
+        <p>Painéis monocristalinos integrados à arquitetura da casa, homologação completa na concessionária e economia de até 92% na conta mensal.</p>
+        <div class="hero-actions">
+          <a href="#simulador" class="btn btn-sun">Calcular minha economia</a>
+          <a href="#diferenciais" class="btn btn-outline">Conhecer o sistema</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--sun);">Projeção imediata</span>
+          <h2>Veja quanto você deixa de pagar todo mês.</h2>
+          <p>Deslize o valor médio da sua fatura de energia para estimar economia anual, quantidade aproximada de módulos e retorno do investimento.</p>
+        </div>
+
+        <div class="solar-card reveal">
+          <div>
+            <small style="text-transform:uppercase;letter-spacing:0.12em;font-weight:700;color:var(--muted);">Gasto médio mensal com energia</small>
+            <div class="bill-readout" id="billOut">R$ 950 / mês</div>
+            <input type="range" id="billRange" min="350" max="4500" step="50" value="950" />
+            <div class="range-labels"><span>R$ 350</span><span>R$ 2.500</span><span>R$ 4.500</span></div>
+
+            <div class="roof-opts" id="roofOpts">
+              <button type="button" class="roof-btn active" data-roof="ceramica">Telha cerâmica</button>
+              <button type="button" class="roof-btn" data-roof="metalica">Metálica</button>
+              <button type="button" class="roof-btn" data-roof="laje">Laje plana</button>
+            </div>
+          </div>
+
+          <div class="solar-output">
+            <div class="bar-wrap">
+              <div class="bar-row"><span>Redução estimada na fatura</span><strong id="pctOut">90%</strong></div>
+              <div class="bar-track"><div class="bar-fill" id="barFill" style="width:90%;"></div></div>
+            </div>
+            <div class="out-grid">
+              <div class="out-box"><small>Economia anual</small><strong id="yrSave">R$ 10.260</strong></div>
+              <div class="out-box"><small>Economia em 10 anos</small><strong id="decSave">R$ 102.600</strong></div>
+              <div class="out-box"><small>Módulos estimados</small><strong id="panelsOut">10 placas</strong></div>
+              <div class="out-box"><small>Payback médio</small><strong id="paybackOut">3,6 anos</strong></div>
+            </div>
+            <a id="waSolar" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sun" style="width:100%;">Receber estudo técnico grátis</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" style="background:#EAEFF5;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--sun);">Engenharia sem atrito</span>
+          <h2>Do projeto estrutural ao monitoramento no celular.</h2>
+        </div>
+        <div class="feat-grid reveal">
+          <div class="feat">
+            <h3>Estética Full-Black</h3>
+            <p>Módulos monocristalinos escuros que acompanham a inclinação do telhado sem poluir a fachada da casa.</p>
+          </div>
+          <div class="feat">
+            <h3>Homologação incluída</h3>
+            <p>Cuidamos de toda a ART, protocolo técnico e vistoria junto à distribuidora local de energia.</p>
+          </div>
+          <div class="feat">
+            <h3>Garantia de 25 anos</h3>
+            <p>Desempenho linear certificado e acompanhamento em tempo real da geração diária pelo aplicativo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;">Solis Energia</strong> · Engenharia Fotovoltaica</div>
+      <div>© 2026 Projeto Demo · Valores meramente estimativos</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = { brandName: "Solis Energia", whatsappNumber: "5511999990006" };
+    let roof = "ceramica";
+    const billRange = document.getElementById("billRange");
+    const fmt = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+
+    function updateSolar() {
+      const bill = Number(billRange.value);
+      const eff = roof === "metalica" ? 0.92 : roof === "laje" ? 0.91 : 0.89;
+      const annual = bill * eff * 12;
+      const panels = Math.max(4, Math.round(bill / 95));
+      const payback = Math.max(2.9, 4.1 - bill / 6000).toFixed(1).replace(".", ",");
+      document.getElementById("billOut").textContent = `${fmt(bill)} / mês`;
+      document.getElementById("pctOut").textContent = `${Math.round(eff * 100)}%`;
+      document.getElementById("barFill").style.width = `${Math.round(eff * 100)}%`;
+      document.getElementById("yrSave").textContent = fmt(annual);
+      document.getElementById("decSave").textContent = fmt(annual * 10);
+      document.getElementById("panelsOut").textContent = `${panels} placas`;
+      document.getElementById("paybackOut").textContent = `${payback} anos`;
+      const msg = `Olá, ${SITE_CONFIG.brandName}! Simulei uma conta média de ${fmt(bill)}/mês (telhado ${roof}) com economia estimada de ${fmt(annual)}/ano. Quero um estudo técnico gratuito.`;
+      document.getElementById("waSolar").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    billRange.addEventListener("input", updateSolar);
+    document.querySelectorAll(".roof-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".roof-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        roof = btn.dataset.roof;
+        updateSolar();
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    updateSolar();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

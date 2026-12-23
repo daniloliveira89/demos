@@ -17,8 +17,6 @@
     if (rawCountry && COUNTRY_TO_LANG[rawCountry]) {
       return COUNTRY_TO_LANG[rawCountry];
     }
-    const defLang = (document.documentElement.dataset.defaultLang || "").trim().toLowerCase();
-    if (defLang === "pt" || defLang === "es" || defLang === "en") return defLang;
     const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
       : [navigator.language || "pt"];
@@ -331,7 +329,24 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
+  function syncDemoBannerOffset() {
+    const bar = document.querySelector(".demo-bar, .demo-banner, .demo-strip");
+    const hdr = document.querySelector("header");
+    if (!bar || !hdr) return;
+    const cs = window.getComputedStyle(hdr);
+    if (cs.position !== "fixed") return;
+    const update = () => {
+      const h = bar.getBoundingClientRect().height;
+      const offset = Math.max(0, Math.round(h - window.scrollY));
+      hdr.style.top = `${offset}px`;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
   function boot() {
+    syncDemoBannerOffset();
     mountSwitcher();
     const s = document.createElement("script");
     s.src = `../_i18n/dict/${slug}.js`;
@@ -341,6 +356,7 @@
         sortedKeys.es = Object.keys(dict.es || {}).sort((a, b) => b.length - a.length);
         sortedKeys.en = Object.keys(dict.en || {}).sort((a, b) => b.length - a.length);
         applyLang(currentLang, false);
+        syncDemoBannerOffset();
         observeDynamicUpdates();
       }
     };
