@@ -1,57 +1,225 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Caravan Resto Beer | Temuco — Demo</title>
-<meta name="description" content="Demostración: esta es una propuesta de sitio web para Caravan Resto Beer, no su sitio oficial. Datos de contacto reales; textos de ejemplo, todo puede cambiarse a su gusto.">
-<meta property="og:title" content="Caravan Resto Beer — Temuco (demo)">
-<meta property="og:description" content="Comida, cerveza y buena compañía en Temuco. Escríbanos para reservar o consultar.">
-<style>:root{--accent:#d97706;--dark:#451a03}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;background:#fff;line-height:1.6}
-a{color:inherit}.demo-bar{background:#111827;color:#f9fafb;text-align:center;padding:.65rem 1rem;font-size:.9rem}
-.demo-bar strong{color:#fbbf24}header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;z-index:10}
-.nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1rem;gap:1rem}
-.brand{font-weight:800;font-size:1.15rem;color:var(--dark);text-decoration:none}.nav nav{display:flex;gap:1.2rem;font-size:.95rem}.nav nav a{text-decoration:none}
-.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;border:0}
-.btn.ghost{background:transparent;color:var(--dark)!important;border:2px solid var(--accent)}
-.hero{background:linear-gradient(120deg,var(--dark) 30%,rgba(0,0,0,.35)),none center/cover;color:#fff;padding:6rem 1rem}
-.hero-in{max-width:1120px;margin:auto}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;opacity:.9}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:.6rem 0}h2{font-size:clamp(1.7rem,3.5vw,2.5rem);color:var(--dark);margin:.3rem 0 1rem}
-.hero p{max-width:640px;font-size:1.12rem}.rating{display:inline-block;background:rgba(255,255,255,.16);padding:.35rem .9rem;border-radius:999px;margin:.6rem 0 1.2rem}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}section{padding:4.5rem 1rem}.wrap{max-width:1120px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2rem}
-.card{border:1px solid #e5e7eb;border-radius:18px;padding:1.5rem;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.card h3{margin:.2rem 0 .5rem;color:var(--dark)}.num{font-size:1.6rem;font-weight:800;color:var(--accent)}
-.alt{background:#f8fafc}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
-details{border:1px solid #e5e7eb;border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--dark)}
-.contact{background:var(--dark);color:#fff}.contact h2{color:#fff}.contact a{color:#fde68a}
-footer{background:#0b1220;color:#cbd5e1;padding:2.5rem 1rem;font-size:.92rem}.wrap2{max-width:1120px;margin:auto}
-@media(max-width:700px){.nav nav{display:none}.hero{padding:4rem 1rem}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Caravan Resto Beer | Temuco, Araucanía (Demo)</title>
+  <meta name="description" content="Demonstração gastronômica editorial para restaurante e bar de tapas com carta sazonal, ambiente e localização." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #15110F;
+      --surface: #1F1916;
+      --cream: #F4EDE2;
+      --muted: #B8ABA0;
+      --ember: #C86C34;
+      --line: rgba(244,237,226,0.14);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--cream); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: #0C0908; color: #A6998E; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; border-bottom: 1px solid var(--line); }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.15rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(21,17,15,0.95); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.85rem; color: var(--cream); text-decoration: none; letter-spacing: 0.03em; }
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a { color: #E2D7CA; text-decoration: none; font-size: 0.88rem; transition: color 0.2s ease; }
+    nav a:hover { color: var(--ember); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.7rem; font-weight: 500; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-ember { background: var(--ember); color: #fff; }
+    .btn-ember:hover { background: #A95724; transform: translateY(-2px); }
+    .btn-line { border-color: rgba(244,237,226,0.38); color: var(--cream); background: transparent; }
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
-.gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block}
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
-.about img{width:100%;height:420px;object-fit:cover;border-radius:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem;text-align:center}
-.stat{background:var(--dark);color:#fff;border-radius:18px;padding:1.6rem}.stat b{font-size:1.8rem;display:block}
-form{display:grid;gap:.9rem;max-width:560px;margin-top:1.5rem}input,textarea,select{padding:.9rem 1rem;border:1px solid #d1d5db;border-radius:12px;font:inherit;width:100%}
-.map{width:100%;height:340px;border:0;border-radius:18px;margin-top:2rem}.mobile-cta{display:none}
-.reveal{opacity:0;transform:translateY(18px);transition:all .7s ease}.reveal.on{opacity:1;transform:none}
-@media(max-width:800px){.about{grid-template-columns:1fr}.mobile-cta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20}.mobile-cta a{flex:1;text-align:center;padding:1rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.mobile-cta a:last-child{background:var(--dark)}body{padding-bottom:56px}}
-</style>
+    .hero {
+      position: relative; min-height: 95vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: heroPan 18s ease-out forwards; will-change: transform;
+    }
+    @keyframes heroPan { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(16,12,10,0.95) 0%, rgba(16,12,10,0.72) 48%, rgba(16,12,10,0.22) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 620px; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: #DF9462; display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(3.1rem, 6.2vw, 5.2rem); font-weight: 400; line-height: 0.98; margin-bottom: 1.3rem; }
+    .hero h1 em { font-style: italic; color: #E8A677; }
+    .hero p { font-size: 1.05rem; color: #DDD0C3; max-width: 480px; margin-bottom: 2.1rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    section { padding: 5.8rem 5vw; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .sec-head { max-width: 640px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.3rem, 4.2vw, 3.6rem); font-weight: 400; line-height: 1.05; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    .tabs { display: flex; gap: 1.2rem; border-bottom: 1px solid var(--line); margin-bottom: 2.4rem; flex-wrap: wrap; }
+    .tab {
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      padding: 0.85rem 0.2rem; font-family: var(--font-display); font-size: 1.45rem;
+      color: var(--muted); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .tab.active { color: var(--cream); border-bottom-color: var(--ember); }
+    .dish-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 3rem; transition: opacity 0.22s ease; }
+    .dish-grid.fading { opacity: 0.25; }
+    .dish { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1.2rem; }
+    .dish h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .dish p { font-size: 0.9rem; color: var(--muted); }
+    .dish span { font-size: 0.98rem; color: #E8A677; font-weight: 500; white-space: nowrap; }
+
+    .split-band {
+      background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .split img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .split h2 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 400; margin-bottom: 1rem; }
+
+    footer { background: #0C0908; color: #A6998E; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .dish-grid, .split { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar"><strong>Demo:</strong> Demostración: esta es una propuesta de sitio web para Caravan Resto Beer, no su sitio oficial. Datos de contacto reales; textos de ejemplo, todo puede cambiarse a su gusto.</div>
-<header><div class="nav"><a class="brand" href="#inicio">Caravan Resto Beer</a><nav><a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#faq">Contacto</a></nav><a class="btn" href="tel:+56452240666">+56 45 224 0666</a></div></header>
-<main id="inicio">
-<div class="hero"><div class="hero-in"><div class="kicker">Resto beer · Temuco</div><h1>Caravan Resto Beer en Temuco.</h1><p>Comida, cerveza y buena compañía en Temuco. Escríbanos para reservar o consultar.</p><div class="cta"><a class="btn" href="https://wa.me/56452240666" target="_blank" rel="noopener">Escríbannos por WhatsApp</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+56452240666">Llámennos +56 45 224 0666</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:contacto@caravanrestobeer.cl">Escríbannos un correo</a></div></div></div>
-<section id="servicios"><div class="wrap"><div class="kicker" style="color:#d97706">Lo que ofrecemos</div><h2>Servicios y destacados</h2><p>Una muestra de cómo se vería su oferta en un sitio propio, claro y fácil de encontrar en Google. Textos de ejemplo: el contenido final lo definen ustedes.</p><div class="grid"><article class="card"><div class="num">01</div><h3>Carta</h3><p>Platos para compartir y de fondo (carta de ejemplo en esta demo).</p></article><article class="card"><div class="num">02</div><h3>Cervezas</h3><p>Selección de cervezas para acompañar.</p></article><article class="card"><div class="num">03</div><h3>Reservas</h3><p>Reserve su mesa por teléfono o correo.</p></article><article class="card"><div class="num">04</div><h3>Grupos</h3><p>Celebre con su grupo en Caravan.</p></article><article class="card"><div class="num">05</div><h3>Contacto</h3><p>contacto@caravanrestobeer.cl.</p></article><article class="card"><div class="num">06</div><h3>Visítenos</h3><p>Temuco, La Araucanía.</p></article></div></div></section>
-<section class="alt" id="como"><div class="wrap"><div class="kicker" style="color:#d97706">Simple y directo</div><h2>Así de fácil es contactarnos</h2><div class="steps"><div class="card"><div class="num">1</div><h3>Escríbannos o llámennos</h3><p>Al +56 45 224 0666 · contacto@caravanrestobeer.cl.</p></div><div class="card"><div class="num">2</div><h3>Cuéntennos qué necesitan</h3><p>Les orientamos según su caso, sin compromiso.</p></div><div class="card"><div class="num">3</div><h3>Coordinamos</h3><p>Acordamos horario y próximos pasos con ustedes.</p></div><div class="card"><div class="num">4</div><h3>Visítennos</h3><p>Temuco, La Araucanía.</p></div></div></div></section>
-<section id="faq"><div class="wrap"><div class="kicker" style="color:#d97706">Confianza</div><h2>Preguntas frecuentes</h2><details><summary>¿Dónde están ubicados?</summary><p>Temuco, La Araucanía.</p></details><details><summary>¿Cómo cotizo o reservo?</summary><p>Llámenos o escríbanos al +56 45 224 0666 · contacto@caravanrestobeer.cl y cuéntenos qué necesita.</p></details><details><summary>¿Este es su sitio oficial?</summary><p>No — es una demostración de cómo podría verse su sitio. Todo puede cambiarse a su gusto.</p></details></div></section>
-<section class="contact" id="contacto"><div class="wrap"><h2>Contacto</h2><p>Caravan Resto Beer · Temuco, La Araucanía</p><p>+56 45 224 0666 · <a href="mailto:contacto@caravanrestobeer.cl">contacto@caravanrestobeer.cl</a></p><div class="cta"><a class="btn" href="https://wa.me/56452240666" target="_blank" rel="noopener">Escríbannos por WhatsApp</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+56452240666">Llámennos +56 45 224 0666</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="mailto:contacto@caravanrestobeer.cl">Escríbannos un correo</a></div></div></section>
-</main>
-<footer><div class="wrap2">Caravan Resto Beer · Temuco · +56 45 224 0666 · contacto@caravanrestobeer.cl<br>© 2026 · Demostración — no es el sitio oficial</div></footer>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')));document.querySelectorAll('.card,details').forEach(el=>{el.classList.add('reveal');io.observe(el)})</script>
+  <div class="demo-bar">Demostración preparada para <strong>Caravan Resto Beer</strong> · Temuco, Araucanía · Fotos, servicios y textos de ejemplo, editables</div>
+  <header id="hdr">
+    <a href="#" class="brand">Caravan Resto Beer</a>
+    <nav>
+      <a href="#carta">La Carta</a>
+      <a href="#local">Horários</a>
+      <a href="#local" class="btn btn-ember" style="padding:0.6rem 1.25rem;font-size:0.78rem;">Como chegar</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85" alt="Salão acolhedor de restaurante contemporâneo à meia-luz" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Cozinha de estação · Lenha e vinho</span>
+        <h1>Fogo lento, <em>mesa</em> cheia e ingredientes da estação.</h1>
+        <p>Pequenos pratos para compartilhar, cortes na brasa de carvalho e carta de vinhos naturais curada diretamente com pequenos produtores.</p>
+        <div class="hero-actions">
+          <a href="#carta" class="btn btn-ember">Ver la carta</a>
+          <a href="#local" class="btn btn-line">Horários e endereço</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="carta">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Temporada atual</span>
+          <h2>Pratos pensados para dividir no centro da mesa.</h2>
+          <p>Valores ilustrativos para demonstração visual do nicho.</p>
+        </div>
+        <div class="tabs reveal" id="tabs">
+          <button type="button" class="tab active" data-t="tapas">Para Compartilhar</button>
+          <button type="button" class="tab" data-t="brasa">Da Brasa</button>
+          <button type="button" class="tab" data-t="sobremesas">Sobremesas & Vinhos</button>
+        </div>
+        <div class="dish-grid reveal" id="dishGrid"></div>
+      </div>
+    </section>
+
+    <section id="local" class="split-band">
+      <div class="container">
+        <div class="split reveal">
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1200&q=80" alt="Mesa posta com pratos artesanais e ingredientes frescos" />
+          <div>
+            <span class="eyebrow">Atendimento presencial</span>
+            <h2>Balcão aberto todas as noites.</h2>
+            <p style="color:var(--muted);margin-bottom:1.4rem;">Recebemos por ordem de chegada no balcão e no salão principal. Para grupos acima de 8 pessoas, consulte diretamente no local.</p>
+            <p style="margin-bottom:0.4rem;"><strong>Terça a Quinta:</strong> 19h00 às 23h30</p>
+            <p style="margin-bottom:0.4rem;"><strong>Sexta e Sábado:</strong> 13h00 às 16h00 · 19h30 às 00h30</p>
+            <p style="margin-bottom:1.8rem;"><strong>Endereço (Demo):</strong> Barrio de Chamberí · Plaza Olavide, 14</p>
+            <a href="https://maps.google.com/?q=Plaza+de+Olavide+Madrid" target="_blank" rel="noopener noreferrer" class="btn btn-ember">Abrir no Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);font-size:1.35rem;">Caravan Resto Beer</strong> · Restaurante e Tapas</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "Caravan Resto Beer" };
+    const DISHES = {
+      tapas: [
+        { name: "Pão de Cristal e Tomate Ralado", desc: "Azeite extra virgem de primeira colheita e flor de sal", price: "€ 6,00" },
+        { name: "Croquetas de Jamón Ibérico", desc: "Cremosas por dentro, crocantes por fora (4 unid.)", price: "€ 9,50" },
+        { name: "Alcachofras na Brasa", desc: "Emulsão cítrica de limão siciliano e amêndoas tostadas", price: "€ 12,00" },
+        { name: "Polvo Grelhado com Páprica", desc: "Purê sedoso de batata defumada e azeite verde", price: "€ 18,50" }
+      ],
+      brasa: [
+        { name: "Lombo de Bacalhau Confitado", desc: "Pimentões assados na lenha e emulsão de alho negro", price: "€ 22,00" },
+        { name: "Entrecôte Maturado 300g", desc: "Ponto perfeito na brasa de carvalho com sal em flocos", price: "€ 26,00" },
+        { name: "Legumes da Horta na Lenha", desc: "Molho romesco da casa e ervas frescas", price: "€ 15,00" },
+        { name: "Arroz Caldoso de Cogumelos", desc: "Finalizado com queijo curado e tomilho", price: "€ 19,50" }
+      ],
+      sobremesas: [
+        { name: "Torta de Queijo Assada", desc: "Centro cremoso, crosta caramelizada e figos frescos", price: "€ 7,50" },
+        { name: "Torrija de Brioche", desc: "Servida morna com sorvete artesanal de baunilha", price: "€ 7,00" },
+        { name: "Taça de Rioja Crianza", desc: "Vinho tinto de pequenos vinhedos da casa", price: "€ 5,20" },
+        { name: "Taça de Albariño", desc: "Branco fresco e mineral, ideal para tapas do mar", price: "€ 5,50" }
+      ]
+    };
+    function renderDishes(k) {
+      const g = document.getElementById("dishGrid");
+      g.classList.add("fading");
+      setTimeout(() => {
+        g.innerHTML = DISHES[k].map(d => `<div class="dish"><div><h3>${d.name}</h3><p>${d.desc}</p></div><span>${d.price}</span></div>`).join("");
+        g.classList.remove("fading");
+      }, 150);
+    }
+    document.querySelectorAll(".tab").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        t.classList.add("active");
+        renderDishes(t.dataset.t);
+      });
+    });
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    renderDishes("tapas");
+  </script>
+  <script>window.__DEMO_LANG="es";window.__DEMO_DICT_SLUG="demo-restaurante";window.__DEMO_CLIENT_REPLACEMENTS=[["Casa Brasa", "Caravan Resto Beer"], ["São Paulo", "Temuco, Araucanía"], ["São Paulo", "Temuco"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
 </body>
 </html>

@@ -1,72 +1,278 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Airmobile Chile | Concepción, Biobío — Demo</title>
-<meta name="description" content="Más de 12 años en climatización vehicular: autos, maquinaria, buses y camiones en Concepción y la Región del Biobío.">
-<meta property="og:title" content="Airmobile Chile — Concepción, Biobío (demo)">
-<meta property="og:description" content="Más de 12 años en climatización vehicular: autos, maquinaria, buses y camiones en Concepción y la Región del Biobío.">
-<style>:root{--accent:#0369a1;--dark:#082f49}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;background:#fff;line-height:1.6}
-a{color:inherit}.demo-bar{background:#111827;color:#f9fafb;text-align:center;padding:.65rem 1rem;font-size:.9rem}
-.demo-bar strong{color:#fbbf24}header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;z-index:10}
-.nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:1rem;gap:1rem}
-.brand{font-weight:800;font-size:1.15rem;color:var(--dark);text-decoration:none}.nav nav{display:flex;gap:1.2rem;font-size:.95rem}.nav nav a{text-decoration:none}
-.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;border:0}
-.btn.ghost{background:transparent;color:var(--dark)!important;border:2px solid var(--accent)}
-.hero{background:linear-gradient(120deg,var(--dark) 30%,rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80') center/cover;color:#fff;padding:6rem 1rem}
-.hero-in{max-width:1120px;margin:auto}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;opacity:.9}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:.6rem 0}h2{font-size:clamp(1.7rem,3.5vw,2.5rem);color:var(--dark);margin:.3rem 0 1rem}
-.hero p{max-width:640px;font-size:1.12rem}.rating{display:inline-block;background:rgba(255,255,255,.16);padding:.35rem .9rem;border-radius:999px;margin:.6rem 0 1.2rem}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}section{padding:4.5rem 1rem}.wrap{max-width:1120px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2rem}
-.card{border:1px solid #e5e7eb;border-radius:18px;padding:1.5rem;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.card h3{margin:.2rem 0 .5rem;color:var(--dark)}.num{font-size:1.6rem;font-weight:800;color:var(--accent)}
-.alt{background:#f8fafc}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
-details{border:1px solid #e5e7eb;border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;background:#fff}summary{font-weight:700;cursor:pointer;color:var(--dark)}
-.contact{background:var(--dark);color:#fff}.contact h2{color:#fff}.contact a{color:#fde68a}
-footer{background:#0b1220;color:#cbd5e1;padding:2.5rem 1rem;font-size:.92rem}.wrap2{max-width:1120px;margin:auto}
-@media(max-width:700px){.nav nav{display:none}.hero{padding:4rem 1rem}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Airmobile Chile | Concepción, Biobío (Demo)</title>
+  <meta name="description" content="Demonstração de site escandinavo-técnico para HVAC e climatização com calculadora de BTUs, manutenção preventiva e atendimento ágil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F6F7;
+      --surface: #FFFFFF;
+      --ink: #122129;
+      --muted: #50636D;
+      --teal: #1C7280;
+      --teal-dark: #13505B;
+      --line: rgba(18, 33, 41, 0.12);
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
-.gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block}
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
-.about img{width:100%;height:420px;object-fit:cover;border-radius:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem;text-align:center}
-.stat{background:var(--dark);color:#fff;border-radius:18px;padding:1.6rem}.stat b{font-size:1.8rem;display:block}
-form{display:grid;gap:.9rem;max-width:560px;margin-top:1.5rem}input,textarea,select{padding:.9rem 1rem;border:1px solid #d1d5db;border-radius:12px;font:inherit;width:100%}
-.map{width:100%;height:340px;border:0;border-radius:18px;margin-top:2rem}.mobile-cta{display:none}
-.reveal{opacity:0;transform:translateY(18px);transition:all .7s ease}.reveal.on{opacity:1;transform:none}
-@media(max-width:800px){.about{grid-template-columns:1fr}.mobile-cta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20}.mobile-cta a{flex:1;text-align:center;padding:1rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.mobile-cta a:last-child{background:var(--dark)}body{padding-bottom:56px}}
-</style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar { background: var(--ink); color: #CFE0E5; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; letter-spacing: 0.04em; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(243,246,247,0.95); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-body); font-size: 1.25rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--teal); }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
+    nav a:hover { color: var(--teal); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      animation: settle 15s ease-out forwards; will-change: transform;
+    }
+    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(243,246,247,0.97) 0%, rgba(243,246,247,0.88) 42%, rgba(243,246,247,0.16) 74%, rgba(243,246,247,0.02) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 570px; }
+    .eyebrow {
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.15em; color: var(--teal); display: block; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(2.7rem, 5.2vw, 4.4rem);
+      font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--teal); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.2rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive BTU Calculator */
+    .btu-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 2.5rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center;
+    }
+    .control { margin-bottom: 1.6rem; }
+    .control:last-child { margin-bottom: 0; }
+    .control label { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .control input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+    .sun-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .sun-btn {
+      padding: 0.78rem; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--bg); font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .sun-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .btu-result {
+      background: var(--ink); color: #EEF4F6; border-radius: 16px; padding: 2.2rem;
+    }
+    .btu-big { font-family: var(--font-display); font-size: 3rem; line-height: 1.05; color: #7DD3DF; margin: 0.4rem 0; }
+    .btu-meta { font-size: 0.9rem; color: #B4C8D0; margin-bottom: 1.5rem; }
+    .btu-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1rem; margin-bottom: 1.6rem; display: grid; gap: 0.5rem; font-size: 0.88rem; color: #D5E4E9; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .svc { border-top: 2px solid var(--ink); padding-top: 1.3rem; }
+    .svc h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .svc p { color: var(--muted); font-size: 0.94rem; }
+
+    footer { background: var(--ink); color: #B4C8D0; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .btu-card, .services-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar"><strong>Demostración:</strong> esta es una propuesta de sitio web para Airmobile Chile, no su sitio oficial. Datos de contacto reales; textos y fotos de ejemplo, todo puede cambiarse a su gusto.</div>
-<header><div class="nav"><a class="brand" href="#inicio">Airmobile Chile</a><nav><a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav><a class="btn" href="#contacto">Contacto</a></div></header>
-<main id="inicio">
-<div class="hero"><div class="hero-in"><div class="kicker">Aire acondicionado automotriz · Concepción</div><h1>Aire acondicionado automotriz en Concepción</h1><p>Más de 12 años en climatización vehicular: autos, maquinaria, buses y camiones en Concepción y la Región del Biobío.</p><div class="cta"><a class="btn" href="https://wa.me/56930629279?text=Hola%2C%20quisiera%20consultar%20por%20informaci%C3%B3n." target="_blank" rel="noopener">Escríbannos por WhatsApp</a><a class="btn ghost" style="color:#fff!important;border-color:#fff" href="tel:+56930629279">Llámennos +56 9 3062 9279</a></div></div></div>
-<section id="servicios"><div class="wrap"><div class="kicker" style="color:#0369a1">Lo que ofrecemos</div><h2>Servicios y destacados</h2><p>Una muestra de cómo se vería su oferta en un sitio propio, claro y fácil de encontrar en Google. Textos de ejemplo: el contenido final lo definen ustedes.</p><div class="grid"><article class="card"><div class="num">01</div><h3>Aire automotriz</h3><p>Mantención y reparación de aire acondicionado vehicular.</p></article><article class="card"><div class="num">02</div><h3>Calefacción</h3><p>Calefacción automotriz especializada.</p></article><article class="card"><div class="num">03</div><h3>Maquinaria y buses</h3><p>Camiones, buses y maquinaria pesada.</p></article><article class="card"><div class="num">04</div><h3>Transporte refrigerado</h3><p>Equipos de refrigeración para transporte.</p></article><article class="card"><div class="num">05</div><h3>Venta de repuestos</h3><p>Repuestos para su equipo.</p></article><article class="card"><div class="num">06</div><h3>Dos direcciones</h3><p>Manuel Rodríguez 918, Concepción · Av. Cristóbal Colón 7240, Talcahuano.</p></article></div></div></section>
-<section class="alt" id="como"><div class="wrap"><div class="kicker" style="color:#0369a1">Simple y directo</div><h2>Así de fácil es contactarnos</h2><div class="steps"><div class="card"><div class="num">1</div><h3>Escríbannos o llámennos</h3><p>Al +56 9 3062 9279 o a airmobilechile@gmail.com.</p></div><div class="card"><div class="num">2</div><h3>Cuéntennos qué necesitan</h3><p>Les orientamos según su caso, sin compromiso.</p></div><div class="card"><div class="num">3</div><h3>Coordinamos</h3><p>Acordamos horario y próximos pasos con ustedes.</p></div><div class="card"><div class="num">4</div><h3>Visítennos / vamos donde estén</h3><p>Manuel Rodríguez 918, Concepción</p></div></div></div></section>
-<section><div class="wrap"><div class="kicker" style="color:#0369a1">Confianza</div><h2>Lo que dicen de nosotros</h2><p>En el sitio final, esta sección mostraría sus reseñas reales de Google.</p><div class="grid"><article class="card"><p>“Reseña de ejemplo: aquí iría un comentario real de un cliente, con su nombre.”</p><strong>— Ejemplo</strong></article><article class="card"><p>“Reseña de ejemplo: atención cercana y clara desde el primer contacto.”</p><strong>— Ejemplo</strong></article><article class="card"><p>“Reseña de ejemplo: volvería sin dudarlo, muy recomendable.”</p><strong>— Ejemplo</strong></article></div></div></section>
-<section class="reveal"><div class="wrap"><div class="about"><div><div class="kicker" style="color:var(--accent)">Nosotros</div><h2>Conózcannos</h2><p>Somos <strong>Airmobile Chile</strong>. Esta sección, en el sitio final, contaría su historia con sus propias palabras y fotos reales de su equipo y su local.</p><p>La idea de esta demostración es que vean la estructura completa: presentación, servicios, horarios, ubicación y contacto directo, todo en una sola página clara que sus clientes encuentran en Google. Todo el contenido es modificable a su gusto: textos, colores, fotos y secciones.</p></div><img loading="lazy" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80" alt="Foto de ejemplo — Airmobile Chile"></div><div class="stats"><div class="stat"><b>1</b>página clara con todo</div><div class="stat"><b>24/7</b>visible en Google</div><div class="stat"><b>1 toque</b>para llamar o escribir</div><div class="stat"><b>100%</b>editable a su gusto</div></div></div></section>
-<section class="alt reveal"><div class="wrap"><div class="kicker" style="color:var(--accent)">Galería</div><h2>Así se vería su local</h2><p>Fotos de ejemplo: en el sitio final irían sus fotos reales.</p><div class="gallery"><img loading="lazy" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80" alt="Foto de ejemplo — Airmobile Chile"></div></div></section>
-<section class="reveal"><div class="wrap"><div class="kicker" style="color:var(--accent)">Escríbannos</div><h2>Formulario de contacto (ejemplo)</h2><p>En el sitio final, este formulario llegaría directo a su correo.</p>
-<form onsubmit="event.preventDefault();this.innerHTML='<p><strong>Gracias. En el sitio real, su mensaje ya estaría en camino.</strong></p>'">
-<input required placeholder="Su nombre" aria-label="Su nombre"><input required type="tel" placeholder="Su teléfono o WhatsApp" aria-label="Su teléfono o WhatsApp">
-<select aria-label="Motivo"><option>Consulta general</option><option>Agendar hora / visita</option><option>Cotización</option><option>Otro</option></select>
-<textarea rows="4" placeholder="Cuéntennos qué necesitan" aria-label="Mensaje"></textarea>
-<button class="btn" type="submit">Enviar mensaje</button></form>
-<iframe class="map" loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Airmobile+Chile+Concepci%C3%B3n%2C+Biob%C3%ADo&output=embed"></iframe>
-</div></section>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
-<section class="alt" id="faq"><div class="wrap"><div class="kicker" style="color:#0369a1">Dudas frecuentes</div><h2>Preguntas frecuentes</h2><details><summary>¿Dónde están ubicados?</summary><p>Manuel Rodríguez 918, Concepción</p></details><details><summary>¿Cuál es el horario de atención?</summary><p>Llámennos o escríbannos para confirmar el horario actual.</p></details><details><summary>¿Cómo agendan una hora o piden una cotización?</summary><p>Escríbannos por WhatsApp al +56 9 3062 9279 o a airmobilechile@gmail.com y les respondemos con disponibilidad y próximos pasos.</p></details><details><summary>¿Esta página es el sitio oficial?</summary><p>No: es una demostración preparada para Airmobile Chile. Si les gusta, se ajusta con sus fotos, textos y colores reales.</p></details></div></section>
-<section class="contact" id="contacto"><div class="wrap"><h2>Contacto — Airmobile Chile</h2>
-<p>Manuel Rodríguez 918, Concepción</p><p><a href="https://wa.me/56930629279?text=Hola%2C%20quisiera%20consultar%20por%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp +56 9 3062 9279</a> · <a href="mailto:airmobilechile@gmail.com">airmobilechile@gmail.com</a></p>
-<p><a href="https://maps.google.com/?q=Airmobile+Chile+Concepci%C3%B3n%2C+Biob%C3%ADo" target="_blank" rel="noopener">Cómo llegar</a></p>
-</div></section>
-</main>
-<footer><div class="wrap2"><strong>Airmobile Chile</strong> · Concepción, Biobío · +56 9 3062 9279 · airmobilechile@gmail.com<br>Demostración sin indexar (noindex), preparada como propuesta. Nombre y datos de contacto reales; textos, reseñas y fotos de ejemplo, modificables a su gusto.</div></footer>
-<div class="mobile-cta"><a href="tel:+56930629279">Llámennos</a><a href="#contacto">Contacto</a></div>
+  <div class="demo-bar">Demostración preparada para <strong>Airmobile Chile</strong> · Concepción, Biobío · Fotos, servicios y textos de ejemplo, editables</div>
+
+  <header id="hdr">
+    <a href="#" class="brand">Brisa<span>Clima</span></a>
+    <nav>
+      <a href="#calculadora">Calculadora BTU</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#calculadora" class="btn btn-teal" style="padding:0.6rem 1.2rem;font-size:0.84rem;">Agendar técnico</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Técnico de climatização analisando fluxo de ar com tablet em sala moderna" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Climatização silenciosa · Residencial e comercial</span>
+        <h1>Conforto térmico exato em cada <em>estação</em> do ano.</h1>
+        <p>Projeto, instalação inverter, difusores lineares e higienização técnica com garantia estendida e ar mais puro para sua família.</p>
+        <div class="hero-actions">
+          <a href="#calculadora" class="btn btn-teal">Calcular BTUs ideais</a>
+          <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculadora">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Dimensionamento sem chute</span>
+          <h2>Descubra a capacidade ideal para o seu ambiente.</h2>
+          <p>Ajuste a metragem, número de pessoas e incidência solar antes de solicitar a visita técnica.</p>
+        </div>
+
+        <div class="btu-card reveal">
+          <div>
+            <div class="control">
+              <label><span>Área do ambiente</span><strong id="areaLbl">24 m²</strong></label>
+              <input type="range" id="areaIn" min="8" max="90" value="24" />
+            </div>
+            <div class="control">
+              <label><span>Pessoas frequentes</span><strong id="pplLbl">2 pessoas</strong></label>
+              <input type="range" id="pplIn" min="1" max="12" value="2" />
+            </div>
+            <div class="control">
+              <label><span>Incidência de sol</span></label>
+              <div class="sun-row">
+                <button type="button" class="sun-btn active" data-sun="manha">Sol da manhã / sombra</button>
+                <button type="button" class="sun-btn" data-sun="tarde">Sol forte da tarde</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btu-result">
+            <span class="eyebrow" style="color:#7DD3DF;margin-bottom:0.2rem;">Capacidade recomendada</span>
+            <div class="btu-big" id="btuOut">18.000 BTUs</div>
+            <div class="btu-meta" id="btuNote">Linha recomendada: Split Inverter classe A</div>
+            <ul class="btu-list">
+              <li>· Tubulação de cobre com isolamento térmico</li>
+              <li>· Teste de estanqueidade com nitrogênio e vácuo</li>
+              <li>· Garantia documentada de instalação</li>
+            </ul>
+            <a id="waHvac" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="width:100%;">Solicitar instalação no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" style="background:#E6EEF0;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Cuidado completo</span>
+          <h2>Da infraestrutura na obra à manutenção preventiva.</h2>
+        </div>
+        <div class="services-grid reveal">
+          <div class="svc">
+            <h3>Instalação Inverter & Multi-Split</h3>
+            <p>Acabamento discreto com tubulação embutida, dreno testado e eficiência energética máxima.</p>
+          </div>
+          <div class="svc">
+            <h3>Higienização Profunda</h3>
+            <p>Limpeza bactericida de serpentina, bandeja e turbina para eliminar odores, mofo e alergias.</p>
+          </div>
+          <div class="svc">
+            <h3>Contratos PMOC</h3>
+            <p>Manutenção periódica certificada para clínicas, escritórios, lojas e residências de alto padrão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;">Airmobile Chile</strong> · Climatização Residencial e Comercial</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = { brandName: "Airmobile Chile", whatsappNumber: "56930629279" };
+    let sun = "manha";
+    const areaIn = document.getElementById("areaIn");
+    const pplIn = document.getElementById("pplIn");
+    const tiers = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+
+    function calcBtu() {
+      const m2 = Number(areaIn.value);
+      const ppl = Number(pplIn.value);
+      const factor = sun === "tarde" ? 800 : 600;
+      const raw = m2 * factor + Math.max(0, ppl - 1) * factor;
+      const rec = tiers.find(t => t >= raw) || 60000;
+      document.getElementById("areaLbl").textContent = `${m2} m²`;
+      document.getElementById("pplLbl").textContent = `${ppl} ${ppl === 1 ? "pessoa" : "pessoas"}`;
+      document.getElementById("btuOut").textContent = `${rec.toLocaleString("pt-BR")} BTUs`;
+      document.getElementById("btuNote").textContent = rec >= 30000 ? "Sugestão: Cassete, Piso-Teto ou Multi-Split" : "Linha recomendada: Split Inverter classe A";
+      const msg = `Olá, ${SITE_CONFIG.brandName}! Calculei um ambiente de ${m2} m² (${ppl} pessoas, sol da ${sun}) e recomendou ${rec.toLocaleString("pt-BR")} BTUs. Quero orçamento de instalação.`;
+      document.getElementById("waHvac").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    areaIn.addEventListener("input", calcBtu);
+    pplIn.addEventListener("input", calcBtu);
+    document.querySelectorAll(".sun-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sun-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        sun = btn.dataset.sun;
+        calcBtu();
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    calcBtu();
+  </script>
+  <script>window.__DEMO_LANG="es";window.__DEMO_DICT_SLUG="demo-hvac";window.__DEMO_CLIENT_REPLACEMENTS=[["Brisa Clima", "Airmobile Chile"], ["São Paulo", "Concepción, Biobío"], ["São Paulo", "Concepción"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
 </body>
 </html>

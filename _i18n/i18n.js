@@ -17,6 +17,9 @@
     if (rawCountry && COUNTRY_TO_LANG[rawCountry]) {
       return COUNTRY_TO_LANG[rawCountry];
     }
+    if (window.__DEMO_LANG && ["pt", "es", "en"].includes(window.__DEMO_LANG)) {
+      return window.__DEMO_LANG;
+    }
     const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
       : [navigator.language || "pt"];
@@ -30,6 +33,7 @@
   }
 
   function getSlug() {
+    if (window.__DEMO_DICT_SLUG) return String(window.__DEMO_DICT_SLUG);
     const parts = window.location.pathname.split("/").filter(Boolean);
     const found = parts.find(p => p.startsWith("demo-"));
     if (found) return found;
@@ -158,6 +162,12 @@
     }
     if (CURRENCY_MAP[lang] && out.includes("R$ ")) {
       out = out.split("R$ ").join(CURRENCY_MAP[lang]);
+    }
+    if (window.__DEMO_CLIENT_REPLACEMENTS && Array.isArray(window.__DEMO_CLIENT_REPLACEMENTS)) {
+      for (let i = 0; i < window.__DEMO_CLIENT_REPLACEMENTS.length; i++) {
+        const [find, rep] = window.__DEMO_CLIENT_REPLACEMENTS[i];
+        if (find && out.includes(find)) out = out.split(find).join(rep);
+      }
     }
     return lead + out + trail;
   }
