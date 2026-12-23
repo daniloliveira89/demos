@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Château de Gazon | Restaurante franco-suíço em Curitiba, PR (Demonstração)</title>
+  <meta name="description" content="Demonstração para Château de Gazon, Curitiba: cardápio digital, horários e localização. Conteúdo de exemplo editável.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#120D0B">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="restaurant">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Château de Gazon — Restaurante em Curitiba (demonstração)">
+  <meta property="og:description" content="Demonstração para Château de Gazon, Curitiba: cardápio digital, horários e localização. Nome e contatos reais; cardápio e valores de exemplo.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Demonstração -->
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            taberna: {
+              950: '#110C0A',
+              900: '#1C1411',
+              800: '#2D201B',
+              700: '#453129',
+              200: '#E7DDD5',
+              100: '#F4EDE7',
+              50: '#FAF7F4'
+            },
+            azafran: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#F59E0B',
+              300: '#FCD34D',
+              100: '#FEF3C7'
+            },
+            vino: {
+              600: '#9F1239',
+              500: '#BE123C',
+              400: '#FB7185'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF7F4;
+      color: #1C1411;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    .bg-stone-texture {
+      background-color: #FAF7F4;
+      background-image: radial-gradient(rgba(69, 49, 41, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmer 2.8s infinite;
+      content: '';
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #110C0A; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 9999px; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-azafran-500 selection:text-white">
+
+  <!-- Barra Superior -->
+  <div class="bg-taberna-950 text-taberna-100 py-2.5 px-4 text-xs font-medium text-center border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="topbar_hours">Ter a sáb 18h30–23h30 · Seg e dom 18h30–23h</span>
+      </span>
+      <span class="hidden md:inline text-white/30">|</span>
+      <span class="hidden md:inline text-taberna-200/80"><i class="fa-solid fa-location-dot text-azafran-400 mr-1"></i>Curitiba</span>
+    </div>
+  </div>
+
+  <!-- Header Sticky Glassmorphism -->
+  <header class="sticky top-0 z-40 bg-taberna-950/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-azafran-400 to-vino-600 text-white flex items-center justify-center text-xl shadow-lg shadow-azafran-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+          <span class="text-xl sm:text-2xl font-bold font-heading tracking-tight text-white block leading-tight">Château de Gazon</span>
+          <span class="text-[10px] uppercase font-bold tracking-[0.18em] text-azafran-400 block">Curitiba</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-wider font-semibold text-taberna-200/85">
+        <a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_menu">Cardápio Digital</a>
+        <a href="#menu-dia" class="hover:text-azafran-300 transition-colors" data-i18n="nav_daily">Sequência de Fondue</a>
+        <a href="#resenas" class="hover:text-azafran-300 transition-colors" data-i18n="nav_reviews">Avaliações</a>
+        <a href="#reservar" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Reservar Mesa</a>
+        <a href="#ubicacion" class="hover:text-azafran-300 transition-colors" data-i18n="nav_location">Localização</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-extrabold" role="group" aria-label="Idioma / Language">
+          <span class="px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950">PT</span>
+        </div>
+        <a href="#reservar" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs shadow-lg shadow-azafran-500/20 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span data-i18n="cta_book_short">Reservar Mesa</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-taberna-950 text-white pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+    <!-- Aurora Glow cálido -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[36rem] h-[22rem] rounded-full bg-gradient-to-tr from-vino-600/20 via-azafran-500/15 to-amber-300/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[26rem] h-[20rem] rounded-full bg-azafran-600/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-azafran-400/30 backdrop-blur-md text-azafran-300 text-xs font-bold tracking-wide">
+          <i class="fa-solid fa-fire text-azafran-400"></i>
+          <span data-i18n="hero_badge">Gastronomia franco-suíça • Fondue • Batel, Curitiba</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold font-heading text-white leading-[1.08] tracking-tight" data-i18n-html="hero_title">
+          Sequência de fondue e cozinha franco-suíça para <span class="text-transparent bg-clip-text bg-gradient-to-r from-azafran-300 via-azafran-400 to-rose-400 italic">momentos inesquecíveis</span> 
+        </h1>
+<p style="display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:700 14px system-ui,sans-serif;">★ 4,6 no Google · 1.915 avaliações</p>
+
+        <p class="text-base sm:text-lg text-taberna-200/80 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed" data-i18n="hero_subtitle">
+          Referência em fondue em Curitiba desde 2002, no Batel. Veja o cardápio de exemplo ou reserve sua mesa pelo WhatsApp.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#reservar" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-azafran-400 to-azafran-500 hover:from-azafran-300 hover:to-azafran-400 text-taberna-950 font-extrabold text-sm sm:text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-azafran-500/25 active:scale-95">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span data-i18n="cta_book">Reservar Mesa no WhatsApp</span>
+          </a>
+          <a href="#carta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
+            <i class="fa-solid fa-book-open text-azafran-400"></i>
+            <span data-i18n="cta_menu">Ver Cardápio Digital</span>
+          </a>
+        </div>
+
+        <div class="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center lg:text-left">
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-azafran-400">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white">4,6 / 5,0 Google</p>
+              <p class="text-[11px] text-taberna-200/70" data-i18n="trust_reviews">1.915 avaliações no Google</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-azafran-300">
+              <i class="fa-solid fa-wine-glass"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_wine_title">Carta de Vinhos</p>
+              <p class="text-[11px] text-taberna-200/70" data-i18n="trust_wine_sub">Para harmonizar com o fondue</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-umbrella-beach"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_terrace_title">Salão e Eventos</p>
+              <p class="text-[11px] text-taberna-200/70" data-i18n="trust_terrace_sub">Grupos e datas especiais</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Hero -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-taberna-900 aspect-[4/5]">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Ambiente cálido del restaurante Château de Gazon" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-taberna-950 via-taberna-950/20 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 bg-taberna-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 shadow-lg flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-azafran-400 animate-pulse"></span>
+              <span class="text-xs font-bold text-white" data-i18n="hero_pill">Cardápio de exemplo</span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 bg-taberna-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-2xl flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80" alt="Presa ibérica a la brasa" class="w-12 h-12 rounded-xl object-cover border border-azafran-400/40 shrink-0">
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-azafran-400 font-bold" data-i18n="featured_kicker">Especialidade da Casa</p>
+                  <h4 class="font-bold text-xs sm:text-sm text-white truncate" data-i18n="featured_name">Sequência de Fondue</h4>
+                  <p class="text-[11px] text-taberna-200/70 truncate" data-i18n="featured_desc">Queijo suíço, carne e chocolate</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-3 py-1.5 rounded-xl bg-azafran-500/20 border border-azafran-400/40 text-azafran-300 text-xs font-extrabold">
+                R$ 249
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cardápio Digital Interactiva (Móvil & QR) -->
+  <section id="carta" class="bg-stone-texture py-20 px-4 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-azafran-100 border border-azafran-400/30 text-xs uppercase font-extrabold tracking-widest text-azafran-600">
+          <i class="fa-solid fa-qrcode"></i>
+          <span data-i18n="menu_kicker">Cardápio Digital • Celular e QR</span>
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold font-heading text-taberna-900 mt-3" data-i18n="menu_title">Nosso cardápio para compartilhar</h2>
+        <p class="text-taberna-700/85 text-sm sm:text-base mt-3" data-i18n="menu_subtitle">
+          Itens e valores de exemplo nesta demonstração. Consulte a equipe sobre a sequência e as sugestões do dia.
+        </p>
+
+        <!-- Filtros por Categoría -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-8" id="filtros-categoria">
+          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-taberna-900 text-white shadow-md active:scale-95">
+            <i class="fa-solid fa-border-all mr-1.5 text-azafran-400"></i>
+            <span data-i18n="cat_all">Cardápio Completo</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('tapas')" data-cat="tapas" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+            <i class="fa-solid fa-plate-wheat mr-1.5 text-azafran-600"></i>
+            <span data-i18n="cat_tapas">Entradas</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('principales')" data-cat="principales" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+            <i class="fa-solid fa-fire-burner mr-1.5 text-azafran-600"></i>
+            <span data-i18n="cat_mains">Fondues e Pratos</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('vinos')" data-cat="vinos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+            <i class="fa-solid fa-wine-bottle mr-1.5 text-vino-600"></i>
+            <span data-i18n="cat_drinks">Vinhos e Sobremesas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Dinámico de Platos -->
+      <div id="grid-productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Renderizado desde SITE_CONFIG -->
+      </div>
+
+      <!-- Nota Alérgenos -->
+      <div class="mt-10 p-5 rounded-2xl bg-white/90 backdrop-blur-sm border border-taberna-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-taberna-700 reveal">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-azafran-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-wheat-awn-circle-exclamation text-base"></i>
+          </div>
+          <p data-i18n-html="allergen_note">
+            <strong class="text-taberna-900">Alergênicos:</strong> Informe nossa equipe sobre alergias e restrições antes de pedir.
+          </p>
+        </div>
+        <span class="shrink-0 px-3.5 py-2 rounded-xl bg-taberna-100 text-taberna-800 font-bold whitespace-nowrap" data-i18n="bread_badge">
+          Valores de exemplo — confirmar no restaurante
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sequência de Fondue (Clásico Español de Mediodía) -->
+  <section id="menu-dia" class="py-16 px-4 sm:px-6 lg:px-8 bg-taberna-900 text-white border-y border-white/10">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="rounded-3xl bg-gradient-to-br from-taberna-800 to-taberna-950 border border-azafran-400/30 p-7 sm:p-10 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-8 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-azafran-500/20 text-azafran-300 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="daily_kicker">
+            Experiência de exemplo
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold font-heading" data-i18n="daily_title">Sequência de Fondue</h2>
+          <p class="text-sm text-taberna-200/80 leading-relaxed" data-i18n="daily_desc">
+            A sequência que consagrou a casa em Curitiba: fondue de queijo, fondue de carne e fondue doce, servidos com calma para aproveitar a noite.
+          </p>
+        </div>
+        <div class="md:col-span-4 text-center md:text-right space-y-3">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-taberna-200/70 block" data-i18n="daily_price_label">Valor de exemplo por pessoa</span>
+            <span class="text-4xl font-extrabold font-heading text-azafran-400">R$ 249</span>
+          </div>
+          <a href="#reservar" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs uppercase tracking-wider transition-all active:scale-95">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span data-i18n="cta_book_short">Reservar Mesa</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avaliações Verificadas -->
+  <section id="resenas" class="py-20 px-4 sm:px-6 lg:px-8 bg-stone-texture">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-white rounded-full border border-taberna-200 text-taberna-800 text-xs font-bold mb-3 shadow-sm">
+          <i class="fa-brands fa-google text-blue-600"></i> 4,6 ★ Google Maps
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading text-taberna-900" data-i18n="reviews_title">Avaliações de exemplo</h2>
+        <p class="text-taberna-700/80 text-sm mt-2" data-i18n="reviews_subtitle">★ 4,6 no Google · 1.915 avaliações. Depoimentos de exemplo:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-azafran-100 text-azafran-600 font-bold flex items-center justify-center">AG</div>
+              <div>
+                <h4 class="font-bold text-taberna-900 text-sm">Cliente (exemplo)</h4>
+                <p class="text-xs text-taberna-700/60">Curitiba • Google</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-taberna-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-taberna-700 text-sm leading-relaxed">
+            "A sequência de fondue é impecável e o atendimento faz a noite ser especial. Voltaremos para comemorar de novo."
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-taberna-100 text-taberna-800 font-bold flex items-center justify-center">EM</div>
+              <div>
+                <h4 class="font-bold text-taberna-900 text-sm">Cliente (exemplo)</h4>
+                <p class="text-xs text-taberna-700/60">Curitiba • ejemplo</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-taberna-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-taberna-700 text-sm leading-relaxed">
+            "Reservamos pelo WhatsApp em um minuto e a mesa já estava pronta na chegada. Ambiente elegante e acolhedor."
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-rose-100 text-vino-600 font-bold flex items-center justify-center">DR</div>
+              <div>
+                <h4 class="font-bold text-taberna-900 text-sm">Cliente (exemplo)</h4>
+                <p class="text-xs text-taberna-700/60">Curitiba • Google</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-taberna-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-taberna-700 text-sm leading-relaxed">
+            "Um dos lugares mais românticos de Curitiba para jantar a dois. O fondue de chocolate fecha a noite perfeitamente."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserva de Mesa Express (3 clics -> WhatsApp) -->
+  <section id="reservar" class="py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-taberna-200">
+    <div class="max-w-3xl mx-auto reveal">
+      <div class="bg-taberna-950 text-white rounded-3xl p-7 sm:p-10 shadow-2xl border border-white/10">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase font-extrabold tracking-[0.2em] text-azafran-400" data-i18n="book_kicker">Reserva direta, sem portais</span>
+          <h2 class="text-3xl sm:text-4xl font-bold font-heading mt-2" data-i18n="book_title">Reserve sua mesa em 15 segundos</h2>
+          <p class="text-xs sm:text-sm text-taberna-200/75 mt-2" data-i18n="book_subtitle">
+            Escolha dia, horário e número de pessoas. Confirmamos direto no WhatsApp.
+          </p>
+        </div>
+
+        <form onsubmit="enviarReservaWhatsApp(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="res-fecha" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_date">Día</label>
+              <input type="date" id="res-fecha" required class="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+            </div>
+            <div>
+              <label for="res-hora" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_time">Horário</label>
+              <select id="res-hora" class="w-full px-3.5 py-3 rounded-xl bg-taberna-900 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+                <option value="13:30">13:30 (Comida)</option>
+                <option value="14:30">14:30 (Comida)</option>
+                <option value="20:30">20:30 (Cena)</option>
+                <option value="21:30">21:30 (Cena)</option>
+                <option value="22:15">22:15 (Cena)</option>
+              </select>
+            </div>
+            <div>
+              <label for="res-personas" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_guests">Pessoas</label>
+              <select id="res-personas" class="w-full px-3.5 py-3 rounded-xl bg-taberna-900 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+                <option value="2 personas">2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+                <option value="5-6 personas">5–6 personas</option>
+                <option value="Grupo (+7 personas)">Grupo (+7 personas)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="res-nombre" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_name">Seu nome</label>
+              <input type="text" id="res-nombre" required placeholder="Ej: Carlos López" class="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+            </div>
+            <div>
+              <label for="res-zona" class="block text-[11px] font-bold uppercase tracking-wider text-taberna-200/80 mb-1.5" data-i18n="book_zone">Preferência</label>
+              <select id="res-zona" class="w-full px-3.5 py-3 rounded-xl bg-taberna-900 border border-white/15 text-white text-sm focus:outline-none focus:border-azafran-400">
+                <option value="Salón interior">Salón interior</option>
+                <option value="Terraza">Terraza</option>
+                <option value="Mesa alta / Barra">Mesa alta / Barra</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-shimmer w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/30 transition-all hover:-translate-y-0.5 active:scale-95">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span data-i18n="book_submit">Solicitar Reserva no WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localização & Horarios -->
+  <section id="ubicacion" class="py-20 bg-taberna-900 text-white px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+      <div class="space-y-6">
+        <span class="text-xs uppercase font-bold text-azafran-400 tracking-[0.2em]" data-i18n="loc_kicker">Onde estamos</span>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading" data-i18n="loc_title">Te esperamos en Curitiba</h2>
+        <p class="text-taberna-200/80 leading-relaxed text-sm sm:text-base" data-i18n="loc_subtitle">
+          Rua Pasteur, 134 — Batel. Jantar de segunda a domingo a partir das 18h30; reservas pelo WhatsApp.
+        </p>
+
+        <div class="space-y-4 pt-2 text-sm text-taberna-100">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-azafran-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_addr_label">Endereço:</strong>
+              <span>Curitiba — dirección a confirmar con el negocio</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-clock text-azafran-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_hours_label">Horario:</strong>
+              <span data-i18n="loc_hours_val">Ter a sáb 18h30–23h30 · Seg e dom 18h30–23h con el negocio</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_wa_label">Telefone e reservas no WhatsApp:</strong>
+              <span>(41) 98848-1974</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span data-i18n="cta_maps">Como Chegar (Google Maps)</span>
+          </a>
+          <a id="btn-wa-direct" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('ubicacion_wa')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span data-i18n="cta_wa_direct">Chamar no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl relative aspect-[4/3]">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="Salón y barra de Château de Gazon" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-taberna-950/90 via-transparent to-transparent flex items-end p-5 sm:p-6">
+          <div class="bg-taberna-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 w-full flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] text-azafran-400 font-bold uppercase tracking-wider">Salón Climatizado • Terraza</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5" data-i18n="space_caption">Mesas para casais e grupos</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30 whitespace-nowrap" data-i18n="open_badge">Demo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-taberna-950 text-taberna-200/70 pt-14 pb-10 px-4 sm:px-6 lg:px-8 text-xs border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-2.5">
+          <span class="font-heading text-lg font-bold text-white block">Château de Gazon</span>
+          <p class="leading-relaxed text-taberna-200/65" data-i18n="footer_about">
+            Gastronomia franco-suíça e sequência de fondue no Batel, Curitiba, desde 2002.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_contact">Contato</h4>
+          <p class="leading-relaxed">
+            Curitiba<br>
+            Curitiba, PR<br>
+            Tel / WhatsApp: (41) 98848-1974<br>
+            Email: 
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_nav">Navegação</h4>
+          <ul class="space-y-2">
+            <li><a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_menu">Cardápio Digital</a></li>
+            <li><a href="#menu-dia" class="hover:text-azafran-300 transition-colors" data-i18n="nav_daily">Sequência de Fondue</a></li>
+            <li><a href="#resenas" class="hover:text-azafran-300 transition-colors" data-i18n="nav_reviews">Avaliações</a></li>
+            <li><a href="#reservar" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Reservar Mesa</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_legal">Página demonstrativa</h4>
+          <p class="leading-relaxed mb-3">
+            Nome, endereço, telefone e e-mail reais; cardápio, valores e textos são exemplos editáveis.
+          </p>
+          <div class="flex flex-wrap gap-x-3 gap-y-2 text-azafran-400 font-semibold">
+            <button type="button" onclick="abrirLegal('aviso')" class="hover:underline focus:outline-none">Aviso da demonstração</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('privacidad')" class="hover:underline focus:outline-none">Privacidade</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('cookies')" class="hover:underline focus:outline-none">Cookies</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-taberna-200/50">
+        <p>© 2026 Château de Gazon Todos los derechos reservados. Curitiba, PR.</p>
+        <p>Demonstração preparada para <span class="text-taberna-200/75 font-semibold">Château de Gazon</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Kit Legal -->
+  <div id="modal-legal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-titulo">
+    <div onclick="cerrarLegal()" class="fixed inset-0 bg-taberna-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white border border-taberna-200 shadow-2xl overflow-hidden">
+      <div class="p-5 bg-taberna-950 text-white flex items-center justify-between">
+        <h3 id="legal-titulo" class="font-heading text-lg font-bold">Informações</h3>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legal-contenido" class="p-6 text-xs sm:text-sm text-taberna-700 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-6 py-4 bg-taberna-50 border-t border-taberna-200 flex justify-end">
+        <button type="button" onclick="cerrarLegal()" class="px-5 py-2 rounded-xl bg-taberna-900 hover:bg-taberna-800 text-white text-xs font-bold transition-colors">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante WhatsApp -->
+  <div class="fixed bottom-5 right-5 z-30 flex items-center group">
+    <span class="mr-3 px-3.5 py-2 rounded-xl bg-taberna-950/95 text-white text-xs font-semibold shadow-xl border border-white/10 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" data-i18n="fab_tooltip">
+      Reservar mesa no WhatsApp
+    </span>
+    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-all duration-300" aria-label="Reservar no WhatsApp">
+      <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-20"></span>
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- Configuração da demonstração -->
+  <script>
+    const SITE_CONFIG = {
+      pais: "BR",
+      moneda: "R$",
+      nombreEmpresa: "Château de Gazon",
+      razonSocial: "Château de Gazon",
+      nif: "",
+      ciudad: "Curitiba",
+      direccion: "Curitiba",
+      googleMapsUrl: "https://maps.google.com/?q=Chateau+de+Gazon+Curitiba",
+      email: "contato@chateaugazon.com.br",
+      whatsappNumero: "5541988481974",
+      mensajeDirecto: {
+        es: "Olá! Vim pela página do Château de Gazon e gostaria de consultar disponibilidade para reservar uma mesa.",
+        en: "Hi! I found Château de Gazon online and would like to check table availability."
+      },
+      i18n: {
+        es: {
+          topbar_hours: "Ter a sáb 18h30–23h30 · Seg e dom 18h30–23h",
+          nav_menu: "Cardápio Digital",
+          nav_daily: "Sequência de Fondue",
+          nav_reviews: "Avaliações",
+          nav_book: "Reservar Mesa",
+          nav_location: "Localização",
+          cta_book_short: "Reservar Mesa",
+          hero_badge: "Gastronomia franco-suíça • Fondue • Batel, Curitiba",
+          hero_title: "Sequência de fondue e cozinha franco-suíça para <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-azafran-300 via-azafran-400 to-rose-400 italic\">momentos inesquecíveis</span>.",
+          hero_subtitle: "Referência em fondue em Curitiba desde 2002, no Batel. Veja o cardápio de exemplo ou reserve sua mesa pelo WhatsApp em poucos cliques.",
+          cta_book: "Reservar Mesa no WhatsApp",
+          cta_menu: "Ver Cardápio Digital",
+          trust_reviews: "1.915 avaliações no Google",
+          trust_wine_title: "Carta de Vinhos",
+          trust_wine_sub: "Para harmonizar com o fondue",
+          trust_terrace_title: "Salão e Eventos",
+          trust_terrace_sub: "Grupos e datas especiais",
+          hero_pill: "Cardápio de exemplo",
+          featured_kicker: "Especialidade da Casa",
+          featured_name: "Sequência de Fondue",
+          featured_desc: "Queijo suíço, carne e chocolate em uma experiência completa",
+          menu_kicker: "Cardápio Digital • Celular e QR",
+          menu_title: "Nosso cardápio para compartilhar",
+          menu_subtitle: "Itens e valores de exemplo nesta demonstração. Consulte a equipe sobre a sequência e as sugestões do dia.",
+          cat_all: "Cardápio Completo",
+          cat_tapas: "Entradas",
+          cat_mains: "Fondues e Pratos",
+          cat_drinks: "Vinhos e Sobremesas",
+          allergen_note: "<strong class=\"text-taberna-900\">Alergênicos:</strong> informe nossa equipe sobre alergias e restrições antes de pedir; adaptamos o atendimento sempre que possível.",
+          bread_badge: "Valores de exemplo — confirmar no restaurante",
+          daily_kicker: "Experiência de exemplo",
+          daily_title: "Sequência de Fondue",
+          daily_desc: "A sequência que consagrou a casa em Curitiba: fondue de queijo, fondue de carne e fondue doce, servidos com calma para aproveitar a noite.",
+          daily_price_label: "Valor de exemplo por pessoa",
+          reviews_title: "Avaliações de exemplo",
+          reviews_subtitle: "★ 4,6 no Google · 1.915 avaliações. Depoimentos de exemplo:",
+          book_kicker: "Reserva direta, sem portais",
+          book_title: "Reserve sua mesa em 15 segundos",
+          book_subtitle: "Escolha dia, horário e número de pessoas. Confirmamos direto no WhatsApp.",
+          book_date: "Dia",
+          book_time: "Horário",
+          book_guests: "Pessoas",
+          book_name: "Seu nome",
+          book_zone: "Preferência",
+          book_submit: "Solicitar Reserva no WhatsApp",
+          loc_kicker: "Onde estamos",
+          loc_title: "Esperamos você no Batel, Curitiba",
+          loc_subtitle: "Rua Pasteur, 134 — Batel. Jantar de segunda a domingo a partir das 18h30; reservas pelo WhatsApp.",
+          loc_addr_label: "Endereço:",
+          loc_hours_label: "Horário:",
+          loc_hours_val: "Ter a sáb 18h30–23h30 · Seg e dom 18h30–23h",
+          loc_wa_label: "Telefone e reservas no WhatsApp:",
+          cta_maps: "Como Chegar (Google Maps)",
+          cta_wa_direct: "Chamar no WhatsApp",
+          space_caption: "Mesas para casais e grupos",
+          open_badge: "Demonstração",
+          footer_about: "Gastronomia franco-suíça e sequência de fondue no Batel, Curitiba, desde 2002.",
+          footer_contact: "Contato",
+          footer_nav: "Navegação",
+          footer_legal: "Página demonstrativa",
+          fab_tooltip: "Reservar mesa no WhatsApp"
+        },
+        en: {
+          topbar_hours: "Ter a sáb 18h30–23h30 · Seg e dom 18h30–23h",
+          nav_menu: "Cardápio Digital",
+          nav_daily: "Sequência de Fondue",
+          nav_reviews: "Avaliações",
+          nav_book: "Reservar Mesa",
+          nav_location: "Localização",
+          cta_book_short: "Reservar Mesa",
+          hero_badge: "Gastronomia franco-suíça • Fondue • Batel, Curitiba",
+          hero_title: "Sequência de fondue e cozinha franco-suíça para <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-azafran-300 via-azafran-400 to-rose-400 italic\">momentos inesquecíveis</span>.",
+          hero_subtitle: "Referência em fondue em Curitiba desde 2002, no Batel. Veja o cardápio de exemplo ou reserve sua mesa pelo WhatsApp em poucos cliques.",
+          cta_book: "Reservar Mesa no WhatsApp",
+          cta_menu: "Ver Cardápio Digital",
+          trust_reviews: "1.915 avaliações no Google",
+          trust_wine_title: "Carta de Vinhos",
+          trust_wine_sub: "Para harmonizar com o fondue",
+          trust_terrace_title: "Salão e Eventos",
+          trust_terrace_sub: "Grupos e datas especiais",
+          hero_pill: "Cardápio de exemplo",
+          featured_kicker: "Especialidade da Casa",
+          featured_name: "Sequência de Fondue",
+          featured_desc: "Queijo suíço, carne e chocolate em uma experiência completa",
+          menu_kicker: "Cardápio Digital • Celular e QR",
+          menu_title: "Nosso cardápio para compartilhar",
+          menu_subtitle: "Itens e valores de exemplo nesta demonstração. Consulte a equipe sobre a sequência e as sugestões do dia.",
+          cat_all: "Cardápio Completo",
+          cat_tapas: "Entradas",
+          cat_mains: "Fondues e Pratos",
+          cat_drinks: "Vinhos e Sobremesas",
+          allergen_note: "<strong class=\"text-taberna-900\">Alergênicos:</strong> informe nossa equipe sobre alergias e restrições antes de pedir; adaptamos o atendimento sempre que possível.",
+          bread_badge: "Valores de exemplo — confirmar no restaurante",
+          daily_kicker: "Experiência de exemplo",
+          daily_title: "Sequência de Fondue",
+          daily_desc: "A sequência que consagrou a casa em Curitiba: fondue de queijo, fondue de carne e fondue doce, servidos com calma para aproveitar a noite.",
+          daily_price_label: "Valor de exemplo por pessoa",
+          reviews_title: "Avaliações de exemplo",
+          reviews_subtitle: "★ 4,6 no Google · 1.915 avaliações. Depoimentos de exemplo:",
+          book_kicker: "Reserva direta, sem portais",
+          book_title: "Reserve sua mesa em 15 segundos",
+          book_subtitle: "Escolha dia, horário e número de pessoas. Confirmamos direto no WhatsApp.",
+          book_date: "Dia",
+          book_time: "Horário",
+          book_guests: "Pessoas",
+          book_name: "Seu nome",
+          book_zone: "Preferência",
+          book_submit: "Solicitar Reserva no WhatsApp",
+          loc_kicker: "Onde estamos",
+          loc_title: "Esperamos você no Batel, Curitiba",
+          loc_subtitle: "Rua Pasteur, 134 — Batel. Jantar de segunda a domingo a partir das 18h30; reservas pelo WhatsApp.",
+          loc_addr_label: "Endereço:",
+          loc_hours_label: "Horário:",
+          loc_hours_val: "Ter a sáb 18h30–23h30 · Seg e dom 18h30–23h",
+          loc_wa_label: "Telefone e reservas no WhatsApp:",
+          cta_maps: "Como Chegar (Google Maps)",
+          cta_wa_direct: "Chamar no WhatsApp",
+          space_caption: "Mesas para casais e grupos",
+          open_badge: "Demonstração",
+          footer_about: "Gastronomia franco-suíça e sequência de fondue no Batel, Curitiba, desde 2002.",
+          footer_contact: "Contato",
+          footer_nav: "Navegação",
+          footer_legal: "Página demonstrativa",
+          fab_tooltip: "Reservar mesa no WhatsApp"
+        }
+      },
+      platos: [
+        { id: "entrada-1", categoria: "tapas", precio: 49.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Entrada da casa (exemplo)", descripcion: "Seleção de entradas para abrir a noite enquanto o fondue é preparado." }, en: { nombre: "Entrada da casa (exemplo)", descripcion: "Seleção de entradas para abrir a noite enquanto o fondue é preparado." } },
+        { id: "raclette", categoria: "tapas", precio: 89.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Raclette (exemplo)", descripcion: "Queijo raclette derretido servido com acompanhamentos clássicos." }, en: { nombre: "Raclette (exemplo)", descripcion: "Queijo raclette derretido servido com acompanhamentos clássicos." } },
+        { id: "salada", categoria: "tapas", precio: 39.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Salada da estação (exemplo)", descripcion: "Folhas frescas e ingredientes da estação para equilibrar a sequência." }, en: { nombre: "Salada da estação (exemplo)", descripcion: "Folhas frescas e ingredientes da estação para equilibrar a sequência." } },
+        { id: "fondue-queijo", categoria: "principales", precio: 189.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Fondue de queijo suíço", descripcion: "O clássico da casa, servido com pães e acompanhamentos para compartilhar." }, en: { nombre: "Fondue de queijo suíço", descripcion: "O clássico da casa, servido com pães e acompanhamentos para compartilhar." } },
+        { id: "fondue-carne", categoria: "principales", precio: 219.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Fondue de carne na pedra vulcânica", descripcion: "Cortes selecionados preparados na pedra, no ritmo da mesa." }, en: { nombre: "Fondue de carne na pedra vulcânica", descripcion: "Cortes selecionados preparados na pedra, no ritmo da mesa." } },
+        { id: "sequencia", categoria: "principales", precio: 249.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Sequência de fondue completa", descripcion: "Queijo, carne e chocolate: a experiência completa do Château de Gazon." }, en: { nombre: "Sequência de fondue completa", descripcion: "Queijo, carne e chocolate: a experiência completa do Château de Gazon." } },
+        { id: "vinho", categoria: "vinos", precio: 45.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Taça de vinho (exemplo)", descripcion: "Sugestão da carta para harmonizar com queijos e carnes." }, en: { nombre: "Taça de vinho (exemplo)", descripcion: "Sugestão da carta para harmonizar com queijos e carnes." } },
+        { id: "fondue-chocolate", categoria: "vinos", precio: 79.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Fondue de chocolate belga", descripcion: "Chocolate belga com frutas e acompanhamentos para fechar a noite." }, en: { nombre: "Fondue de chocolate belga", descripcion: "Chocolate belga com frutas e acompanhamentos para fechar a noite." } },
+        { id: "creme-brulee", categoria: "vinos", precio: 39.00, imagen: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=180&q=80", es: { nombre: "Crème brûlée (exemplo)", descripcion: "Clássico francês com casquinha caramelizada, feito na casa." }, en: { nombre: "Crème brûlée (exemplo)", descripcion: "Clássico francês com casquinha caramelizada, feito na casa." } },
+      ]
+    };
+
+    let idiomaActual = 'es';
+    let categoriaActual = 'todos';
+
+    function formatEur(valor) {
+      return valor.toFixed(2).replace('.', ',');
+    }
+
+    function trackWhatsappClick(origen) {
+      try {
+        const key = 'wa_clicks_demo_rest';
+        const prev = JSON.parse(localStorage.getItem(key) || '[]');
+        prev.push({ origen, ts: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(prev.slice(-30)));
+      } catch (_) {}
+    }
+
+    function actualizarEnlaces() {
+      const waMsg = SITE_CONFIG.mensajeDirecto[idiomaActual] || SITE_CONFIG.mensajeDirecto.es;
+      const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(waMsg)}`;
+      ['btn-wa-direct', 'btn-floating-whatsapp'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+      const mapsEl = document.getElementById('btn-maps-location');
+      if (mapsEl) mapsEl.href = SITE_CONFIG.googleMapsUrl;
+    }
+
+    function setIdioma(lang) {
+      idiomaActual = lang;
+      document.documentElement.lang = 'pt-BR';
+      const dict = SITE_CONFIG.i18n[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      const btnEs = document.getElementById('lang-es');
+      const btnEn = document.getElementById('lang-en');
+      if (lang === 'es') {
+        btnEs.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all';
+        btnEs.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all';
+      }
+
+      actualizarEnlaces();
+      renderizarCarta(categoriaActual);
+    }
+
+    function renderizarCarta(categoriaFiltro = 'todos') {
+      categoriaActual = categoriaFiltro;
+      const container = document.getElementById('grid-productos');
+      container.innerHTML = '';
+
+      const filtrados = categoriaFiltro === 'todos'
+        ? SITE_CONFIG.platos
+        : SITE_CONFIG.platos.filter(p => p.categoria === categoriaFiltro);
+
+      filtrados.forEach(plato => {
+        const t = plato[idiomaActual] || plato.es;
+        const card = document.createElement('article');
+        card.className = "bg-white rounded-3xl overflow-hidden border border-taberna-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group";
+
+        card.innerHTML = `
+          <div>
+            <div class="relative h-56 overflow-hidden bg-taberna-100">
+              <img src="${plato.imagen}" alt="${t.nombre}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-taberna-950/60 via-transparent to-transparent"></div>
+              ${t.etiqueta ? `
+                <span class="absolute top-3 left-3 ${plato.destaque ? 'bg-azafran-500 text-taberna-950' : 'bg-white/95 text-taberna-900'} backdrop-blur-sm text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                  ${t.etiqueta}
+                </span>
+              ` : ''}
+              <div class="absolute bottom-3 right-3 bg-taberna-950/90 text-azafran-300 text-sm font-extrabold px-3.5 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+                ${formatEur(plato.precio)} ${SITE_CONFIG.moneda}
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-azafran-600 bg-azafran-100/80 px-2.5 py-0.5 rounded-md">${t.alergenos}</span>
+              </div>
+              <h3 class="font-bold text-lg text-taberna-950 font-heading group-hover:text-azafran-600 transition-colors">${t.nombre}</h3>
+              <p class="text-xs text-taberna-700/85 mt-2 leading-relaxed">${t.descripcion}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filtrarCategoria(cat) {
+      document.querySelectorAll('.btn-filtro').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-taberna-900 text-white shadow-md active:scale-95";
+        } else {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95";
+        }
+      });
+      renderizarCarta(cat);
+    }
+
+    function enviarReservaWhatsApp(e) {
+      e.preventDefault();
+      const fecha = document.getElementById('res-fecha').value;
+      const hora = document.getElementById('res-hora').value;
+      const personas = document.getElementById('res-personas').value;
+      const nombre = document.getElementById('res-nombre').value.trim();
+      const zona = document.getElementById('res-zona').value;
+
+      const msg = idiomaActual === 'en'
+        ? `*🍽️ RESERVA DE MESA — ${SITE_CONFIG.nombreEmpresa}*\n• Nome: ${nombre}\n• Dia: ${fecha}\n• Horário: ${hora}\n• Pessoas: ${personas}\n• Preferência: ${zona}\n\nPodem confirmar a disponibilidade? Obrigado!`
+        : `*🍽️ SOLICITUD DE RESERVA — ${SITE_CONFIG.nombreEmpresa}*\n• Nombre: ${nombre}\n• Día: ${fecha}\n• Turno: ${hora}\n• Comensales: ${personas}\n• Preferência: ${zona}\n\n¿Me confirmáis disponibilidad? ¡Gracias!`;
+
+      trackWhatsappClick('form_reserva');
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumero}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function abrirLegal(tipo) {
+      const tituloEl = document.getElementById('legal-titulo');
+      const contenidoEl = document.getElementById('legal-contenido');
+      const modal = document.getElementById('modal-legal');
+
+      if (tipo === 'aviso') {
+        tituloEl.innerText = 'Aviso da demonstração';
+        contenidoEl.innerHTML = `
+          <p>Sobre esta demonstração:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Empresa:</strong> ${SITE_CONFIG.razonSocial}</li>
+            <li><strong>Cidade:</strong> ${SITE_CONFIG.nif}</li>
+            <li><strong>Endereço:</strong> ${SITE_CONFIG.direccion}</li>
+            <li><strong>E-mail:</strong> ${SITE_CONFIG.email}</li>
+          </ul>
+          <p class="text-xs text-taberna-700/70 italic">Nota: página demonstrativa. Cardápio, valores e textos são exemplos editáveis antes da publicação definitiva.</p>
+        `;
+      } else if (tipo === 'privacidad') {
+        tituloEl.innerText = 'Política de Privacidade';
+        contenidoEl.innerHTML = `
+          <p>Sobre privacidade nesta demonstração:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Responsável:</strong> ${SITE_CONFIG.razonSocial} (${SITE_CONFIG.direccion}).</li>
+            <li><strong>Finalidade:</strong> Reservas e consultas enviadas voluntariamente pelo WhatsApp.</li>
+            <li><strong>Compartilhamento:</strong> Nenhum dado é coletado ou armazenado nesta página demonstrativa.</li>
+            <li><strong>Contato:</strong> Escreva para <strong>${SITE_CONFIG.email}</strong> .</li>
+          </ul>
+        `;
+      } else {
+        tituloEl.innerText = 'Política de Cookies';
+        contenidoEl.innerHTML = `
+          <p>Esta página demonstrativa é estática e <strong>não utiliza cookies publicitários</strong>.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function cerrarLegal() {
+      const modal = document.getElementById('modal-legal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Preseleccionar fecha de hoy en el formulario de reserva
+      const fechaEl = document.getElementById('res-fecha');
+      if (fechaEl) {
+        const hoy = new Date().toISOString().split('T')[0];
+        fechaEl.value = hoy;
+        fechaEl.min = hoy;
+      }
+
+      actualizarEnlaces();
+      renderizarCarta('todos');
+
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        els.forEach(el => observer.observe(el));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarLegal();
+      });
+    });
+  </script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111827;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:10px 14px;">Demonstração preparada por Danilo. Nome, endereço, telefone e WhatsApp reais; cardápio, valores e textos são de exemplo e se adaptam ao gosto do cliente antes de publicar.</div>
+</body>
+</html>
