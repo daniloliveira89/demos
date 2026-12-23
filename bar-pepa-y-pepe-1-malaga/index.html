@@ -61,6 +61,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
+    html, body { overflow-x: clip; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #FAF7F4;
@@ -139,18 +140,18 @@
         <a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_menu">Carta Digital</a>
         <a href="#menu-dia" class="hover:text-azafran-300 transition-colors" data-i18n="nav_daily">Menú del Día</a>
         <a href="#resenas" class="hover:text-azafran-300 transition-colors" data-i18n="nav_reviews">Reseñas</a>
-        <a href="#reservar" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Reservar Mesa</a>
+        <a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Ver Carta</a>
         <a href="#ubicacion" class="hover:text-azafran-300 transition-colors" data-i18n="nav_location">Ubicación</a>
       </nav>
 
       <div class="flex items-center gap-2.5 sm:gap-3">
         <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-extrabold" role="group" aria-label="Idioma / Language">
-          <button type="button" id="lang-es" onclick="setIdioma('es')" class="px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all">ES</button>
-          <button type="button" id="lang-en" onclick="setIdioma('en')" class="px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all">EN</button>
+          <button type="button" id="lang-es" onclick="setIdioma('es')" class="px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-colors">ES</button>
+          <button type="button" id="lang-en" onclick="setIdioma('en')" class="px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-colors">EN</button>
         </div>
-        <a href="#reservar" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs shadow-lg shadow-azafran-500/20 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+        <a href="#carta" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs shadow-lg shadow-azafran-500/20 transition-colors duration-300 hover:-translate-y-0.5 active:scale-95">
           <i class="fa-regular fa-calendar-check"></i>
-          <span data-i18n="cta_book_short">Reservar Mesa</span>
+          <span data-i18n="cta_book_short">Ver Carta</span>
         </a>
       </div>
     </div>
@@ -180,11 +181,11 @@
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-          <a href="#reservar" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-azafran-400 to-azafran-500 hover:from-azafran-300 hover:to-azafran-400 text-taberna-950 font-extrabold text-sm sm:text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-azafran-500/25 active:scale-95">
+          <a href="#carta" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-azafran-400 to-azafran-500 hover:from-azafran-300 hover:to-azafran-400 text-taberna-950 font-extrabold text-sm sm:text-base transition-colors duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-azafran-500/25 active:scale-95">
             <i class="fa-brands fa-whatsapp text-xl"></i>
-            <span data-i18n="cta_book">Reservar Mesa por WhatsApp</span>
+            <span data-i18n="cta_book">Cómo llegar</span>
           </a>
-          <a href="#carta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
+          <a href="#carta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-colors duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
             <i class="fa-solid fa-book-open text-azafran-400"></i>
             <span data-i18n="cta_menu">Ver Carta Digital</span>
           </a>
@@ -268,19 +269,19 @@
 
         <!-- Filtros por Categoría -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 pt-8" id="filtros-categoria">
-          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-taberna-900 text-white shadow-md active:scale-95">
+          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-taberna-900 text-white shadow-md active:scale-95">
             <i class="fa-solid fa-border-all mr-1.5 text-azafran-400"></i>
             <span data-i18n="cat_all">Toda la Carta</span>
           </button>
-          <button type="button" onclick="filtrarCategoria('tapas')" data-cat="tapas" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+          <button type="button" onclick="filtrarCategoria('tapas')" data-cat="tapas" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
             <i class="fa-solid fa-plate-wheat mr-1.5 text-azafran-600"></i>
             <span data-i18n="cat_tapas">Tapas &amp; Para Picar</span>
           </button>
-          <button type="button" onclick="filtrarCategoria('principales')" data-cat="principales" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+          <button type="button" onclick="filtrarCategoria('principales')" data-cat="principales" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
             <i class="fa-solid fa-fire-burner mr-1.5 text-azafran-600"></i>
             <span data-i18n="cat_mains">Brasas &amp; Raciones</span>
           </button>
-          <button type="button" onclick="filtrarCategoria('vinos')" data-cat="vinos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
+          <button type="button" onclick="filtrarCategoria('vinos')" data-cat="vinos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95">
             <i class="fa-solid fa-wine-bottle mr-1.5 text-vino-600"></i>
             <span data-i18n="cat_drinks">Vinos &amp; Postres</span>
           </button>
@@ -327,9 +328,9 @@
             <span class="text-xs uppercase tracking-wider text-taberna-200/70 block" data-i18n="daily_price_label">Precio cerrado (IVA incl.)</span>
             <span class="text-4xl font-extrabold font-heading text-azafran-400">15,90 €</span>
           </div>
-          <a href="#reservar" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs uppercase tracking-wider transition-all active:scale-95">
+          <a href="#carta" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-xs uppercase tracking-wider transition-colors active:scale-95">
             <i class="fa-regular fa-calendar-check"></i>
-            <span data-i18n="cta_book_short">Reservar Mesa</span>
+            <span data-i18n="cta_book_short">Ver Carta</span>
           </a>
         </div>
       </div>
@@ -348,7 +349,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-colors space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-azafran-100 text-azafran-600 font-bold flex items-center justify-center">AG</div>
@@ -367,7 +368,7 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-colors space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-taberna-100 text-taberna-800 font-bold flex items-center justify-center">EM</div>
@@ -386,7 +387,7 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+        <div class="reveal bg-white p-6 rounded-3xl border border-taberna-200 shadow-sm hover:shadow-lg transition-colors space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-rose-100 text-vino-600 font-bold flex items-center justify-center">DR</div>
@@ -463,7 +464,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-shimmer w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/30 transition-all hover:-translate-y-0.5 active:scale-95">
+          <button type="submit" class="btn-shimmer w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/30 transition-colors hover:-translate-y-0.5 active:scale-95">
             <i class="fa-brands fa-whatsapp text-xl"></i>
             <span data-i18n="book_submit">Solicitar Reserva por WhatsApp</span>
           </button>
@@ -509,11 +510,11 @@
         </div>
 
         <div class="pt-4 flex flex-wrap gap-3">
-          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
+          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-azafran-500 hover:bg-azafran-400 text-taberna-950 font-extrabold text-sm transition-colors duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
             <i class="fa-solid fa-map-location-dot"></i>
             <span data-i18n="cta_maps">Cómo Llegar (Google Maps)</span>
           </a>
-          <a id="btn-wa-direct" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('ubicacion_wa')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+          <a id="btn-wa-direct" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('ubicacion_wa')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-colors duration-300 hover:-translate-y-0.5 active:scale-95">
             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
             <span data-i18n="cta_wa_direct">Escribir por WhatsApp</span>
           </a>
@@ -562,7 +563,7 @@
             <li><a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_menu">Carta Digital</a></li>
             <li><a href="#menu-dia" class="hover:text-azafran-300 transition-colors" data-i18n="nav_daily">Menú del Día</a></li>
             <li><a href="#resenas" class="hover:text-azafran-300 transition-colors" data-i18n="nav_reviews">Reseñas</a></li>
-            <li><a href="#reservar" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Reservar Mesa</a></li>
+            <li><a href="#carta" class="hover:text-azafran-300 transition-colors" data-i18n="nav_book">Ver Carta</a></li>
           </ul>
         </div>
 
@@ -610,9 +611,9 @@
   <!-- Botón Flotante WhatsApp -->
   <div class="fixed bottom-5 right-5 z-30 flex items-center group">
     <span class="mr-3 px-3.5 py-2 rounded-xl bg-taberna-950/95 text-white text-xs font-semibold shadow-xl border border-white/10 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" data-i18n="fab_tooltip">
-      Reservar mesa por WhatsApp
+      Cómo llegar
     </span>
-    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-all duration-300" aria-label="Reservar por WhatsApp">
+    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-colors duration-300" aria-label="Reservar por WhatsApp">
       <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-20"></span>
       <i class="fa-brands fa-whatsapp"></i>
     </a>
@@ -632,7 +633,7 @@
       email: "",
       whatsappNumero: "34615656984",
       mensajeDirecto: {
-        es: "¡Hola! Vengo de la web de Bar Pepa y Pepe 1 y me gustaría consultar disponibilidad para reservar mesa.",
+        es: "¡Hola! Vengo de la web de Bar Pepa y Pepe 1 y me gustaría consultar horarios y ubicación.",
         en: "Hi! I found Bar Pepa y Pepe 1 online and would like to check table availability."
       },
       i18n: {
@@ -641,13 +642,13 @@
           nav_menu: "Carta Digital",
           nav_daily: "Menú del Día",
           nav_reviews: "Reseñas",
-          nav_book: "Reservar Mesa",
+          nav_book: "Ver Carta",
           nav_location: "Ubicación",
-          cta_book_short: "Reservar Mesa",
+          cta_book_short: "Ver Carta",
           hero_badge: "Tapas de Mercado • Brasas de Encina • Vinos D.O.",
           hero_title: 'Tapas de siempre, brasas al momento y <span class="text-transparent bg-clip-text bg-gradient-to-r from-azafran-300 via-azafran-400 to-rose-400 italic">buen vino</span> para compartir.',
           hero_subtitle: "Producto fresco de lonja y huerta, croquetas caseras de jamón ibérico, arroces y cortes a la brasa. Consulta nuestra carta digital o reserva mesa en tres clics.",
-          cta_book: "Reservar Mesa por WhatsApp",
+          cta_book: "Cómo llegar",
           cta_menu: "Ver Carta Digital",
           trust_reviews: "16.439 reseñas en Google",
           trust_wine_title: "+25 Vinos por Copa",
@@ -697,7 +698,7 @@
           footer_contact: "Contacto",
           footer_nav: "Navegación",
           footer_legal: "Cumplimiento Legal (ES)",
-          fab_tooltip: "Reservar mesa por WhatsApp"
+          fab_tooltip: "Cómo llegar"
         },
         en: {
           topbar_hours: "Example opening hours — to be confirmed",
@@ -760,7 +761,7 @@
           footer_contact: "Contact",
           footer_nav: "Navigation",
           footer_legal: "Legal Compliance (ES)",
-          fab_tooltip: "Book a table via WhatsApp"
+          fab_tooltip: "View menu via WhatsApp"
         }
       },
       platos: [
@@ -982,11 +983,11 @@
       const btnEs = document.getElementById('lang-es');
       const btnEn = document.getElementById('lang-en');
       if (lang === 'es') {
-        btnEs.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all';
-        btnEn.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all';
+        btnEs.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-colors';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-colors';
       } else {
-        btnEn.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-all';
-        btnEs.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-all';
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-azafran-500 text-taberna-950 transition-colors';
+        btnEs.className = 'px-2.5 py-1 rounded-full text-taberna-200 hover:text-white transition-colors';
       }
 
       actualizarEnlaces();
@@ -1005,7 +1006,7 @@
       filtrados.forEach(plato => {
         const t = plato[idiomaActual] || plato.es;
         const card = document.createElement('article');
-        card.className = "bg-white rounded-3xl overflow-hidden border border-taberna-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group";
+        card.className = "bg-white rounded-3xl overflow-hidden border border-taberna-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-colors duration-300 flex flex-col justify-between group";
 
         card.innerHTML = `
           <div>
@@ -1038,9 +1039,9 @@
     function filtrarCategoria(cat) {
       document.querySelectorAll('.btn-filtro').forEach(btn => {
         if (btn.dataset.cat === cat) {
-          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-taberna-900 text-white shadow-md active:scale-95";
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-taberna-900 text-white shadow-md active:scale-95";
         } else {
-          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95";
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-taberna-800 hover:bg-taberna-100 border border-taberna-200 active:scale-95";
         }
       });
       renderizarCarta(cat);

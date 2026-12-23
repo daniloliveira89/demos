@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
+    html, body { overflow-x: clip; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #F2F7FD;
@@ -127,7 +128,7 @@
   </div>
 
   <!-- Header Sticky Glassmorphism -->
-  <header class="sticky top-0 z-40 bg-espresso-950/85 backdrop-blur-md border-b border-white/10 transition-all">
+  <header class="sticky top-0 z-40 bg-espresso-950/85 backdrop-blur-md border-b border-white/10 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
       <!-- Logotipo -->
@@ -153,10 +154,10 @@
       <!-- Selector Idioma ES/EN + Botón Maps -->
       <div class="flex items-center gap-2.5 sm:gap-3">
         <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-extrabold" role="group" aria-label="Idioma / Language">
-          <button type="button" id="lang-es" onclick="setIdioma('es')" class="px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all">ES</button>
-          <button type="button" id="lang-en" onclick="setIdioma('en')" class="px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all">EN</button>
+          <button type="button" id="lang-es" onclick="setIdioma('es')" class="px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-colors">ES</button>
+          <button type="button" id="lang-en" onclick="setIdioma('en')" class="px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-colors">EN</button>
         </div>
-        <a id="btn-maps-header" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-xs shadow-lg shadow-tostado-500/20 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+        <a id="btn-maps-header" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-xs shadow-lg shadow-tostado-500/20 transition-colors duration-300 hover:-translate-y-0.5 active:scale-95">
           <i class="fa-solid fa-map-location-dot"></i>
           <span data-i18n="cta_maps_short">Cómo Llegar</span>
         </a>
@@ -190,11 +191,11 @@
 
         <!-- CTAs Principales (Directos, sin fricción) -->
         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-          <a href="#carta" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-tostado-400 to-tostado-500 hover:from-tostado-300 hover:to-tostado-400 text-espresso-950 font-extrabold text-sm sm:text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-tostado-500/25 active:scale-95">
+          <a href="#carta" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-tostado-400 to-tostado-500 hover:from-tostado-300 hover:to-tostado-400 text-espresso-950 font-extrabold text-sm sm:text-base transition-colors duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-tostado-500/25 active:scale-95">
             <i class="fa-solid fa-book-open"></i>
             <span data-i18n="cta_menu">Explorar la Carta</span>
           </a>
-          <a id="btn-maps-hero" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
+          <a id="btn-maps-hero" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-colors duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
             <i class="fa-solid fa-location-dot text-tostado-400 text-lg"></i>
             <span data-i18n="cta_maps">Cómo Llegar (Google Maps)</span>
           </a>
@@ -281,19 +282,19 @@
 
         <!-- Filtros por Categoría -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 pt-8" id="filtros-categoria">
-          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-espresso-900 text-white shadow-md active:scale-95">
+          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-espresso-900 text-white shadow-md active:scale-95">
             <i class="fa-solid fa-border-all mr-1.5 text-tostado-400"></i>
             <span data-i18n="cat_all">Toda la Carta</span>
           </button>
-          <button type="button" onclick="filtrarCategoria('cafes')" data-cat="cafes" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+          <button type="button" onclick="filtrarCategoria('cafes')" data-cat="cafes" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
             <i class="fa-solid fa-mug-hot mr-1.5 text-tostado-600"></i>
             <span data-i18n="cat_coffee">Cafés de Especialidad</span>
           </button>
-          <button type="button" onclick="filtrarCategoria('reposteria')" data-cat="reposteria" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+          <button type="button" onclick="filtrarCategoria('reposteria')" data-cat="reposteria" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
             <i class="fa-solid fa-cake-candles mr-1.5 text-tostado-600"></i>
             <span data-i18n="cat_bakery">Repostería Artesanal</span>
           </button>
-          <button type="button" onclick="filtrarCategoria('brunch')" data-cat="brunch" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+          <button type="button" onclick="filtrarCategoria('brunch')" data-cat="brunch" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
             <i class="fa-solid fa-bread-slice mr-1.5 text-tostado-600"></i>
             <span data-i18n="cat_brunch">Tostadas &amp; Brunch</span>
           </button>
@@ -331,7 +332,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-colors duration-300 text-center group">
           <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-fire-flame-curved"></i>
           </div>
@@ -341,7 +342,7 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-colors duration-300 text-center group">
           <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-wheat-awn"></i>
           </div>
@@ -351,7 +352,7 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-colors duration-300 text-center group">
           <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-sun"></i>
           </div>
@@ -376,7 +377,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-colors space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-tostado-100 text-tostado-600 font-bold flex items-center justify-center">LM</div>
@@ -395,7 +396,7 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-colors space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-espresso-100 text-espresso-800 font-bold flex items-center justify-center">JR</div>
@@ -414,7 +415,7 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-colors space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center">CS</div>
@@ -444,7 +445,7 @@
         <h2 class="text-3xl font-bold font-heading text-espresso-900 mt-1" data-i18n="faq_title">Preguntas Frecuentes</h2>
       </div>
 
-      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-colors cursor-pointer">
         <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
           <span data-i18n="faq1_q">¿Hace falta reservar mesa para venir a desayunar o merendar?</span>
           <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
@@ -454,7 +455,7 @@
         </p>
       </details>
 
-      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-colors cursor-pointer">
         <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
           <span data-i18n="faq2_q">¿Tenéis opciones sin gluten, sin lactosa o veganas?</span>
           <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
@@ -464,7 +465,7 @@
         </p>
       </details>
 
-      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-colors cursor-pointer">
         <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
           <span data-i18n="faq3_q">¿Puedo encargar una tarta entera para cumpleaños o eventos?</span>
           <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
@@ -474,7 +475,7 @@
         </p>
       </details>
 
-      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-colors cursor-pointer">
         <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
           <span data-i18n="faq4_q">¿Admitís perros y tenéis Wi-Fi?</span>
           <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
@@ -523,11 +524,11 @@
         </div>
 
         <div class="pt-4 flex flex-wrap gap-3">
-          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
+          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-sm transition-colors duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
             <i class="fa-solid fa-map-location-dot"></i>
             <span data-i18n="cta_maps">Cómo Llegar (Google Maps)</span>
           </a>
-          <a id="btn-wa-location" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('ubicacion_consulta')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+          <a id="btn-wa-location" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('ubicacion_consulta')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-colors duration-300 hover:-translate-y-0.5 active:scale-95">
             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
             <span data-i18n="cta_wa_inquiry">Encargos / Consultas</span>
           </a>
@@ -631,7 +632,7 @@
     <span class="mr-3 px-3.5 py-2 rounded-xl bg-espresso-950/95 text-white text-xs font-semibold shadow-xl border border-white/10 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" data-i18n="fab_tooltip">
       ¿Consultas o encargos de tartas?
     </span>
-    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-all duration-300" aria-label="Consultas por WhatsApp">
+    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-colors duration-300" aria-label="Consultas por WhatsApp">
       <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-20"></span>
       <i class="fa-brands fa-whatsapp"></i>
     </a>
@@ -1014,11 +1015,11 @@
       const btnEs = document.getElementById('lang-es');
       const btnEn = document.getElementById('lang-en');
       if (lang === 'es') {
-        btnEs.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all';
-        btnEn.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all';
+        btnEs.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-colors';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-colors';
       } else {
-        btnEn.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all';
-        btnEs.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all';
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-colors';
+        btnEs.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-colors';
       }
 
       actualizarEnlaces();
@@ -1037,7 +1038,7 @@
       filtrados.forEach(producto => {
         const t = producto[idiomaActual] || producto.es;
         const card = document.createElement('article');
-        card.className = "bg-white rounded-3xl overflow-hidden border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group";
+        card.className = "bg-white rounded-3xl overflow-hidden border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-colors duration-300 flex flex-col justify-between group";
 
         card.innerHTML = `
           <div>
@@ -1070,9 +1071,9 @@
     function filtrarCategoria(cat) {
       document.querySelectorAll('.btn-filtro').forEach(btn => {
         if (btn.dataset.cat === cat) {
-          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-espresso-900 text-white shadow-md active:scale-95";
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-espresso-900 text-white shadow-md active:scale-95";
         } else {
-          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95";
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-colors duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95";
         }
       });
       renderizarCarta(cat);
