@@ -14,15 +14,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF8F4;
+      --bg: #FDF8FA;
       --surface: #FFFFFF;
-      --surface-alt: #F1EDE5;
-      --ink: #172620;
-      --ink-soft: #4F5E57;
-      --accent: #3F6353;
-      --accent-dark: #2B4539;
-      --warm: #C1945E;
-      --line: rgba(23, 38, 32, 0.12);
+      --surface-alt: #F9E8EF;
+      --ink: #2B1620;
+      --ink-soft: #5E4550;
+      --accent: #DB2777;
+      --accent-dark: #9D174D;
+      --warm: #EC4899;
+      --line: rgba(43, 22, 32, 0.12);
       --radius: 18px;
       --font-display: 'Fraunces', Georgia, serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -53,7 +53,7 @@
 
     .demo-banner {
       background: var(--ink);
-      color: #E8EDE9;
+      color: #F7E8EF;
       font-size: 0.78rem;
       letter-spacing: 0.04em;
       text-align: center;
@@ -77,7 +77,7 @@
     }
     header.site-header.scrolled {
       top: 0;
-      background: rgba(250, 248, 244, 0.94);
+      background: rgba(253, 248, 250, 0.94);
       backdrop-filter: blur(12px);
       border-bottom-color: var(--line);
       padding: 0.8rem 5vw;
@@ -162,7 +162,7 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(92deg, rgba(250, 248, 244, 0.96) 0%, rgba(250, 248, 244, 0.88) 40%, rgba(250, 248, 244, 0.25) 72%, rgba(250, 248, 244, 0.05) 100%);
+      background: linear-gradient(92deg, rgba(253, 248, 250, 0.96) 0%, rgba(253, 248, 250, 0.88) 40%, rgba(253, 248, 250, 0.25) 72%, rgba(253, 248, 250, 0.05) 100%);
       z-index: 1;
     }
     .hero-content {
@@ -214,7 +214,7 @@
     /* Marquee */
     .marquee-wrap {
       background: var(--ink);
-      color: #DCE5DF;
+      color: #F3E2EA;
       padding: 1rem 0;
       overflow: hidden;
       border-top: 1px solid rgba(255,255,255,0.08);
@@ -348,7 +348,7 @@
     .extra-toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
     .extra-toggle:has(input:checked) {
       border-color: var(--accent);
-      background: rgba(63, 99, 83, 0.08);
+      background: rgba(219, 39, 119, 0.08);
     }
 
     .est-summary {
@@ -393,7 +393,7 @@
       color: var(--ink);
     }
     .est-summary .btn-primary:hover { background: #fff; }
-    .est-note { font-size: 0.78rem; color: #9BB0A5; margin-top: 0.9rem; text-align: center; }
+    .est-note { font-size: 0.78rem; color: #8A6B78; margin-top: 0.9rem; text-align: center; }
 
     /* Room checklist */
     .alt-band { background: var(--surface-alt); }
@@ -449,7 +449,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(63, 99, 83, 0.14);
+      background: rgba(219, 39, 119, 0.14);
       color: var(--accent);
       display: inline-flex;
       align-items: center;
@@ -521,7 +521,7 @@
     /* Footer */
     footer {
       background: var(--ink);
-      color: #DCE5DF;
+      color: #F3E2EA;
       padding: 3.5rem 5vw 2.4rem;
     }
     .footer-inner {
@@ -539,7 +539,7 @@
       max-width: 1220px;
       margin: 1.4rem auto 0;
       font-size: 0.82rem;
-      color: #9BB0A5;
+      color: #C4A3B2;
       display: flex;
       justify-content: space-between;
       gap: 1rem;
@@ -558,7 +558,7 @@
       .estimator-grid, .room-panel, .pillars-grid { grid-template-columns: 1fr; }
       nav.main-nav a:not(.btn) { display: none; }
       .hero-scrim {
-        background: linear-gradient(180deg, rgba(250, 248, 244, 0.92) 0%, rgba(250, 248, 244, 0.86) 58%, rgba(250, 248, 244, 0.55) 100%);
+        background: linear-gradient(180deg, rgba(253, 248, 250, 0.92) 0%, rgba(253, 248, 250, 0.86) 58%, rgba(253, 248, 250, 0.55) 100%);
       }
       .seg-row, .stepper-row, .extras-grid { grid-template-columns: 1fr; }
     }
@@ -772,7 +772,7 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="brand" style="color:#fff;margin-bottom:0.6rem;"><span class="brand-dot" style="background:#9CC3AE;"></span>Sparkly Maid Austin</div>
+        <div class="brand" style="color:#fff;margin-bottom:0.6rem;"><span class="brand-dot" style="background:#F9A8D4;"></span>Sparkly Maid Austin</div>
         <p style="font-size:0.9rem;color:#B5C6BC;max-width:340px;">Cuidado residencial de alto padrão com equipe própria, produtos seguros e transparência no orçamento.</p>
       </div>
       <div style="font-size:0.9rem;color:#C9D7CF;">
@@ -863,7 +863,7 @@
         `<li><span>${state.rooms} quarto(s) + ${state.baths} banheiro(s)</span><strong>${fmtBRL(state.rooms * SITE_CONFIG.roomRate + state.baths * SITE_CONFIG.bathRate)}</strong></li>`
       ];
       if (extrasTotal > 0) rows.push(`<li><span>${extras.length} extra(s) selecionado(s)</span><strong>+${fmtBRL(extrasTotal)}</strong></li>`);
-      if (discountRate > 0) rows.push(`<li><span>Plano ${state.freq}</span><strong style="color:#9CC3AE;">-${Math.round(discountRate * 100)}%</strong></li>`);
+      if (discountRate > 0) rows.push(`<li><span>Plano ${state.freq}</span><strong style="color:#F9A8D4;">-${Math.round(discountRate * 100)}%</strong></li>`);
       document.getElementById("estBreakdown").innerHTML = rows.join("");
 
       const msg = `Olá, ${SITE_CONFIG.brandName}! Simulei uma ${labelType} (${state.rooms} quartos, ${state.baths} banheiros, frequência ${state.freq}${extras.length ? ", extras: " + extras.map(e => e.value).join(", ") : ""}) com estimativa de ${fmtBRL(finalPrice)}. Gostaria de verificar horários disponíveis.`;

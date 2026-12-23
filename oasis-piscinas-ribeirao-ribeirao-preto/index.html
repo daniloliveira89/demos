@@ -34,7 +34,7 @@
       transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
     }
     header.scrolled { top: 0; background: rgba(12,43,54,0.93); backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,0.1); }
-    .brand { font-family: var(--font-display); font-size: 1.8rem; color: #fff; text-decoration: none; }
+    .brand { font-family: var(--font-display); font-size: 1.8rem; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 0.65rem; }
     nav { display: flex; gap: 1.8rem; align-items: center; }
     nav a { color: #E4F3F6; text-decoration: none; font-size: 0.9rem; transition: color 0.2s ease; }
     nav a:hover { color: #7EE0F2; }
@@ -116,7 +116,7 @@
   <div style="background:#11161C;color:#F5EFE4;font-size:.78rem;text-align:center;padding:.5rem 1rem;letter-spacing:.03em;font-family:system-ui,sans-serif;position:relative;z-index:200;">Demonstração preparada para Oasis Piscinas Ribeirão · Ribeirão Preto, SP · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente</div>
   <div class="demo-bar">Demonstração de portfólio para Manutenção de Piscinas · Marca fictícia, valores ilustrativos</div>
   <header id="hdr">
-    <a href="#" class="brand">Oasis Piscinas Ribeirão</a>
+    <a href="#" class="brand"><img src="https://oasispiscinasribeirao.com.br/wp-content/uploads/2026/07/logo-oasis-desde-1990-300x244.png" alt="Oasis Piscinas Ribeirão" style="max-height:44px;width:auto;display:block;background:#fff;border-radius:8px;padding:2px 6px;" /><span>Oasis Piscinas Ribeirão</span></a>
     <nav>
       <a href="#planos">Planos</a>
       <a href="#relatorio">Cuidado</a>
@@ -129,6 +129,7 @@
       <div class="hero-scrim"></div>
       <div class="hero-inner">
         <span class="eyebrow">Piscina sempre pronta · Laudo químico digital</span>
+        <p style="font-size:0.95rem;font-weight:700;color:#fff;margin:-0.35rem 0 1rem;">★ 4,6 · 90 avaliações</p>
         <h1>Água <em>cristalina</em> o ano inteiro, sem dor de cabeça.</h1>
         <p>Aspiração semanal, equilíbrio exato de pH, alcalinidade e cloro, limpeza de bordas e revisão de filtros com foto enviada ao final de cada visita.</p>
         <div class="hero-actions">
