@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sugoi Franca Restaurant | Al Naeem Mall, Ras Al Khaimah, UAE (Demo)</title>
+  <meta name="description" content="Demo for Sugoi Franca Restaurant in Al Naeem Mall, Ras Al Khaimah: menu, hours and location. Example content.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1A100A">
+
+  
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Sugoi Franca Restaurant — Restaurant in Ras Al Khaimah (demo)">
+  <meta property="og:description" content="Demo with menu, hours and location in one link. Example menu, prices and copy.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80">
+
+  
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#120B07',
+              900: '#1D120B',
+              800: '#2E1D13',
+              700: '#452B1D',
+              600: '#63402C',
+              500: '#85583D',
+              200: '#E8DACB',
+              100: '#F5EDE4',
+              50: '#FAF6F0'
+            },
+            tostado: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#F59E0B',
+              300: '#FCD34D',
+              100: '#FEF3C7'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF6F0;
+      color: #1D120B;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Textura sutil cálida para secciones claras (Anti-AI Slop) */
+    .bg-parchment {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(rgba(133, 88, 61, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Shimmer en CTA principal */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 2.8s infinite;
+      content: '';
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    /* Scroll-Reveal ligero (JS puro) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1D120B; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 9999px; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-tostado-500 selection:text-white"><div style="background:#111;color:#fff;text-align:center;padding:10px 16px;font:14px system-ui">Demo prepared for Sugoi Franca Restaurant · Al Naeem Mall, Ras Al Khaimah · ★ 4.8 on Google · 63 reviews · Example menu, prices and copy, fully editable — not the official website</div>
+
+  
+  <div class="bg-espresso-950 text-espresso-100 py-2.5 px-4 text-xs font-medium text-center border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="topbar_hours">Opening hours to be confirmed with the cafe</span>
+      </span>
+      <span class="hidden md:inline text-white/30">|</span>
+      <span class="hidden md:inline text-espresso-200/80"><i class="fa-solid fa-location-dot text-tostado-400 mr-1"></i>Ras Al Khaimah</span>
+    </div>
+  </div>
+
+  
+  <header class="sticky top-0 z-40 bg-espresso-950/85 backdrop-blur-md border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tostado-400 to-tostado-600 text-espresso-950 flex items-center justify-center text-xl shadow-lg shadow-tostado-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <div>
+          <span class="text-xl sm:text-2xl font-bold font-heading tracking-tight text-white block leading-tight">Sugoi Franca Restaurant</span>
+          <span class="text-[10px] uppercase font-bold tracking-[0.18em] text-tostado-400 block">Ras Al Khaimah</span>
+        </div>
+      </a>
+
+      
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-wider font-semibold text-espresso-200/85">
+        <a href="#carta" class="hover:text-tostado-300 transition-colors" data-i18n="nav_menu">Digital Menu</a>
+        <a href="#menu-section" class="hover:text-tostado-300 transition-colors" data-i18n="nav_bakery">Our Menu</a>
+        <a href="#resenas" class="hover:text-tostado-300 transition-colors" data-i18n="nav_reviews">Reviews</a>
+        <a href="#faq" class="hover:text-tostado-300 transition-colors" data-i18n="nav_faq">FAQ</a>
+        <a href="#ubicacion" class="hover:text-tostado-300 transition-colors" data-i18n="nav_location">Find Us</a>
+      </nav>
+
+      
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-extrabold" role="group" aria-label="Idioma / Language">
+          
+          <button type="button" id="lang-en" onclick="setIdioma('en')" class="px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all">EN</button>
+        </div>
+        <a id="btn-maps-header" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-xs shadow-lg shadow-tostado-500/20 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span data-i18n="cta_maps_short">Find Us</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="relative bg-espresso-950 text-white pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+    
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[34rem] h-[22rem] rounded-full bg-gradient-to-tr from-tostado-500/20 via-orange-500/15 to-amber-300/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[26rem] h-[20rem] rounded-full bg-tostado-600/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-tostado-400/30 backdrop-blur-md text-tostado-300 text-xs font-bold tracking-wide">
+          <i class="fa-solid fa-seedling text-tostado-400"></i>
+          <span data-i18n="hero_badge">Specialty coffee & fresh bakes daily (example)</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold font-heading text-white leading-[1.08] tracking-tight" data-i18n-html="hero_title">
+          Specialty coffee &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-tostado-300 via-tostado-400 to-orange-400 italic">signature drinks</span> in Ras Al Khaimah.
+        </h1>
+<p style="display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:700 14px system-ui,sans-serif;">★ 4.8 on Google · 63 reviews</p>
+
+        <p class="text-base sm:text-lg text-espresso-200/80 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed" data-i18n="hero_subtitle">
+          A restaurant in Al Naeem Mall — specialty coffee, breakfast and a calm place to read and work. (Example copy)
+        </p>
+
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#carta" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-tostado-400 to-tostado-500 hover:from-tostado-300 hover:to-tostado-400 text-espresso-950 font-extrabold text-sm sm:text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-tostado-500/25 active:scale-95">
+            <i class="fa-solid fa-book-open"></i>
+            <span data-i18n="cta_menu">Explore the Menu</span>
+          </a>
+          <a id="btn-maps-hero" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95">
+            <i class="fa-solid fa-location-dot text-tostado-400 text-lg"></i>
+            <span data-i18n="cta_maps">Directions (Google Maps)</span>
+          </a>
+        </div>
+
+        
+        <div class="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center lg:text-left">
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-tostado-400">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white">4.8 / 5.0 Google</p>
+              <p class="text-[11px] text-espresso-200/70" data-i18n="trust_reviews">63 Google reviews</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-tostado-300">
+              <i class="fa-solid fa-bread-slice"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_bakery_title">Fresh Bakes</p>
+              <p class="text-[11px] text-espresso-200/70" data-i18n="trust_bakery_sub">Example copy</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-paw"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white" data-i18n="trust_space_title">Welcoming space</p>
+              <p class="text-[11px] text-espresso-200/70" data-i18n="trust_space_sub">Cozy vibe</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-espresso-900 aspect-[4/5]">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80" alt="Specialty coffee latte art at Sugoi Franca Restaurant" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-espresso-950/20 to-transparent"></div>
+
+            
+            <div class="absolute top-4 left-4 bg-espresso-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 shadow-lg flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-tostado-400 animate-pulse"></span>
+              <span class="text-xs font-bold text-white" data-i18n="hero_pill">Example menu</span>
+            </div>
+
+            
+            <div class="absolute bottom-4 left-4 right-4 bg-espresso-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-2xl flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=180&q=80" alt="Freshly baked pastries" class="w-12 h-12 rounded-xl object-cover border border-tostado-400/40 shrink-0">
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-tostado-400 font-bold" data-i18n="featured_kicker">Example highlight</p>
+                  <h4 class="font-bold text-xs sm:text-sm text-white truncate" data-i18n="featured_name">Specialty Coffee</h4>
+                  <p class="text-[11px] text-espresso-200/70 truncate" data-i18n="featured_desc">Example highlight — editable</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-3 py-1.5 rounded-xl bg-tostado-500/20 border border-tostado-400/40 text-tostado-300 text-xs font-extrabold">
+                AED — example
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="carta" class="bg-parchment py-20 px-4 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tostado-100 border border-tostado-400/30 text-xs uppercase font-extrabold tracking-widest text-tostado-600">
+          <i class="fa-solid fa-qrcode"></i>
+          <span data-i18n="menu_kicker">Digital Menu • Mobile &amp; QR</span>
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold font-heading text-espresso-900 mt-3" data-i18n="menu_title">Today's Menu</h2>
+        <p class="text-espresso-700/80 text-sm sm:text-base mt-3" data-i18n="menu_subtitle">
+          Example prices in AED. Order at the bar or table and let us know about any allergies.
+        </p>
+
+        
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-8" id="filtros-categoria">
+          <button type="button" onclick="filtrarCategoria('todos')" data-cat="todos" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-espresso-900 text-white shadow-md active:scale-95">
+            <i class="fa-solid fa-border-all mr-1.5 text-tostado-400"></i>
+            <span data-i18n="cat_all">Full Menu</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('cafes')" data-cat="cafes" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+            <i class="fa-solid fa-mug-hot mr-1.5 text-tostado-600"></i>
+            <span data-i18n="cat_coffee">Specialty Coffee</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('reposteria')" data-cat="reposteria" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+            <i class="fa-solid fa-cake-candles mr-1.5 text-tostado-600"></i>
+            <span data-i18n="cat_bakery">Fresh Bakes</span>
+          </button>
+          <button type="button" onclick="filtrarCategoria('brunch')" data-cat="brunch" class="btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95">
+            <i class="fa-solid fa-bread-slice mr-1.5 text-tostado-600"></i>
+            <span data-i18n="cat_brunch">Toasts & Brunch</span>
+          </button>
+        </div>
+      </div>
+
+      
+      <div id="grid-productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        
+      </div>
+
+      
+      <div class="mt-10 p-5 rounded-2xl bg-white/85 backdrop-blur-sm border border-espresso-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-700 reveal">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-leaf text-base"></i>
+          </div>
+          <p data-i18n-html="allergen_note">
+            <strong class="text-espresso-900">Milk options (example):</strong> Ask us about milk options and allergens. (Example copy — to be confirmed)
+          </p>
+        </div>
+        <span class="shrink-0 px-3.5 py-2 rounded-xl bg-espresso-100 text-espresso-800 font-bold whitespace-nowrap" data-i18n="takeaway_badge">
+          <i class="fa-solid fa-cup-togo mr-1 text-tostado-600"></i> Takeaway available
+        </span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="menu-section" class="py-20 bg-espresso-100/75 border-y border-espresso-200 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-tostado-600" data-i18n="bakery_kicker">Artisan Craft</span>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading text-espresso-900 mt-2" data-i18n="bakery_title">Why locals stop by every morning</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+          <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso-900 mb-3" data-i18n="pillar1_title">Specialty Coffee</h3>
+          <p class="text-sm text-espresso-700/80 leading-relaxed" data-i18n="pillar1_desc">
+            Specialty coffee brewed fresh to order. (Example copy)
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+          <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-wheat-awn"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso-900 mb-3" data-i18n="pillar2_title">Fresh Bakes & Light Bites</h3>
+          <p class="text-sm text-espresso-700/80 leading-relaxed" data-i18n="pillar2_desc">
+            Fresh bakes and light bites to go with your coffee. (Example copy)
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-8 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+          <div class="w-16 h-16 rounded-2xl bg-tostado-100 text-tostado-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso-900 mb-3" data-i18n="pillar3_title">Cozy Space &amp; Indoor seating</h3>
+          <p class="text-sm text-espresso-700/80 leading-relaxed" data-i18n="pillar3_desc">
+            A calm, welcoming space to enjoy your coffee. (Example copy)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="resenas" class="py-20 px-4 sm:px-6 lg:px-8 bg-parchment">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-white rounded-full border border-espresso-200 text-espresso-800 text-xs font-bold mb-3 shadow-sm">
+          <i class="fa-brands fa-google text-blue-600"></i> 4.8 ★ Google Maps
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading text-espresso-900" data-i18n="reviews_title">Example reviews</h2>
+        <p class="text-espresso-700/80 text-sm mt-2" data-i18n="reviews_subtitle">★ 4.8 on Google · 63 reviews. Example reviews:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-tostado-100 text-tostado-600 font-bold flex items-center justify-center">LM</div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Customer (example)</h4>
+                <p class="text-xs text-espresso-500">Ras Al Khaimah • example</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-espresso-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-espresso-700 text-sm leading-relaxed">
+            "Great coffee and friendly service — a lovely spot." (Example review)
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-espresso-100 text-espresso-800 font-bold flex items-center justify-center">JR</div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Customer (example)</h4>
+                <p class="text-xs text-espresso-500">Ras Al Khaimah • example</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-espresso-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-espresso-700 text-sm leading-relaxed">
+            "Lovely atmosphere and great coffee." (Example review)
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-3xl border border-espresso-200 shadow-sm hover:shadow-lg transition-all space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center">CS</div>
+              <div>
+                <h4 class="font-bold text-espresso-900 text-sm">Customer (example)</h4>
+                <p class="text-xs text-espresso-500">Ras Al Khaimah • example</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-google text-espresso-200"></i>
+          </div>
+          <div class="flex text-amber-400 text-xs gap-1">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-espresso-700 text-sm leading-relaxed">
+            "A calm place to relax with a good coffee." (Example review)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 bg-white border-t border-espresso-200">
+    <div class="max-w-3xl mx-auto space-y-4 reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-tostado-600" data-i18n="faq_kicker">Good to Know</span>
+        <h2 class="text-3xl font-bold font-heading text-espresso-900 mt-1" data-i18n="faq_title">Frequently Asked Questions</h2>
+      </div>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq1_q">Do I need a table reservation?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq1_a">
+          Walk-ins welcome. (Example answer — to be confirmed)
+        </p>
+      </details>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq2_q">Do you offer gluten-free, lactose-free, or vegan options?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq2_a">
+          Ask us about dietary options. (Example answer — to be confirmed)
+        </p>
+      </details>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq3_q">Can I order ahead for pickup?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq3_a">
+          Call +971 50 246 1200 to ask about ordering ahead. (Example answer — to be confirmed)
+        </p>
+      </details>
+
+      <details class="group bg-espresso-50 p-5 sm:p-6 rounded-2xl border border-espresso-200 transition-all cursor-pointer">
+        <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-espresso-900 list-none">
+          <span data-i18n="faq4_q">Where exactly are you located?</span>
+          <span class="transition-transform duration-200 group-open:rotate-180 text-tostado-600"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <p class="text-espresso-700 text-sm mt-3 leading-relaxed" data-i18n="faq4_a">
+          Al Naeem Mall, Ras Al Khaimah, UAE.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  
+  <section id="ubicacion" class="py-20 bg-espresso-900 text-white px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+      <div class="space-y-6">
+        <span class="text-xs uppercase font-bold text-tostado-400 tracking-[0.2em]" data-i18n="loc_kicker">Visit Us</span>
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading" data-i18n="loc_title">Find us in Ras Al Khaimah</h2>
+        <p class="text-espresso-200/80 leading-relaxed text-sm sm:text-base" data-i18n="loc_subtitle">
+          Al Naeem Mall, Ras Al Khaimah, UAE. Opening hours to be confirmed with the restaurant. Drop in for a slow morning coffee or grab one to go.
+        </p>
+
+        <div class="space-y-4 pt-2 text-sm text-espresso-100">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-tostado-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_addr_label">Address:</strong>
+              <span>Ras Al Khaimah</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-clock text-tostado-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_hours_label">Opening Hours:</strong>
+              <span data-i18n="loc_hours_val">Opening hours to be confirmed with the cafe</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-phone text-emerald-400 text-lg mt-0.5"></i>
+            <div>
+              <strong class="block text-white" data-i18n="loc_wa_label">Call us:</strong>
+              <span>+971 50 246 1200</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a id="btn-maps-location" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-tostado-500 hover:bg-tostado-400 text-espresso-950 font-extrabold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg active:scale-95">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span data-i18n="cta_maps">Directions (Google Maps)</span>
+          </a>
+          <a id="btn-wa-location" href="#" target="_blank" rel="noopener noreferrer" onclick="trackCallClick('ubicacion_consulta')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-sm border border-white/15 transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+            <i class="fa-solid fa-phone text-emerald-400"></i>
+            <span data-i18n="cta_wa_inquiry">Call us</span>
+          </a>
+        </div>
+      </div>
+
+      
+      <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl relative aspect-[4/3]">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="Interior of Sugoi Franca Restaurant in Ras Al Khaimah" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-transparent to-transparent flex items-end p-5 sm:p-6">
+          <div class="bg-espresso-950/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 w-full flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] text-tostado-400 font-bold uppercase tracking-wider">Cozy vibe</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5" data-i18n="space_caption">Inside Sugoi Franca Restaurant</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30 whitespace-nowrap" data-i18n="open_badge">Demo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="bg-espresso-950 text-espresso-200/70 pt-14 pb-10 px-4 sm:px-6 lg:px-8 text-xs border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-2.5">
+          <span class="font-heading text-lg font-bold text-white block">Sugoi Franca Restaurant</span>
+          <p class="leading-relaxed text-espresso-200/65" data-i18n="footer_about">
+            Restaurant in Al Naeem Mall, Ras Al Khaimah. Demo: example menu, prices and copy — fully editable.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_contact">Contact</h4>
+          <p class="leading-relaxed">
+            Ras Al Khaimah<br>
+            Ras Al Khaimah, UAE<br>
+            Tel: +971 50 246 1200<br>
+            Email: 
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_nav">Navigation</h4>
+          <ul class="space-y-2">
+            <li><a href="#carta" class="hover:text-tostado-300 transition-colors" data-i18n="nav_menu">Digital Menu</a></li>
+            <li><a href="#menu-section" class="hover:text-tostado-300 transition-colors" data-i18n="nav_bakery">Our Menu</a></li>
+            <li><a href="#resenas" class="hover:text-tostado-300 transition-colors" data-i18n="nav_reviews">Reviews</a></li>
+            <li><a href="#faq" class="hover:text-tostado-300 transition-colors" data-i18n="nav_faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footer_legal">Demo notice</h4>
+          <p class="leading-relaxed mb-3">
+            Demo page — not the official website of Sugoi Franca Restaurant.
+          </p>
+          <div class="flex flex-wrap gap-x-3 gap-y-2 text-tostado-400 font-semibold">
+            <button type="button" onclick="abrirLegal('aviso')" class="hover:underline focus:outline-none">Legal notice</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('privacidad')" class="hover:underline focus:outline-none">Privacy</button>
+            <span class="text-white/25">•</span>
+            <button type="button" onclick="abrirLegal('cookies')" class="hover:underline focus:outline-none">Cookies</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-espresso-200/50">
+        <p>© 2026 Sugoi Franca Restaurant All rights reserved. Ras Al Khaimah, UAE.</p>
+        <p>Demo<span class="text-espresso-200/75 font-semibold">CORE - Web Design (UAE)</span></p>
+      </div>
+    </div>
+  </footer>
+
+  
+  
+  
+  <div id="modal-legal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-titulo">
+    <div onclick="cerrarLegal()" class="fixed inset-0 bg-espresso-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white border border-espresso-200 shadow-2xl overflow-hidden">
+      <div class="p-5 bg-espresso-950 text-white flex items-center justify-between">
+        <h3 id="legal-titulo" class="font-heading text-lg font-bold">Legal information</h3>
+        <button type="button" onclick="cerrarLegal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legal-contenido" class="p-6 text-xs sm:text-sm text-espresso-700 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto">
+        
+      </div>
+      <div class="px-6 py-4 bg-espresso-50 border-t border-espresso-200 flex justify-end">
+        <button type="button" onclick="cerrarLegal()" class="px-5 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-white text-xs font-bold transition-colors">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="fixed bottom-5 right-5 z-30 flex items-center group">
+    <span class="mr-3 px-3.5 py-2 rounded-xl bg-espresso-950/95 text-white text-xs font-semibold shadow-xl border border-white/10 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" data-i18n="fab_tooltip">
+      Questions? Call us
+    </span>
+    <a id="btn-floating-phone" href="#" target="_blank" rel="noopener noreferrer" onclick="trackCallClick('floating_fab')" class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-600/40 hover:scale-110 transition-all duration-300" aria-label="Call us">
+      <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-20"></span>
+      <i class="fa-solid fa-phone"></i>
+    </a>
+  </div>
+
+  
+  
+  
+  <script>
+    // Site configuration
+    const SITE_CONFIG = {
+      pais: "AE",
+      moneda: "AED",
+      nombreEmpresa: "Sugoi Franca Restaurant",
+      razonSocial: "Sugoi Franca Restaurant",
+      nif: "",
+      ciudad: "Ras Al Khaimah",
+      direccion: "Al Naeem Mall, Ras Al Khaimah, UAE",
+      googleMapsUrl: "https://maps.google.com/?q=Sugoi+Franca+Restaurant+Ras Al Khaimah",
+      email: "sugoifranca@gmail.com",
+      phoneNumero: "", //
+      mensajeConsulta: { es: "", en: "" },
+      i18n: {
+        es: {
+          topbar_hours: "Opening hours to be confirmed with the cafe",
+          nav_menu: "Digital Menu",
+          nav_bakery: "Our Menu",
+          nav_reviews: "Reviews",
+          nav_faq: "FAQ",
+          nav_location: "Find Us",
+          cta_maps_short: "Find Us",
+          hero_badge: "Specialty coffee & signature drinks (example)",
+          hero_title: 'Specialty coffee &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-tostado-300 via-tostado-400 to-orange-400 italic">signature drinks</span> in Ras Al Khaimah.',
+          hero_subtitle: "A restaurant in Al Naeem Mall — specialty coffee, breakfast and a calm place to read and work. (Example copy)",
+          cta_menu: "Explore the Menu",
+          cta_maps: "Directions (Google Maps)",
+          trust_reviews: "63 Google reviews",
+          trust_bakery_title: "Fresh Bakes",
+          trust_bakery_sub: "Example copy",
+          trust_space_title: "Cozy Space",
+          trust_space_sub: "Cozy vibe",
+          hero_pill: "Example menu",
+          featured_kicker: "Example highlight",
+          featured_name: "Specialty Coffee",
+          featured_desc: "Example highlight — editable",
+          menu_kicker: "Digital Menu • Mobile & QR",
+          menu_title: "Today's Menu",
+          menu_subtitle: "Example prices in AED. Order at the bar or table and let us know about any allergies.",
+          cat_all: "Full Menu",
+          cat_coffee: "Specialty Coffee",
+          cat_bakery: "Fresh Bakes",
+          cat_brunch: "Toasts & Brunch",
+          allergen_note: '<strong class="text-espresso-900">Milk options (example):</strong> Ask us about milk options and allergens. (Example copy — to be confirmed)',
+          takeaway_badge: "Takeaway available",
+          bakery_kicker: "Artisan Craft",
+          bakery_title: "Why locals stop by every morning",
+          pillar1_title: "Specialty Coffee",
+          pillar1_desc: "Specialty coffee brewed fresh to order. (Example copy)",
+          pillar2_title: "Fresh Bakes & Light Bites",
+          pillar2_desc: "Fresh bakes and light bites to go with your coffee. (Example copy)",
+          pillar3_title: "Welcoming Space",
+          pillar3_desc: "A calm, welcoming space to enjoy your coffee. (Example copy)",
+          reviews_title: "Example reviews",
+          reviews_subtitle: "★ 4.8 on Google · 63 reviews. Example reviews:",
+          faq_kicker: "Good to Know",
+          faq_title: "Frequently Asked Questions",
+          faq1_q: "Do I need a table reservation?",
+          faq1_a: "Walk-ins welcome. (Example answer — to be confirmed)",
+          faq2_q: "Do you offer gluten-free, lactose-free, or vegan options?",
+          faq2_a: "Ask us about dietary options. (Example answer — to be confirmed)",
+          faq3_q: "Can I order ahead for pickup?",
+          faq3_a: "Call +971 50 246 1200 to ask about ordering ahead. (Example answer — to be confirmed)",
+          faq4_q: "Where exactly are you located?",
+          faq4_a: "Al Naeem Mall, Ras Al Khaimah, UAE.",
+          loc_kicker: "Visit Us",
+          loc_title: "Find us in Ras Al Khaimah",
+          loc_subtitle: "Al Naeem Mall, Ras Al Khaimah, UAE. Opening hours to be confirmed with the restaurant. Drop in for a slow morning coffee or grab one to go.",
+          loc_addr_label: "Address:",
+          loc_hours_label: "Opening Hours:",
+          loc_hours_val: "Opening hours to be confirmed with the cafe",
+          loc_wa_label: "Call us:",
+          cta_wa_inquiry: "Call us",
+          space_caption: "Inside Sugoi Franca Restaurant",
+          open_badge: "Demo",
+          footer_about: "Restaurant in Al Naeem Mall, Ras Al Khaimah. Demo: example menu, prices and copy — fully editable.",
+          footer_contact: "Contact",
+          footer_nav: "Navigation",
+          footer_legal: "Demo notice",
+          fab_tooltip: "Questions? Call us"
+        },
+        en: {
+          topbar_hours: "Opening hours to be confirmed with the cafe",
+          nav_menu: "Digital Menu",
+          nav_bakery: "Our Menu",
+          nav_reviews: "Reviews",
+          nav_faq: "FAQ",
+          nav_location: "Find Us",
+          cta_maps_short: "Directions",
+          hero_badge: "Specialty coffee & signature drinks (example)",
+          hero_title: 'Specialty coffee &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-tostado-300 via-tostado-400 to-orange-400 italic">signature drinks</span> in Ras Al Khaimah.',
+          hero_subtitle: "A restaurant in Al Naeem Mall — specialty coffee, breakfast and a calm place to read and work. (Example copy)",
+          cta_menu: "Explore the Menu",
+          cta_maps: "Directions (Google Maps)",
+          trust_reviews: "63 Google reviews",
+          trust_bakery_title: "Fresh Bakes",
+          trust_bakery_sub: "Example copy",
+          trust_space_title: "Cozy Space",
+          trust_space_sub: "Cozy vibe",
+          hero_pill: "Example menu",
+          featured_kicker: "Example highlight",
+          featured_name: "Specialty Coffee",
+          featured_desc: "Example highlight — editable",
+          menu_kicker: "Digital Menu • Mobile & QR",
+          menu_title: "Today's Menu",
+          menu_subtitle: "Example prices in AED. Order at the bar or table and let us know about any allergies.",
+          cat_all: "Full Menu",
+          cat_coffee: "Specialty Coffee",
+          cat_bakery: "Fresh Bakes",
+          cat_brunch: "Toasts & Brunch",
+          allergen_note: '<strong class="text-espresso-900">Milk options (example):</strong> Ask us about milk options and allergens. (Example copy — to be confirmed)',
+          takeaway_badge: "Takeaway available",
+          bakery_kicker: "Artisan Craft",
+          bakery_title: "Why locals stop by every morning",
+          pillar1_title: "Specialty Coffee",
+          pillar1_desc: "Specialty coffee brewed fresh to order. (Example copy)",
+          pillar2_title: "Fresh Bakes & Light Bites",
+          pillar2_desc: "Fresh bakes and light bites to go with your coffee. (Example copy)",
+          pillar3_title: "Welcoming Space",
+          pillar3_desc: "A calm, welcoming space to enjoy your coffee. (Example copy)",
+          reviews_title: "Example reviews",
+          reviews_subtitle: "★ 4.8 on Google · 63 reviews. Example reviews:",
+          faq_kicker: "Good to Know",
+          faq_title: "Frequently Asked Questions",
+          faq1_q: "Do I need a table reservation?",
+          faq1_a: "Walk-ins welcome. (Example answer — to be confirmed)",
+          faq2_q: "Do you offer gluten-free, lactose-free, or vegan options?",
+          faq2_a: "Ask us about dietary options. (Example answer — to be confirmed)",
+          faq3_q: "Can I order ahead for pickup?",
+          faq3_a: "Call +971 50 246 1200 to ask about ordering ahead. (Example answer — to be confirmed)",
+          faq4_q: "Where exactly are you located?",
+          faq4_a: "Al Naeem Mall, Ras Al Khaimah, UAE.",
+          loc_kicker: "Visit Us",
+          loc_title: "Find us in Ras Al Khaimah",
+          loc_subtitle: "Al Naeem Mall, Ras Al Khaimah, UAE. Opening hours to be confirmed with the restaurant. Drop in for a slow morning coffee or grab one to go.",
+          loc_addr_label: "Address:",
+          loc_hours_label: "Opening Hours:",
+          loc_hours_val: "Opening hours to be confirmed with the cafe",
+          loc_wa_label: "Call us:",
+          cta_wa_inquiry: "Call us",
+          space_caption: "Inside Sugoi Franca Restaurant",
+          open_badge: "Demo",
+          footer_about: "Restaurant in Al Naeem Mall, Ras Al Khaimah. Demo: example menu, prices and copy — fully editable.",
+          footer_contact: "Contact",
+          footer_nav: "Navigation",
+          footer_legal: "Demo notice",
+          fab_tooltip: "Questions? Call us"
+        }
+      },
+      productos: [
+        {
+          id: "flat-white",
+          categoria: "cafes",
+          precio: 3.20,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Specialty Coffee",
+            descripcion: "Freshly brewed specialty coffee in a library-cafe setting. (Example item)",
+            etiqueta: "Most Popular",
+            alergenos: "Plant Milk Option"
+          },
+          en: {
+            nombre: "Specialty Coffee",
+            descripcion: "Freshly brewed specialty coffee in a library-cafe setting. (Example item)",
+            etiqueta: "Most Popular",
+            alergenos: "Plant Milk Option"
+          }
+        },
+        {
+          id: "espresso-origen",
+          categoria: "cafes",
+          precio: 2.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Rose Latte",
+            descripcion: "A floral latte signature. (Example item)",
+            etiqueta: "100% Arabica",
+            alergenos: "Vegan • Gluten-Free"
+          },
+          en: {
+            nombre: "Rose Latte",
+            descripcion: "A floral latte signature. (Example item)",
+            etiqueta: "100% Arabica",
+            alergenos: "Vegan • Gluten-Free"
+          }
+        },
+        {
+          id: "iced-matcha",
+          categoria: "cafes",
+          precio: 4.50,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Iced Latte",
+            descripcion: "Classic iced latte, made to order. (Example item)",
+            etiqueta: "Trending",
+            alergenos: "Plant Milk Option"
+          },
+          en: {
+            nombre: "Iced Latte",
+            descripcion: "Classic iced latte, made to order. (Example item)",
+            etiqueta: "Trending",
+            alergenos: "Plant Milk Option"
+          }
+        },
+        {
+          id: "featured-item",
+          categoria: "reposteria",
+          precio: 5.90,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Cappuccino",
+            descripcion: "Velvety cappuccino, freshly extracted. (Example item)",
+            etiqueta: "Favorite",
+            alergenos: "Baked Today"
+          },
+          en: {
+            nombre: "Cappuccino",
+            descripcion: "Velvety cappuccino, freshly extracted. (Example item)",
+            etiqueta: "Favorite",
+            alergenos: "Baked Today"
+          }
+        },
+        {
+          id: "roll-canela",
+          categoria: "reposteria",
+          precio: 4.20,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Breakfast Plates",
+            descripcion: "Breakfast served with your coffee. (Example item)",
+            etiqueta: "Bakery",
+            alergenos: "Contains Nuts"
+          },
+          en: {
+            nombre: "Breakfast Plates",
+            descripcion: "Breakfast served with your coffee. (Example item)",
+            etiqueta: "Bakery",
+            alergenos: "Contains Nuts"
+          }
+        },
+        {
+          id: "brownie-belga",
+          categoria: "reposteria",
+          precio: 4.60,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Sandwiches & Light Bites",
+            descripcion: "Sandwiches and light cafe bites. (Example item)",
+            etiqueta: "Gluten-Free",
+            alergenos: "Almond Flour"
+          },
+          en: {
+            nombre: "Sandwiches & Light Bites",
+            descripcion: "Sandwiches and light cafe bites. (Example item)",
+            etiqueta: "Gluten-Free",
+            alergenos: "Almond Flour"
+          }
+        },
+        {
+          id: "tostada-aguacate",
+          categoria: "brunch",
+          precio: 9.50,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Healthy Options",
+            descripcion: "Lighter, healthy cafe choices. (Example item)",
+            etiqueta: "Top Brunch",
+            alergenos: "GF Bread avail."
+          },
+          en: {
+            nombre: "Healthy Options",
+            descripcion: "Lighter, healthy cafe choices. (Example item)",
+            etiqueta: "Top Brunch",
+            alergenos: "GF Bread avail."
+          }
+        },
+        {
+          id: "tostada-iberico",
+          categoria: "brunch",
+          precio: 8.90,
+          destaque: false,
+          imagen: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Desserts",
+            descripcion: "Sweet finishes from the counter. (Example item)",
+            etiqueta: "Spanish Classic",
+            alergenos: "Lactose-Free"
+          },
+          en: {
+            nombre: "Desserts",
+            descripcion: "Sweet finishes from the counter. (Example item)",
+            etiqueta: "Spanish Classic",
+            alergenos: "Lactose-Free"
+          }
+        },
+        {
+          id: "combo-brunch",
+          categoria: "brunch",
+          precio: 16.50,
+          destaque: true,
+          imagen: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=650&q=80",
+          es: {
+            nombre: "Fresh Juices",
+            descripcion: "Freshly squeezed juices. (Example item)",
+            etiqueta: "Full Brunch",
+            alergenos: "Customizable"
+          },
+          en: {
+            nombre: "Fresh Juices",
+            descripcion: "Freshly squeezed juices. (Example item)",
+            etiqueta: "Full Brunch",
+            alergenos: "Customizable"
+          }
+        }
+      ]
+    };
+
+    let idiomaActual = 'en';
+    let categoriaActual = 'todos';
+
+    function formatEur(valor) {
+      return valor.toFixed(2).replace('.', ',');
+    }
+
+    function trackCallClick(origen) {
+      try {
+        const key = 'wa_clicks_demo';
+        const prev = JSON.parse(localStorage.getItem(key) || '[]');
+        prev.push({ origen, ts: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(prev.slice(-30)));
+      } catch (_) {}
+    }
+
+    function actualizarEnlaces() {
+      const waMsg = SITE_CONFIG.mensajeConsulta[idiomaActual] || SITE_CONFIG.mensajeConsulta.es;
+      const waUrl = `tel:+971 50 246 1200`;
+      ['btn-wa-location', 'btn-floating-phone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+      ['btn-maps-header', 'btn-maps-hero', 'btn-maps-location'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = SITE_CONFIG.googleMapsUrl;
+      });
+    }
+
+    function setIdioma(lang) {
+      idiomaActual = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'es-ES';
+      const dict = SITE_CONFIG.i18n[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      const btnEs = document.getElementById('lang-es');
+      const btnEn = document.getElementById('lang-en');
+      if (lang === 'es') {
+        btnEs.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-full bg-tostado-500 text-espresso-950 transition-all';
+        btnEs.className = 'px-2.5 py-1 rounded-full text-espresso-200 hover:text-white transition-all';
+      }
+
+      actualizarEnlaces();
+      renderizarCarta(categoriaActual);
+    }
+
+    function renderizarCarta(categoriaFiltro = 'todos') {
+      categoriaActual = categoriaFiltro;
+      const container = document.getElementById('grid-productos');
+      container.innerHTML = '';
+
+      const filtrados = categoriaFiltro === 'todos'
+        ? SITE_CONFIG.productos
+        : SITE_CONFIG.productos.filter(p => p.categoria === categoriaFiltro);
+
+      filtrados.forEach(producto => {
+        const t = producto[idiomaActual] || producto.es;
+        const card = document.createElement('article');
+        card.className = "bg-white rounded-3xl overflow-hidden border border-espresso-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group";
+
+        card.innerHTML = `
+          <div>
+            <div class="relative h-56 overflow-hidden bg-espresso-100">
+              <img src="${producto.imagen}" alt="${t.nombre}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/55 via-transparent to-transparent"></div>
+              ${t.etiqueta ? `
+                <span class="absolute top-3 left-3 ${producto.destaque ? 'bg-tostado-500 text-espresso-950' : 'bg-white/95 text-espresso-900'} backdrop-blur-sm text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                  ${t.etiqueta}
+                </span>
+              ` : ''}
+              <div class="absolute bottom-3 right-3 bg-espresso-950/90 text-tostado-300 text-sm font-extrabold px-3.5 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+                ${formatEur(producto.precio)} ${SITE_CONFIG.moneda}
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-tostado-600 bg-tostado-100/75 px-2.5 py-0.5 rounded-md">${t.alergenos}</span>
+              </div>
+              <h3 class="font-bold text-lg text-espresso-950 font-heading group-hover:text-tostado-600 transition-colors">${t.nombre}</h3>
+              <p class="text-xs text-espresso-700/80 mt-2 leading-relaxed">${t.descripcion}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filtrarCategoria(cat) {
+      document.querySelectorAll('.btn-filtro').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-espresso-900 text-white shadow-md active:scale-95";
+        } else {
+          btn.className = "btn-filtro px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 bg-white text-espresso-800 hover:bg-espresso-100 border border-espresso-200 active:scale-95";
+        }
+      });
+      renderizarCarta(cat);
+    }
+
+    // Demo notice modal
+    function abrirLegal(tipo) {
+      const tituloEl = document.getElementById('legal-titulo');
+      const contenidoEl = document.getElementById('legal-contenido');
+      const modal = document.getElementById('modal-legal');
+
+      if (tipo === 'aviso') {
+        tituloEl.innerText = 'Demo notice';
+        contenidoEl.innerHTML = `<p>Demo page prepared for Sugoi Franca Restaurant. Real name, city, phone and email; menu, prices and copy are editable examples. This is not the official website.</p>`;
+      } else if (tipo === 'privacidad') {
+        tituloEl.innerText = 'Demo notice';
+        contenidoEl.innerHTML = `<p>Demo page prepared for Sugoi Franca Restaurant. Real name, city, phone and email; menu, prices and copy are editable examples. This is not the official website.</p>`;
+      } else {
+        tituloEl.innerText = 'Demo notice';
+        contenidoEl.innerHTML = `<p>Demo page prepared for Sugoi Franca Restaurant. Real name, city, phone and email; menu, prices and copy are editable examples. This is not the official website.</p>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function cerrarLegal() {
+      const modal = document.getElementById('modal-legal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      actualizarEnlaces();
+      renderizarCarta('todos');
+
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        els.forEach(el => observer.observe(el));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarLegal();
+      });
+    });
+  </script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111827;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:10px 14px;">Demo prepared for Sugoi Franca Restaurant. Real name, city, phone and email; menu, prices and copy are editable examples — not the official website.</div>
+</body>
+</html>
