@@ -452,5 +452,20 @@
   </script>
   <script src="../_i18n/i18n.js" defer></script>
 <div style="background:#11161C;color:#F5EFE4;text-align:center;padding:1rem;font-family:system-ui,sans-serif;font-size:.9rem;">FisioterAtiva · Campo Grande, MS · (67) 99197-5777 · <a href="https://wa.me/5567991975777" style="color:#F5C97B;font-weight:700;text-decoration:none;">Chamar no WhatsApp</a></div>
+  <script>
+  (() => {
+    const bar = document.querySelector('[style*="z-index:200"]');
+    const hdr = document.querySelector('.site-header');
+    if (!bar || !hdr) return;
+    const sync = () => {
+      const h = bar.offsetHeight || 34;
+      const offset = Math.max(0, h - window.scrollY);
+      hdr.style.top = offset + 'px';
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+  })();
+  </script>
 </body>
 </html>
