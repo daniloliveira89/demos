@@ -1,43 +1,223 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Fernando M. Lourenço Piscinas | Piscinas — Lagoa, Algarve (Demo)</title>
-<meta name="description" content="Demonstração de site preparada para Fernando M. Lourenço Piscinas — modelo de exemplo, totalmente personalizável. Não é o site oficial.">
-<style>:root{--ink:#10333d;--accent:#12809c;--soft:#dff1f6}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17202a;background:#f7f8f7;line-height:1.6}
-.demo-bar{background:#17202a;color:#fff;text-align:center;padding:.55rem 1rem;font-size:.85rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 6vw;background:#fff;border-bottom:1px solid #e3e7e4;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none}.cta{background:var(--accent);color:#fff;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
-.hero{padding:5rem 6vw 4rem;background:linear-gradient(135deg,var(--ink),var(--accent));color:#fff}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;opacity:.88}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;max-width:20ch}
-.hero p{max-width:62ch;font-size:1.08rem}.actions{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{background:#fff;color:var(--ink);padding:.8rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:800}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
-.strip{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}.chip{border:1px solid #ffffff66;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
-section{padding:3.5rem 6vw;max-width:1150px;margin:auto}h2{font-size:1.9rem;margin-bottom:.6rem}.sub{color:#52606d;max-width:65ch;margin-bottom:2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem}.card h3{margin-bottom:.4rem;color:var(--ink)}
-.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:900;margin-bottom:.9rem}
-.num{font-size:2rem;font-weight:900;color:var(--accent)}
-.faq{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem;margin-bottom:.8rem}.faq h3{color:var(--ink);margin-bottom:.3rem}
-.contact{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.contact a{color:var(--accent);font-weight:700;word-break:break-word}
-footer{padding:2rem 6vw;background:#17202a;color:#cfd8dc;font-size:.9rem}
-@media(max-width:640px){header{padding:.8rem 5vw}.hero{padding:3.5rem 6vw}}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Fernando M. Lourenço Piscinas | Lagoa, Algarve (Demo)</title>
+  <meta name="description" content="Demonstração luminosa para manutenção de piscinas com planos mensais, simulador por volume e laudo digital de pH e cloro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F9FA;
+      --surface: #FFFFFF;
+      --deep: #0C2B36;
+      --aqua: #0E7C94;
+      --ink: #0F2730;
+      --muted: #4D6872;
+      --line: rgba(15,39,48,0.12);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--deep); color: #CBE6EC; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.05rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(12,43,54,0.93); backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,0.1); }
+    .brand { font-family: var(--font-display); font-size: 1.8rem; color: #fff; text-decoration: none; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #E4F3F6; text-decoration: none; font-size: 0.9rem; transition: color 0.2s ease; }
+    nav a:hover { color: #7EE0F2; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-aqua { background: #2BB8CE; color: #08232C; }
+    .btn-aqua:hover { background: #4ACBE0; transform: translateY(-2px); }
+    .btn-line { border-color: rgba(255,255,255,0.4); color: #fff; background: transparent; }
+    .btn-line:hover { background: rgba(255,255,255,0.1); }
+
+    .hero {
+      position: relative; min-height: 94vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; background: var(--deep); overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: rippleZoom 16s ease-out forwards; will-change: transform;
+    }
+    @keyframes rippleZoom { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(8,35,44,0.92) 0%, rgba(8,35,44,0.62) 46%, rgba(8,35,44,0.12) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 600px; color: #fff; }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #7EE0F2; display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.1rem); font-weight: 400; line-height: 1.0; margin-bottom: 1.25rem; }
+    .hero h1 em { font-style: italic; color: #94EAF8; }
+    .hero p { font-size: 1.05rem; color: #D5EEF3; max-width: 480px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 400; line-height: 1.06; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    .pool-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 2.5rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center;
+    }
+    .plan-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-top: 1.4rem; }
+    .plan-btn {
+      padding: 0.85rem 0.6rem; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--bg); font-family: var(--font-body); font-size: 0.86rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .plan-btn.active { background: var(--deep); color: #fff; border-color: var(--deep); }
+    .pool-out { background: var(--deep); color: #fff; border-radius: 16px; padding: 2.2rem; }
+    .pool-price { font-family: var(--font-display); font-size: 3.1rem; color: #7EE0F2; line-height: 1.05; margin: 0.3rem 0; }
+    .pool-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 1rem; margin: 1.2rem 0 1.6rem; display: grid; gap: 0.55rem; font-size: 0.9rem; color: #D5EEF3; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .feat { border-top: 2px solid var(--deep); padding-top: 1.3rem; }
+    .feat h3 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 400; margin-bottom: 0.45rem; }
+    .feat p { color: var(--muted); font-size: 0.94rem; }
+
+    footer { background: var(--deep); color: #B4D7DF; padding: 2.8rem 5vw; font-size: 0.86rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .pool-card, .grid-3, .plan-opts { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar">Demonstração de site preparada para Fernando M. Lourenço Piscinas — modelo de exemplo, totalmente personalizável. Não é o site oficial.</div>
-<header><a class="brand" href="#">Fernando M. Lourenço Piscinas</a><a class="cta" href="#contacto">Contactos</a></header>
-<main>
-<div class="hero"><p class="kicker">Piscinas · Lagoa, Algarve</p><h1>Venda, instalação e manutenção de piscinas no Algarve</h1><p>Especialistas em remodelações, aquecimento e coberturas de piscinas, no Parque Empresarial Algarve, em Lagoa.</p>
-<div class="actions"><a class="btn" href="tel:+351282353543">Telefone: +351 282 353 543</a><a class="btn ghost" href="#servicos">Serviços</a></div>
-<div class="strip"><span class="chip">Lagoa, Algarve</span><span class="chip">Piscinas</span><span class="chip">Algarve</span></div></div>
-<section id="servicos"><h2>Serviços</h2><p class="sub">O que a Fernando M. Lourenço Piscinas oferece em Lagoa, Algarve. Textos, fotos e detalhes finais podem ser ajustados com a empresa.</p><div class="grid"><article class="card"><div class="ic">P</div><h3>Piscinas e spas</h3><p>Design, fornecimento e instalação de piscinas, spas e sauna.</p></article><article class="card"><div class="ic">M</div><h3>Manutenção</h3><p>Manutenção contínua, tratamento e filtragem.</p></article><article class="card"><div class="ic">C</div><h3>Coberturas e aquecimento</h3><p>Coberturas fixas, telescópicas, automáticas e manuais; bombas de calor e solar.</p></article></div></section>
-<section><h2>Como funciona</h2><div class="grid"><article class="card"><div class="num">01</div><h3>Fale connosco</h3><p>Ligue ou envie e-mail e descreva o que precisa.</p></article><article class="card"><div class="num">02</div><h3>Acertamos os detalhes</h3><p>Âmbito, prazos e próximos passos combinados diretamente com a empresa.</p></article><article class="card"><div class="num">03</div><h3>Agendado</h3><p>Combinamos a data e hora que lhe convém.</p></article></div></section>
-<section><h2>Bom saber</h2><div class="faq"><h3>Onde fica a Fernando M. Lourenço Piscinas?</h3><p>Parque Empresarial Algarve, Lote 11-r/c, 8400-431 Lagoa</p></div><div class="faq"><h3>Como posso entrar em contacto?</h3><p>Por telefone, +351 282 353 543, ou por e-mail, fml.lda@sapo.pt.</p></div></section>
-<section id="contacto"><h2>Contactos</h2><p class="sub">Fale diretamente com a Fernando M. Lourenço Piscinas — telefone e e-mail abaixo.</p><div class="contact"><div><h3>Telefone</h3><p><a href="tel:+351282353543">+351 282 353 543</a></p></div><div><h3>E-mail</h3><p><a href="mailto:fml.lda@sapo.pt">fml.lda@sapo.pt</a></p></div><div><h3>Localização</h3><p>Parque Empresarial Algarve, Lote 11-r/c, 8400-431 Lagoa</p></div><div><h3>Área de atuação</h3><p>Algarve</p></div></div></section>
-</main>
-<footer><p>Fernando M. Lourenço Piscinas · Lagoa, Algarve</p><p>Demonstração preparada pela Rabbit Hole Web. Baseada em informação pública da empresa; a confirmar com a Fernando M. Lourenço Piscinas antes de qualquer publicação.</p></footer>
-</body></html>
+  <div class="demo-bar">Demonstração preparada para <strong>Fernando M. Lourenço Piscinas</strong> · Lagoa, Algarve · Fotos, serviços e textos de exemplo, editáveis</div>
+  <header id="hdr">
+    <a href="#" class="brand">Fernando M. Lourenço Piscinas</a>
+    <nav>
+      <a href="#planos">Planos</a>
+      <a href="#relatorio">Cuidado</a>
+      <a href="#planos" class="btn btn-aqua" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Agendar visita</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1600&q=85" alt="Piscina cristalina azul-turquesa em área externa residencial" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Piscina sempre pronta · Laudo químico digital</span>
+        <h1>Água <em>cristalina</em> o ano inteiro, sem dor de cabeça.</h1>
+        <p>Aspiração semanal, equilíbrio exato de pH, alcalinidade e cloro, limpeza de bordas e revisão de filtros com foto enviada ao final de cada visita.</p>
+        <div class="hero-actions">
+          <a href="#planos" class="btn btn-aqua">Simular plano mensal</a>
+          <a href="#relatorio" class="btn btn-line">Ver o que incluímos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--aqua);">Manutenção recorrente</span>
+          <h2>Escolha o tamanho da sua piscina e a frequência ideal.</h2>
+        </div>
+        <div class="pool-card reveal">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:0.6rem;">
+              <span>Volume aproximado</span><strong id="volOut">30.000 litros</strong>
+            </div>
+            <input type="range" id="volRange" min="15000" max="90000" step="5000" value="30000" style="width:100%;accent-color:var(--aqua);" />
+            <div class="plan-opts" id="planOpts">
+              <button type="button" class="plan-btn" data-f="quinzenal">Quinzenal</button>
+              <button type="button" class="plan-btn active" data-f="semanal">Semanal (1x)</button>
+              <button type="button" class="plan-btn" data-f="bisemanal">2x por semana</button>
+            </div>
+          </div>
+          <div class="pool-out">
+            <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:#7EE0F2;">Plano estimado</span>
+            <div class="pool-price" id="poolPrice">R$ 520 / mês</div>
+            <ul class="pool-list">
+              <li>· Teste químico digital com relatório no WhatsApp</li>
+              <li>· Aspiração, peneiração e escovação das bordas</li>
+              <li>· Revisão de bomba, pré-filtro e retrolavagem</li>
+            </ul>
+            <a id="waPool" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-aqua" style="width:100%;">Ativar plano no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="relatorio" style="background:#E5F2F5;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--aqua);">Padrão transparente</span>
+          <h2>Você recebe a foto e os parâmetros químicos após cada visita.</h2>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="feat"><h3>Água suave na pele</h3><p>Equilíbrio fino que evita ardência nos olhos, ressecamento e cheiro forte de cloro.</p></div>
+          <div class="feat"><h3>Recuperação de água verde</h3><p>Tratamento de choque controlado para devolver transparência total em até 48 horas.</p></div>
+          <div class="feat"><h3>Equipe pontual</h3><p>Dia e janela de horário fixos toda semana, mesmo durante férias ou finais de semana.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);font-size:1.4rem;">Fernando M. Lourenço Piscinas</strong> · Manutenção de Piscinas</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "Fernando M. Lourenço Piscinas", whatsappNumber: "351282353543" };
+    let freq = "semanal";
+    const volRange = document.getElementById("volRange");
+    function updatePool() {
+      const vol = Number(volRange.value);
+      const mult = freq === "quinzenal" ? 0.65 : freq === "bisemanal" ? 1.55 : 1.0;
+      const price = Math.round((340 + vol * 0.006) * mult);
+      document.getElementById("volOut").textContent = vol.toLocaleString("pt-BR") + " litros";
+      document.getElementById("poolPrice").textContent = `R$ ${price.toLocaleString("pt-BR")} / mês`;
+      document.getElementById("waPool").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Olá, Fernando M. Lourenço Piscinas! Simulei minha piscina de ${vol.toLocaleString("pt-BR")}L no plano ${freq} (~R$ ${price}/mês).`)}`;
+    }
+    volRange.addEventListener("input", updatePool);
+    document.querySelectorAll(".plan-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".plan-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        freq = btn.dataset.f;
+        updatePool();
+      });
+    });
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    updatePool();
+  </script>
+  <script>window.__DEMO_LANG="pt";window.__DEMO_DICT_SLUG="demo-piscinas";window.__DEMO_CLIENT_REPLACEMENTS=[["Água Limpa", "Fernando M. Lourenço Piscinas"], ["Agua Limpia", "Fernando M. Lourenço Piscinas"], ["São Paulo", "Lagoa, Algarve"], ["São Paulo", "Lagoa"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

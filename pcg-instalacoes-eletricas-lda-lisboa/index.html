@@ -1,43 +1,302 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>PCG Instalações Elétricas Lda | Eletricista — Lisboa (Demo)</title>
-<meta name="description" content="Demonstração de site preparada para PCG Instalações Elétricas Lda — modelo de exemplo, totalmente personalizável. Não é o site oficial.">
-<style>:root{--ink:#1d2a3a;--accent:#2f5d8a;--soft:#e3ecf5}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17202a;background:#f7f8f7;line-height:1.6}
-.demo-bar{background:#17202a;color:#fff;text-align:center;padding:.55rem 1rem;font-size:.85rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 6vw;background:#fff;border-bottom:1px solid #e3e7e4;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none}.cta{background:var(--accent);color:#fff;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
-.hero{padding:5rem 6vw 4rem;background:linear-gradient(135deg,var(--ink),var(--accent));color:#fff}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;opacity:.88}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;max-width:20ch}
-.hero p{max-width:62ch;font-size:1.08rem}.actions{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{background:#fff;color:var(--ink);padding:.8rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:800}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
-.strip{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}.chip{border:1px solid #ffffff66;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
-section{padding:3.5rem 6vw;max-width:1150px;margin:auto}h2{font-size:1.9rem;margin-bottom:.6rem}.sub{color:#52606d;max-width:65ch;margin-bottom:2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem}.card h3{margin-bottom:.4rem;color:var(--ink)}
-.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:900;margin-bottom:.9rem}
-.num{font-size:2rem;font-weight:900;color:var(--accent)}
-.faq{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem;margin-bottom:.8rem}.faq h3{color:var(--ink);margin-bottom:.3rem}
-.contact{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.contact a{color:var(--accent);font-weight:700;word-break:break-word}
-footer{padding:2rem 6vw;background:#17202a;color:#cfd8dc;font-size:.9rem}
-@media(max-width:640px){header{padding:.8rem 5vw}.hero{padding:3.5rem 6vw}}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PCG Instalações Elétricas Lda | Lisboa (Demo)</title>
+  <meta name="description" content="Demonstração de site de alta precisão para eletricista certificado com diagnóstico de carga, emergência 24h e conformidade técnica." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0E1115;
+      --surface: #151A21;
+      --surface-light: #F3F4F6;
+      --ink: #F2F4F7;
+      --muted: #9AA5B4;
+      --copper: #E08A3E;
+      --line: rgba(255,255,255,0.12);
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar { background: #07090C; color: #8F9AAA; text-align: center; font-size: 0.75rem; letter-spacing: 0.05em; padding: 0.42rem 1rem; border-bottom: 1px solid var(--line); }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(14,17,21,0.95); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: -0.01em; }
+    .brand span { color: var(--copper); }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #CFD6E0; text-decoration: none; font-size: 0.88rem; transition: color 0.2s ease; }
+    nav a:hover { color: var(--copper); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-copper { background: var(--copper); color: #0E1115; }
+    .btn-copper:hover { background: #F09C52; transform: translateY(-2px); }
+    .btn-ghost { border-color: rgba(255,255,255,0.28); color: #fff; background: transparent; }
+    .btn-ghost:hover { border-color: var(--copper); color: var(--copper); }
+
+    .hero {
+      position: relative; min-height: 95vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      animation: heroZoom 16s ease-out forwards; will-change: transform;
+    }
+    @keyframes heroZoom { from { transform: scale(1.07); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(14,17,21,0.96) 0%, rgba(14,17,21,0.78) 46%, rgba(14,17,21,0.18) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 620px; }
+    .eyebrow {
+      font-size: 0.76rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.16em; color: var(--copper); display: block; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5.1vw, 4.3rem);
+      font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; margin-bottom: 1.2rem;
+    }
+    .hero p { color: #C5CDD9; font-size: 1.05rem; max-width: 500px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.4rem; }
+    .status-line {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.84rem; color: #B8C2CF;
+      border-top: 1px solid var(--line); padding-top: 1.2rem;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #4ADE80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 3rem; }
+    .sec-head h2 {
+      font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.7rem;
+    }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive Circuit / Diagnosis Selector */
+    .diag-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: stretch; }
+    .diag-menu { display: grid; gap: 0.65rem; }
+    .diag-btn {
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      padding: 1.2rem 1.3rem; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-body); font-size: 0.96rem; font-weight: 500;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+    .diag-btn:hover { border-color: var(--copper); transform: translateX(4px); }
+    .diag-btn.active { border-color: var(--copper); background: rgba(224,138,62,0.1); }
+    .diag-panel {
+      background: var(--surface); border: 1px solid var(--line); padding: 2.3rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: opacity 0.25s ease;
+    }
+    .diag-panel.fading { opacity: 0.3; }
+    .diag-panel h3 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.75rem; color: #fff; }
+    .diag-panel p { color: var(--muted); margin-bottom: 1.4rem; }
+    .diag-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 1.1rem 0; margin-bottom: 1.6rem;
+    }
+    .diag-specs small { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .diag-specs strong { font-size: 1.05rem; color: var(--copper); }
+
+    /* Light Contrast Band for Safety Standards */
+    .light-band { background: var(--surface-light); color: #11161D; }
+    .light-band .sec-head p { color: #525D6B; }
+    .standards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .std-card {
+      border-top: 2px solid #11161D; padding-top: 1.3rem;
+    }
+    .std-card span { font-family: var(--font-display); color: #B4631D; font-weight: 700; display: block; margin-bottom: 0.4rem; }
+    .std-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .std-card p { font-size: 0.92rem; color: #4A5563; }
+
+    footer { background: #07090C; color: #8F9AAA; padding: 2.8rem 5vw; font-size: 0.85rem; border-top: 1px solid var(--line); }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .diag-grid, .standards-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img, .pulse-dot { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar">Demonstração de site preparada para PCG Instalações Elétricas Lda — modelo de exemplo, totalmente personalizável. Não é o site oficial.</div>
-<header><a class="brand" href="#">PCG Instalações Elétricas Lda</a><a class="cta" href="#contact">Contactos</a></header>
-<main>
-<div class="hero"><p class="kicker">Eletricista · Lisboa</p><h1>Eletricista em Lisboa</h1><p>A PCG Instalações Elétricas Lda presta serviços de eletricista em Lisboa. Contacte-nos por telefone ou e-mail para falar do seu caso.</p>
-<div class="actions"><a class="btn" href="tel:+351213010727">Telefone: +351 213 010 727</a><a class="btn ghost" href="#services">Serviços</a></div>
-<div class="strip"><span class="chip">Lisboa</span><span class="chip">Eletricista</span></div></div>
-<section id="services"><h2>Serviços</h2><p class="sub">O que a PCG Instalações Elétricas Lda oferece em Lisboa. Textos, fotos e detalhes finais podem ser ajustados com a empresa.</p><div class="grid"><article class="card"><div class="ic">I</div><h3>Instalações Elétricas</h3><p>Instalações elétricas residenciais e comerciais.</p></article><article class="card"><div class="ic">M</div><h3>Manutenção</h3><p>Manutenção e reparações elétricas.</p></article><article class="card"><div class="ic">Q</div><h3>Quadros Elétricos</h3><p>Montagem e atualização de quadros.</p></article></div></section>
-<section><h2>Como funciona</h2><div class="grid"><article class="card"><div class="num">01</div><h3>Fale connosco</h3><p>Ligue ou envie e-mail e descreva o que precisa.</p></article><article class="card"><div class="num">02</div><h3>Acertamos os detalhes</h3><p>Âmbito, prazos e próximos passos combinados diretamente com a empresa.</p></article><article class="card"><div class="num">03</div><h3>Agendado</h3><p>Combinamos a data e hora que lhe convém.</p></article></div></section>
-<section><h2>Bom saber</h2><div class="faq"><h3>Onde fica a PCG Instalações Elétricas Lda?</h3><p>Lisboa</p></div><div class="faq"><h3>Como posso entrar em contacto?</h3><p>Por telefone, +351 213 010 727, ou por e-mail, geral@pcg.pt.</p></div></section>
-<section id="contact"><h2>Contactos</h2><p class="sub">Fale diretamente com a PCG Instalações Elétricas Lda — telefone e e-mail abaixo.</p><div class="contact"><div><h3>Telefone</h3><p><a href="tel:+351213010727">+351 213 010 727</a></p></div><div><h3>E-mail</h3><p><a href="mailto:geral@pcg.pt">geral@pcg.pt</a></p></div><div><h3>Localização</h3><p>Lisboa</p></div><div><h3>Área de atuação</h3><p>Lisboa</p></div></div></section>
-</main>
-<footer><p>PCG Instalações Elétricas Lda · Lisboa</p><p>Demonstração preparada pela Rabbit Hole Web. Baseada em informação pública da empresa; a confirmar com a PCG Instalações Elétricas Lda antes de qualquer publicação.</p></footer>
-</body></html>
+  <div class="demo-bar">Demonstração preparada para <strong>PCG Instalações Elétricas Lda</strong> · Lisboa · Fotos, serviços e textos de exemplo, editáveis</div>
+
+  <header id="hdr">
+    <a href="#" class="brand">Volt<span>&</span>Linha</a>
+    <nav>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#seguranca">Padrão técnico</a>
+      <a href="#diagnostico" class="btn btn-copper" style="padding:0.6rem 1.2rem;font-size:0.84rem;">Chamar eletricista</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Eletricista certificado inspecionando quadro de distribuição moderno com multímetro" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">NBR 5410 · Residencial e comercial</span>
+        <h1>Precisão elétrica sem risco e sem improviso.</h1>
+        <p>Adequação de quadros, detecção de curto-circuito, carregadores veiculares, iluminação arquitetônica e laudos técnicos executados por profissionais habilitados.</p>
+        <div class="hero-actions">
+          <a href="#diagnostico" class="btn btn-copper">Diagnosticar meu problema</a>
+          <a href="#seguranca" class="btn btn-ghost">Ver protocolo de segurança</a>
+        </div>
+        <div class="status-line">
+          <span class="pulse-dot"></span>
+          <span>Plantão técnico ativo para emergências e revisões programadas</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostico">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Triagem rápida</span>
+          <h2>Qual cenário melhor descreve o que você precisa hoje?</h2>
+          <p>Selecione o serviço para consultar escopo recomendado, prazo típico e abrir o atendimento técnico já contextualizado.</p>
+        </div>
+
+        <div class="diag-grid reveal">
+          <div class="diag-menu" id="diagMenu">
+            <button type="button" class="diag-btn active" data-k="quadro"><span>Disjuntor desarmando / troca de quadro</span><span>→</span></button>
+            <button type="button" class="diag-btn" data-k="ev"><span>Carregador para carro elétrico (Wallbox)</span><span>→</span></button>
+            <button type="button" class="diag-btn" data-k="iluminacao"><span>Iluminação LED, perfis e automação</span><span>→</span></button>
+            <button type="button" class="diag-btn" data-k="emergencia"><span>Cheiro de queimado ou falta de fase</span><span>→</span></button>
+          </div>
+
+          <div class="diag-panel" id="diagPanel">
+            <div>
+              <span class="eyebrow" id="dTag">Balanceamento de carga</span>
+              <h3 id="dTitle">Modernização de quadro de distribuição</h3>
+              <p id="dDesc">Medição térmica e de corrente para eliminar aquecimento, organizar circuitos e instalar proteção DR e DPS contra choques e surtos.</p>
+              <div class="diag-specs">
+                <div><small>Prazo típico</small><strong id="dTime">1 dia útil</strong></div>
+                <div><small>Prioridade</small><strong id="dPrio">Avaliação agendada</strong></div>
+              </div>
+            </div>
+            <a id="waElec" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-copper" style="width:100%;">Solicitar técnico no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguranca" class="light-band">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:#B4631D;">Protocolo certificado</span>
+          <h2>Obra limpa, circuito identificado e documento na mão.</h2>
+        </div>
+        <div class="standards-grid reveal">
+          <div class="std-card">
+            <span>01</span>
+            <h3>Identificação completa</h3>
+            <p>Todos os disjuntores são etiquetados e acompanhados de mapa de circuitos atualizado na porta do quadro.</p>
+          </div>
+          <div class="std-card">
+            <span>02</span>
+            <h3>Instrumentação calibrada</h3>
+            <p>Diagnóstico com alicate amperímetro, terrômetro e câmera termográfica para encontrar falhas ocultas sem quebrar paredes.</p>
+          </div>
+          <div class="std-card">
+            <span>03</span>
+            <h3>Garantia documentada</h3>
+            <p>Materiais homologados, conformidade com NBR 5410 e garantia formal sobre mão de obra executada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);">PCG Instalações Elétricas Lda</strong> · Engenharia Elétrica</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = { brandName: "PCG Instalações Elétricas Lda", whatsappNumber: "351213010727" };
+    const DIAGS = {
+      quadro: { tag: "Balanceamento de carga", title: "Modernização de quadro de distribuição", desc: "Medição térmica e de corrente para eliminar aquecimento, organizar circuitos e instalar proteção DR e DPS contra choques e surtos.", time: "1 dia útil", prio: "Avaliação agendada" },
+      ev: { tag: "Mobilidade elétrica", title: "Instalação de Wallbox residencial", desc: "Estudo de demanda da residência, cabeamento dedicado com proteção correta e teste de recarga segura para o seu veículo.", time: "1 a 2 dias", prio: "Vistoria prévia" },
+      iluminacao: { tag: "Arquitetura da luz", title: "Perfis LED, spots e dimmers", desc: "Instalação precisa de iluminação linear, fitas, drivers ocultos e cenas inteligentes para sala, cozinha e áreas externas.", time: "1 dia útil", prio: "Conforme projeto" },
+      emergencia: { tag: "Atendimento prioritário", title: "Curto-circuito ou falha de fase", desc: "Desligamento seguro, isolamento do circuito defeituoso e correção definitiva para restabelecer sua energia com tranquilidade.", time: "Atendimento rápido", prio: "Urgente" }
+    };
+
+    function selectDiag(k) {
+      const panel = document.getElementById("diagPanel");
+      const d = DIAGS[k];
+      panel.classList.add("fading");
+      setTimeout(() => {
+        document.getElementById("dTag").textContent = d.tag;
+        document.getElementById("dTitle").textContent = d.title;
+        document.getElementById("dDesc").textContent = d.desc;
+        document.getElementById("dTime").textContent = d.time;
+        document.getElementById("dPrio").textContent = d.prio;
+        document.getElementById("waElec").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Olá, PCG Instalações Elétricas Lda! Preciso de ajuda com: " + d.title)}`;
+        panel.classList.remove("fading");
+      }, 150);
+    }
+
+    document.querySelectorAll(".diag-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".diag-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectDiag(btn.dataset.k);
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    selectDiag("quadro");
+  </script>
+  <script>window.__DEMO_LANG="pt";window.__DEMO_DICT_SLUG="demo-eletricista";window.__DEMO_CLIENT_REPLACEMENTS=[["Volt & Linha", "PCG Instalações Elétricas Lda"], ["Volt & Línea", "PCG Instalações Elétricas Lda"], ["São Paulo", "Lisboa"], ["São Paulo", "Lisboa"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

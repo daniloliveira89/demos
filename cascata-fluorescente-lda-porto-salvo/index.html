@@ -1,43 +1,255 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Cascata Fluorescente Lda | Canalização — Porto Salvo, Oeiras (Demo)</title>
-<meta name="description" content="Demonstração de site preparada para Cascata Fluorescente Lda — modelo de exemplo, totalmente personalizável. Não é o site oficial.">
-<style>:root{--ink:#12303a;--accent:#1b7f9e;--soft:#e0f0f5}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17202a;background:#f7f8f7;line-height:1.6}
-.demo-bar{background:#17202a;color:#fff;text-align:center;padding:.55rem 1rem;font-size:.85rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 6vw;background:#fff;border-bottom:1px solid #e3e7e4;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none}.cta{background:var(--accent);color:#fff;padding:.65rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
-.hero{padding:5rem 6vw 4rem;background:linear-gradient(135deg,var(--ink),var(--accent));color:#fff}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;opacity:.88}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;max-width:20ch}
-.hero p{max-width:62ch;font-size:1.08rem}.actions{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{background:#fff;color:var(--ink);padding:.8rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:800}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
-.strip{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}.chip{border:1px solid #ffffff66;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
-section{padding:3.5rem 6vw;max-width:1150px;margin:auto}h2{font-size:1.9rem;margin-bottom:.6rem}.sub{color:#52606d;max-width:65ch;margin-bottom:2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem}.card h3{margin-bottom:.4rem;color:var(--ink)}
-.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:900;margin-bottom:.9rem}
-.num{font-size:2rem;font-weight:900;color:var(--accent)}
-.faq{background:#fff;border:1px solid #e3e7e4;border-radius:16px;padding:1.4rem;margin-bottom:.8rem}.faq h3{color:var(--ink);margin-bottom:.3rem}
-.contact{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.contact a{color:var(--accent);font-weight:700;word-break:break-word}
-footer{padding:2rem 6vw;background:#17202a;color:#cfd8dc;font-size:.9rem}
-@media(max-width:640px){header{padding:.8rem 5vw}.hero{padding:3.5rem 6vw}}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cascata Fluorescente Lda | Porto Salvo, Oeiras (Demo)</title>
+  <meta name="description" content="Demonstração de site de alta confiança para encanador e hidráulica residencial com triagem de urgência e atendimento 24h." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12171D;
+      --surface: #1A222B;
+      --light: #F4F5F6;
+      --ink: #F2F5F8;
+      --muted: #9BA7B4;
+      --brass: #C89B5B;
+      --aqua: #3FA2B8;
+      --line: rgba(255,255,255,0.12);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar { background: #0A0D11; color: #8F9CAA; font-size: 0.75rem; text-align: center; padding: 0.42rem 1rem; border-bottom: 1px solid var(--line); }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(18,23,29,0.95); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .brand span { color: var(--aqua); }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: #D4DCE5; text-decoration: none; font-size: 0.88rem; transition: color 0.2s ease; }
+    nav a:hover { color: var(--aqua); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.65rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-aqua { background: var(--aqua); color: #0B1218; }
+    .btn-aqua:hover { background: #55B6CC; transform: translateY(-2px); }
+    .btn-ghost { border-color: rgba(255,255,255,0.28); color: #fff; background: transparent; }
+    .btn-ghost:hover { border-color: var(--aqua); color: var(--aqua); }
+
+    .hero {
+      position: relative; min-height: 94vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      animation: settle 15s ease-out forwards; will-change: transform;
+    }
+    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(18,23,29,0.95) 0%, rgba(18,23,29,0.75) 45%, rgba(18,23,29,0.16) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 590px; }
+    .eyebrow {
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.15em; color: var(--brass); display: block; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 1.2rem;
+    }
+    .hero p { color: #CBD4DF; font-size: 1.05rem; max-width: 490px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height: 1.1; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    .triage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .triage-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 1.7rem; cursor: pointer; text-align: left; color: var(--ink);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+    .triage-card:hover { transform: translateY(-3px); border-color: var(--aqua); }
+    .triage-card.active { border-color: var(--aqua); background: rgba(63,162,184,0.12); }
+    .triage-card small { color: var(--brass); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.4rem; }
+    .triage-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .triage-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .cta-strip {
+      margin-top: 2rem; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; padding: 1.8rem 2rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    }
+
+    .light-band { background: var(--light); color: #12171D; }
+    .light-band .sec-head p { color: #52606F; }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .col-item { border-top: 2px solid #12171D; padding-top: 1.2rem; }
+    .col-item h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.45rem; }
+    .col-item p { font-size: 0.92rem; color: #4A5664; }
+
+    footer { background: #0A0D11; color: #8F9CAA; padding: 2.8rem 5vw; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .triage-grid, .cols { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar">Demonstração de site preparada para Cascata Fluorescente Lda — modelo de exemplo, totalmente personalizável. Não é o site oficial.</div>
-<header><a class="brand" href="#">Cascata Fluorescente Lda</a><a class="cta" href="#contacto">Contactos</a></header>
-<main>
-<div class="hero"><p class="kicker">Canalização · Porto Salvo, Oeiras</p><h1>Canalizadores em Porto Salvo, de segunda a sábado</h1><p>A Cascata Fluorescente faz manutenção, reparação de canalizações e esgotos e montagem de loiças sanitárias, doméstico e industrial, em Porto Salvo.</p>
-<div class="actions"><a class="btn" href="tel:+351914075377">Telefone: +351 914 075 377</a><a class="btn ghost" href="#servicos">Serviços</a></div>
-<div class="strip"><span class="chip">Porto Salvo, Oeiras</span><span class="chip">Canalização</span><span class="chip">Porto Salvo, Oeiras</span></div></div>
-<section id="servicos"><h2>Serviços</h2><p class="sub">O que a Cascata Fluorescente Lda oferece em Porto Salvo, Oeiras. Textos, fotos e detalhes finais podem ser ajustados com a empresa.</p><div class="grid"><article class="card"><div class="ic">F</div><h3>Fugas e infiltrações</h3><p>Deteção e reparação de fugas de água e infiltrações.</p></article><article class="card"><div class="ic">L</div><h3>Loiças e torneiras</h3><p>Montagem de loiças sanitárias, torneiras, banheiras e cabines de duche.</p></article><article class="card"><div class="ic">E</div><h3>Esgotos e aquecimento</h3><p>Reparação de esgotos e soluções de aquecimento.</p></article></div></section>
-<section><h2>Como funciona</h2><div class="grid"><article class="card"><div class="num">01</div><h3>Fale connosco</h3><p>Ligue ou envie e-mail e descreva o que precisa.</p></article><article class="card"><div class="num">02</div><h3>Acertamos os detalhes</h3><p>Âmbito, prazos e próximos passos combinados diretamente com a empresa.</p></article><article class="card"><div class="num">03</div><h3>Agendado</h3><p>Combinamos a data e hora que lhe convém.</p></article></div></section>
-<section><h2>Bom saber</h2><div class="faq"><h3>Onde fica a Cascata Fluorescente Lda?</h3><p>Porto Salvo, Oeiras</p></div><div class="faq"><h3>Como posso entrar em contacto?</h3><p>Por telefone, +351 914 075 377, ou por e-mail, cascatafluorescente@hotmail.com.</p></div><div class="faq"><h3>Horário</h3><p>Segunda a sábado, 8:00–19:00</p></div></section>
-<section id="contacto"><h2>Contactos</h2><p class="sub">Fale diretamente com a Cascata Fluorescente Lda — telefone e e-mail abaixo.</p><div class="contact"><div><h3>Telefone</h3><p><a href="tel:+351914075377">+351 914 075 377</a></p></div><div><h3>E-mail</h3><p><a href="mailto:cascatafluorescente@hotmail.com">cascatafluorescente@hotmail.com</a></p></div><div><h3>Localização</h3><p>Porto Salvo, Oeiras</p></div><div><h3>Horário</h3><p>Segunda a sábado, 8:00–19:00</p></div><div><h3>Área de atuação</h3><p>Porto Salvo, Oeiras</p></div></div></section>
-</main>
-<footer><p>Cascata Fluorescente Lda · Porto Salvo, Oeiras</p><p>Demonstração preparada pela Rabbit Hole Web. Baseada em informação pública da empresa; a confirmar com a Cascata Fluorescente Lda antes de qualquer publicação.</p></footer>
-</body></html>
+  <div class="demo-bar">Demonstração preparada para <strong>Cascata Fluorescente Lda</strong> · Porto Salvo, Oeiras · Fotos, serviços e textos de exemplo, editáveis</div>
+
+  <header id="hdr">
+    <a href="#" class="brand">Hidro<span>Nível</span></a>
+    <nav>
+      <a href="#urgencia">Triagem</a>
+      <a href="#metodo">Diferenciais</a>
+      <a href="#urgencia" class="btn btn-aqua" style="padding:0.6rem 1.2rem;font-size:0.84rem;">Acionar 24h</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Encanador qualificado ajustando válvula de banheiro moderno com chave de latão" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Hidráulica limpa · Sem quebra-quebra</span>
+        <h1>Vazamento resolvido na origem, com respeito ao seu acabamento.</h1>
+        <p>Caça-vazamentos com geofone digital, troca de registros e metais finos, desentupimento técnico e manutenção preventiva para casas e condomínios.</p>
+        <div class="hero-actions">
+          <a href="#urgencia" class="btn btn-aqua">Informar meu problema</a>
+          <a href="#metodo" class="btn btn-ghost">Como trabalhamos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="urgencia">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Atendimento direcionado</span>
+          <h2>Selecione o tipo de chamado para priorizar sua equipe.</h2>
+          <p>Nossa triagem já envia o contexto certo para que o técnico chegue com as peças e equipamentos corretos.</p>
+        </div>
+
+        <div class="triage-grid reveal" id="triageGrid">
+          <button type="button" class="triage-card active" data-issue="Vazamento ativo ou registro pingando">
+            <small>Prioridade alta</small>
+            <h3>Vazamento ativo ou cano rompido</h3>
+            <p>Estancamento rápido, diagnóstico preciso e substituição definitiva com garantia.</p>
+          </button>
+          <button type="button" class="triage-card" data-issue="Caça-vazamentos (conta de água alta)">
+            <small>Diagnóstico não destrutivo</small>
+            <h3>Conta alta / infiltração oculta</h3>
+            <p>Localização por ultrassom e câmera térmica antes de abrir qualquer revestimento.</p>
+          </button>
+          <button type="button" class="triage-card" data-issue="Troca de torneiras, cubas e metais">
+            <small>Acabamento fino</small>
+            <h3>Instalação de louças e metais</h3>
+            <p>Vedação profissional em bancadas de pedra, misturadores monocomando e duchas.</p>
+          </button>
+          <button type="button" class="triage-card" data-issue="Desentupimento e limpeza de caixa de gordura">
+            <small>Manutenção</small>
+            <h3>Desentupimento técnico</h3>
+            <p>Equipamento rotativo controlado que preserva tubulações antigas e PVC.</p>
+          </button>
+        </div>
+
+        <div class="cta-strip reveal">
+          <div>
+            <small style="color:var(--brass);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">Selecionado</small>
+            <h3 id="issueSelected" style="font-family:var(--font-display);font-size:1.3rem;">Vazamento ativo ou registro pingando</h3>
+          </div>
+          <a id="waPlumb" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-aqua">Solicitar técnico no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodo" class="light-band">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:#1C6F82;">Por que somos chamados de volta</span>
+          <h2>Transparência no preço e cuidado em cada conexão.</h2>
+        </div>
+        <div class="cols reveal">
+          <div class="col-item">
+            <h3>Orçamento antes da execução</h3>
+            <p>Explicamos o diagnóstico com clareza e aprovamos o valor com você antes de iniciar qualquer reparo.</p>
+          </div>
+          <div class="col-item">
+            <h3>Proteção de mármore e piso</h3>
+            <p>Trabalhamos com manta de proteção, sapatilha descartável e limpeza total da bancada ao finalizar.</p>
+          </div>
+          <div class="col-item">
+            <h3>Garantia de 1 ano</h3>
+            <p>Testamos pressão e estanqueidade por completo, entregando tranquilidade comprovada após a visita.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;">Cascata Fluorescente Lda</strong> · Hidráulica e Caça-Vazamentos</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = { brandName: "Cascata Fluorescente Lda", whatsappNumber: "351914075377" };
+    function setIssue(txt) {
+      document.getElementById("issueSelected").textContent = txt;
+      document.getElementById("waPlumb").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Olá, Cascata Fluorescente Lda! Preciso de atendimento para: " + txt)}`;
+    }
+    document.querySelectorAll(".triage-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".triage-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        setIssue(card.dataset.issue);
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    setIssue("Vazamento ativo ou registro pingando");
+  </script>
+  <script>window.__DEMO_LANG="pt";window.__DEMO_DICT_SLUG="demo-encanador";window.__DEMO_CLIENT_REPLACEMENTS=[["Hidro Nível", "Cascata Fluorescente Lda"], ["Hidro Nivel", "Cascata Fluorescente Lda"], ["São Paulo", "Porto Salvo, Oeiras"], ["São Paulo", "Porto Salvo"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>
