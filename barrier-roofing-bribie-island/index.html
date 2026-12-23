@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Barrier Roofing | Roofing in Bribie Island, QLD (Demo)</title>
+<meta name="description" content="Demo website prepared for Barrier Roofing, roofing in Bribie Island, QLD. Example layout — everything can be changed.">
+<style>
+    :root {
+      --bg: #FFFFFF;
+      --card: #FFFFFF;
+      --ink: #1B2430;
+      --muted: #556070;
+      --cobalt: #1B2430;
+      --amber: #8A8F98;
+      --line: rgba(27, 36, 48, 0.12);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+
+    .demo-bar { background: var(--ink); color: #DDE3EB; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; letter-spacing: 0.04em; }
+    header {
+      position: fixed;
+      top: 29px;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      padding: 1rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(246,245,241,0.95); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.38rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-mark { width: 14px; height: 14px; background: var(--amber); border-radius: 3px; display: inline-block; transform: rotate(45deg); }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { text-decoration: none; color: var(--ink); font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
+    nav a:hover { color: var(--cobalt); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.55rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+    .btn-primary { background: var(--cobalt); color: #fff; }
+    .btn-primary:hover { background: #20466A; transform: translateY(-2px); }
+    .btn-outline { border-color: var(--line); color: var(--ink); background: var(--card); }
+    .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 7.5rem 5vw 4.5rem;
+      overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center right;
+      will-change: transform;
+      animation: settle 14s ease-out forwards;
+    }
+    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(246,245,241,0.97) 0%, rgba(246,245,241,0.9) 42%, rgba(246,245,241,0.2) 72%, rgba(246,245,241,0.02) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 560px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--cobalt); margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 5vw, 4.15rem);
+      font-weight: 700; line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 1.2rem;
+    }
+    .hero p { font-size: 1.06rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.2rem; }
+    .trust-row { display: flex; gap: 1.8rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); font-weight: 500; }
+    .trust-row span::before { content: "✓ "; color: var(--amber); font-weight: 700; }
+
+    section { padding: 5.2rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 {
+      font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.7rem;
+    }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive Job Basket */
+    .basket-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      text-align: left;
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+    .task-card:hover { transform: translateY(-2px); border-color: var(--cobalt); }
+    .task-card.selected {
+      border-color: var(--cobalt);
+      background: rgba(45, 92, 136, 0.06);
+      box-shadow: inset 0 0 0 1px var(--cobalt);
+    }
+    .task-top { display: flex; justify-content: space-between; align-items: center; }
+    .task-card strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); }
+    .task-badge {
+      font-size: 0.75rem; font-weight: 700; color: var(--cobalt);
+      background: rgba(45,92,136,0.1); padding: 0.2rem 0.55rem; border-radius: 999px;
+    }
+    .task-card span.meta { font-size: 0.84rem; color: var(--muted); }
+
+    .summary-card {
+      background: var(--ink);
+      color: #F2F5F8;
+      border-radius: 14px;
+      padding: 2rem;
+      position: sticky;
+      top: 92px;
+    }
+    .summary-card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem; }
+    .selected-list {
+      list-style: none; min-height: 90px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 1rem 0; margin-bottom: 1.4rem;
+      display: grid; gap: 0.6rem; font-size: 0.9rem;
+    }
+    .selected-list li { display: flex; justify-content: space-between; color: #DCE3EB; }
+    .selected-list li.empty { color: #8E9BAE; justify-content: center; }
+    .sum-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+    .sum-total strong { font-family: var(--font-display); font-size: 2rem; color: #F5B873; }
+    .sum-time { font-size: 0.85rem; color: #AEB8C6; margin-bottom: 1.5rem; }
+
+    /* Process */
+    .alt { background: #EBEAE4; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .step-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.8rem;
+      transition: transform 0.25s ease;
+    }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--amber); margin-bottom: 0.6rem; display: block; }
+    .step-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .step-card p { font-size: 0.92rem; color: var(--muted); }
+
+    footer { background: var(--ink); color: #BCC6D2; padding: 2.8rem 5vw; font-size: 0.86rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .basket-grid, .steps { grid-template-columns: 1fr; }
+      .tasks-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  
+.hero{padding:9rem 5vw 4rem;max-width:1100px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--muted);font-weight:600}
+h1{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.6rem 0 1rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:42rem}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn.primary{background:var(--ink);color:#fff}.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+section{padding:3.5rem 5vw;max-width:1100px;margin:auto}
+h2{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.card h3{font-family:var(--font-display);margin-bottom:.5rem}.card p{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.num{font-family:var(--font-display);font-size:2rem;color:var(--muted)}
+.contact{background:var(--ink);color:#fff;border-radius:18px;padding:2.2rem}
+.contact p{color:#DDE3EB}.contact a{color:#fff}
+footer{padding:2rem 5vw;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+.rating{font-weight:600;margin-top:1rem}
+@media(max-width:700px){nav{display:none}}
+
+:root{--accent:#0E7490}
+</style></head><body>
+<div class="demo-banner">Demo prepared for Barrier Roofing · Bribie Island, QLD · Example layout — everything can be changed to your taste. This is a demo, not the business's official website.</div>
+<header><a class="brand" href="#top">Barrier Roofing</a><nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn" href="tel:+61408408221">Call +61 408 408 221</a></header>
+<main id="top"><section class="hero"><p class="eyebrow">Roofing · Bribie Island, QLD</p><h1>Roof repairs, repaints and gutter replacement.</h1><p class="lead">Barrier Roofing has been operating since 1988, serving Bribie Island, Caboolture, Redcliffe, Strathpine and surrounds. Licensed and insured (QBCC 74862).</p>
+<p><a class="btn" href="tel:+61408408221">Call now</a> <a class="btn secondary" href="mailto:barrierroofing@hotmail.com">Email us</a></p></section>
+<section id="services"><h2>Services</h2><div class="grid"><article class="card"><h3>Roof repairs</h3><p>Roof repair work across Brisbane&#x27;s north and the Sunshine Coast hinterland.</p></article><article class="card"><h3>Roof repaints</h3><p>Roof repainting to refresh and protect your roof.</p></article><article class="card"><h3>Gutter replacement</h3><p>Gutter replacement, with opening hours Mon-Fri 6am-4pm and Sat 7am-2pm.</p></article></div></section>
+<section id="how"><h2>How it works</h2><div class="grid">
+<article class="card"><h3>01 Get in touch</h3><p>Call or email and describe what you need.</p></article>
+<article class="card"><h3>02 Discuss the details</h3><p>Confirm scope, timing and next steps directly with the business.</p></article>
+<article class="card"><h3>03 Booked in</h3><p>Agree a time that works for you.</p></article></div></section>
+<section id="contact"><h2>Contact</h2><p>Barrier Roofing · Bribie Island, QLD</p><p>Phone: <a href="tel:+61408408221">+61 408 408 221</a><br>Email: <a href="mailto:barrierroofing@hotmail.com">barrierroofing@hotmail.com</a></p>
+<p><a class="btn" href="tel:+61408408221">Call now</a> <a class="btn secondary" href="mailto:barrierroofing@hotmail.com">Email us</a></p></section></main>
+<footer>Barrier Roofing · Bribie Island, QLD · +61 408 408 221 · barrierroofing@hotmail.com<br>© 2026 Demo Project · Demo only — not the official website</footer>
+<script>addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>40))</script>
+</body></html>
