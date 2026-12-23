@@ -1,220 +1,521 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Terryfic Tiles and Renovations | Tiling &amp; Renovations in Bassendean, Perth WA (Demo)</title>
-<meta name="description" content="Demo website prepared for Terryfic Tiles and Renovations, tiling &amp; renovations in Bassendean, Perth WA. Example layout — everything can be changed.">
-<style>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Terryfic Tiles and Renovations | Bassendean (Perth), WA (Demo)</title>
+  <meta name="description" content="Demonstração arquitetônica para empresa de reformas residenciais com simulador de escopo, linha do tempo da obra e entrega chave na mão." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
     :root {
-      --bg: #FFFFFF;
-      --card: #FFFFFF;
-      --ink: #1B2430;
-      --muted: #556070;
-      --cobalt: #1B2430;
-      --amber: #8A8F98;
-      --line: rgba(27, 36, 48, 0.12);
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --bg: #F4F1EC;
+      --dark: #181715;
+      --dark-alt: #22201D;
+      --ink: #1B1A17;
+      --muted: #5C5750;
+      --bronze: #946D48;
+      --line: rgba(27, 26, 23, 0.14);
+      --font-display: 'Instrument Serif', Georgia, serif;
       --font-body: 'Inter', system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
-    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.55; overflow-x: clip; }
 
-    .demo-bar { background: var(--ink); color: #DDE3EB; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; letter-spacing: 0.04em; }
+    .demo-strip {
+      background: #100F0E;
+      color: #CCC5B9;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 0.45rem 1rem;
+    }
     header {
       position: fixed;
       top: 29px;
       left: 0;
       right: 0;
       z-index: 80;
-      padding: 1rem 5vw;
+      padding: 1.2rem 5vw;
       display: flex;
       justify-content: space-between;
       align-items: center;
       transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
       border-bottom: 1px solid transparent;
     }
-    header.scrolled { top: 0; background: rgba(246,245,241,0.95); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
-    .brand { font-family: var(--font-display); font-size: 1.38rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
-    .brand-mark { width: 14px; height: 14px; background: var(--amber); border-radius: 3px; display: inline-block; transform: rotate(45deg); }
-    nav { display: flex; gap: 1.8rem; align-items: center; }
-    nav a { text-decoration: none; color: var(--ink); font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
-    nav a:hover { color: var(--cobalt); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.85rem 1.55rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
-      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    header.scrolled {
+      top: 0;
+      background: rgba(24, 23, 21, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom-color: rgba(255,255,255,0.1);
     }
-    .btn-primary { background: var(--cobalt); color: #fff; }
-    .btn-primary:hover { background: #20466A; transform: translateY(-2px); }
-    .btn-outline { border-color: var(--line); color: var(--ink); background: var(--card); }
-    .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); transform: translateY(-2px); }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      color: #FAF8F4;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a {
+      color: #E7E2D9;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.25s ease;
+    }
+    nav a:hover { color: #D7B48E; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.88rem 1.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-bronze { background: var(--bronze); color: #fff; }
+    .btn-bronze:hover { background: #7A5838; transform: translateY(-2px); }
+    .btn-line { border-color: rgba(250,248,244,0.45); color: #FAF8F4; background: transparent; }
+    .btn-line:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
 
     /* Hero */
     .hero {
       position: relative;
-      min-height: 92vh;
+      min-height: 96vh;
       display: flex;
       align-items: center;
-      padding: 7.5rem 5vw 4.5rem;
+      padding: 7.5rem 5vw 5rem;
+      background: var(--dark);
       overflow: hidden;
     }
     .hero img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center right;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       will-change: transform;
-      animation: settle 14s ease-out forwards;
+      animation: heroPan 16s ease-out forwards;
     }
-    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    @keyframes heroPan { from { transform: scale(1.07); } to { transform: scale(1.0); } }
     .hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(92deg, rgba(246,245,241,0.97) 0%, rgba(246,245,241,0.9) 42%, rgba(246,245,241,0.2) 72%, rgba(246,245,241,0.02) 100%);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(92deg, rgba(20, 19, 17, 0.94) 0%, rgba(20, 19, 17, 0.72) 44%, rgba(20, 19, 17, 0.16) 100%);
     }
-    .hero-inner { position: relative; z-index: 2; max-width: 560px; }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      color: #F7F4EE;
+    }
     .eyebrow {
-      display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.14em; color: var(--cobalt); margin-bottom: 1rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #D7B48E;
+      display: block;
+      margin-bottom: 1.1rem;
+      font-weight: 600;
     }
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.55rem, 5vw, 4.15rem);
-      font-weight: 700; line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 1.2rem;
+      font-size: clamp(3.1rem, 6.2vw, 5.4rem);
+      font-weight: 400;
+      line-height: 0.98;
+      margin-bottom: 1.3rem;
     }
-    .hero p { font-size: 1.06rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.2rem; }
-    .trust-row { display: flex; gap: 1.8rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); font-weight: 500; }
-    .trust-row span::before { content: "✓ "; color: var(--amber); font-weight: 700; }
-
-    section { padding: 5.2rem 5vw; }
-    .container { max-width: 1180px; margin: 0 auto; }
-    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
-    .sec-head h2 {
-      font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.8rem);
-      font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.7rem;
+    .hero h1 em { font-style: italic; color: #DFC3A2; }
+    .hero p { font-size: 1.05rem; color: #DDD6CB; max-width: 490px; margin-bottom: 2.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.8rem; }
+    .hero-metrics {
+      display: flex;
+      gap: 2.4rem;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      padding-top: 1.5rem;
+      flex-wrap: wrap;
     }
-    .sec-head p { color: var(--muted); }
+    .hero-metrics strong { font-family: var(--font-display); font-size: 1.9rem; font-weight: 400; display: block; line-height: 1; }
+    .hero-metrics span { font-size: 0.8rem; color: #B8B0A4; text-transform: uppercase; letter-spacing: 0.08em; }
 
-    /* Interactive Job Basket */
-    .basket-grid {
+    section { padding: 5.8rem 5vw; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.1vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      max-width: 680px;
+    }
+    .sec-sub { color: var(--muted); max-width: 560px; font-size: 1.02rem; margin-bottom: 3rem; }
+
+    /* Interactive Renovation Scope */
+    .scope-wrap {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
       align-items: start;
     }
-    .tasks-grid {
+    .scope-controls {
+      border-top: 2px solid var(--ink);
+      padding-top: 2rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .lbl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; margin-bottom: 0.9rem; display: block; }
+    .opt-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
+      gap: 0.7rem;
     }
-    .task-card {
-      background: var(--card);
+    .opt-btn {
+      padding: 1rem 1.1rem;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.25rem;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
+      background: #FAF8F4;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
       text-align: left;
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
-    .task-card:hover { transform: translateY(-2px); border-color: var(--cobalt); }
-    .task-card.selected {
-      border-color: var(--cobalt);
-      background: rgba(45, 92, 136, 0.06);
-      box-shadow: inset 0 0 0 1px var(--cobalt);
+    .opt-btn.active { background: var(--ink); color: #FAF8F4; border-color: var(--ink); }
+    .tier-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
     }
-    .task-top { display: flex; justify-content: space-between; align-items: center; }
-    .task-card strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); }
-    .task-badge {
-      font-size: 0.75rem; font-weight: 700; color: var(--cobalt);
-      background: rgba(45,92,136,0.1); padding: 0.2rem 0.55rem; border-radius: 999px;
-    }
-    .task-card span.meta { font-size: 0.84rem; color: var(--muted); }
 
-    .summary-card {
-      background: var(--ink);
-      color: #F2F5F8;
-      border-radius: 14px;
-      padding: 2rem;
+    .quote-card {
+      background: var(--dark);
+      color: #F4F1EC;
+      padding: 2.5rem;
       position: sticky;
-      top: 92px;
+      top: 96px;
     }
-    .summary-card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem; }
-    .selected-list {
-      list-style: none; min-height: 90px;
+    .quote-price {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 0.5rem 0 0.4rem;
+    }
+    .quote-meta { color: #C2BAB0; font-size: 0.92rem; margin-bottom: 1.6rem; }
+    .quote-list {
       border-top: 1px solid rgba(255,255,255,0.12);
       border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 1rem 0; margin-bottom: 1.4rem;
-      display: grid; gap: 0.6rem; font-size: 0.9rem;
+      padding: 1.2rem 0;
+      margin-bottom: 1.8rem;
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: #E3DDD4;
     }
-    .selected-list li { display: flex; justify-content: space-between; color: #DCE3EB; }
-    .selected-list li.empty { color: #8E9BAE; justify-content: center; }
-    .sum-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
-    .sum-total strong { font-family: var(--font-display); font-size: 2rem; color: #F5B873; }
-    .sum-time { font-size: 0.85rem; color: #AEB8C6; margin-bottom: 1.5rem; }
 
-    /* Process */
-    .alt { background: #EBEAE4; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .step-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.8rem;
-      transition: transform 0.25s ease;
+    /* Timeline Scrubber */
+    .dark-section { background: var(--dark); color: #F4F1EC; }
+    .phase-rail {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      margin-bottom: 2.6rem;
     }
-    .step-card:hover { transform: translateY(-4px); }
-    .step-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--amber); margin-bottom: 0.6rem; display: block; }
-    .step-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .step-card p { font-size: 0.92rem; color: var(--muted); }
+    .phase-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 1rem 0.6rem;
+      color: #9D968C;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .phase-btn.active { color: #FAF8F4; border-bottom-color: var(--bronze); }
+    .phase-detail {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .phase-detail.fading { opacity: 0.2; transform: translateY(6px); }
+    .phase-week { font-family: var(--font-display); font-size: 3.2rem; color: #D7B48E; line-height: 1; margin-bottom: 0.6rem; }
+    .phase-detail h3 { font-family: var(--font-display); font-size: 2.3rem; font-weight: 400; margin-bottom: 0.8rem; }
+    .phase-detail p { color: #C6BEB2; font-size: 1.02rem; max-width: 560px; }
 
-    footer { background: var(--ink); color: #BCC6D2; padding: 2.8rem 5vw; font-size: 0.86rem; }
-    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    /* Guarantees */
+    .guarantees {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+    }
+    .g-item { border-top: 1px solid var(--ink); padding-top: 1.4rem; }
+    .g-item h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .g-item p { color: var(--muted); font-size: 0.95rem; }
 
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    footer {
+      background: #100F0E;
+      color: #BCB4A8;
+      padding: 3rem 5vw;
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) {
-      .basket-grid, .steps { grid-template-columns: 1fr; }
-      .tasks-grid { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .scope-wrap, .phase-detail, .guarantees { grid-template-columns: 1fr; }
+      .phase-rail { grid-template-columns: repeat(2, 1fr); }
+      .tier-row, .opt-grid { grid-template-columns: 1fr; }
       nav a:not(.btn) { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero img { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
-  
-.hero{padding:9rem 5vw 4rem;max-width:1100px;margin:auto}
-.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--muted);font-weight:600}
-h1{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.6rem 0 1rem}
-.lead{font-size:1.15rem;color:var(--muted);max-width:42rem}
-.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
-.btn.primary{background:var(--ink);color:#fff}.btn.ghost{border:1px solid var(--line);color:var(--ink)}
-section{padding:3.5rem 5vw;max-width:1100px;margin:auto}
-h2{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
-.card h3{font-family:var(--font-display);margin-bottom:.5rem}.card p{color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.num{font-family:var(--font-display);font-size:2rem;color:var(--muted)}
-.contact{background:var(--ink);color:#fff;border-radius:18px;padding:2.2rem}
-.contact p{color:#DDE3EB}.contact a{color:#fff}
-footer{padding:2rem 5vw;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
-.rating{font-weight:600;margin-top:1rem}
-@media(max-width:700px){nav{display:none}}
+  </style>
+</head>
+<body>
+  <div class="demo-strip">Preview prepared for <strong>Terryfic Tiles and Renovations</strong> · Bassendean (Perth), WA · Sample copy, photos and pricing, fully editable</div>
 
-:root{--accent:#7C3AED}
-</style></head><body>
-<div class="demo-banner">Demo prepared for Terryfic Tiles and Renovations · Bassendean, Perth WA · Example layout — everything can be changed to your taste. This is a demo, not the business's official website.</div>
-<header><a class="brand" href="#top">Terryfic Tiles and Renovations</a><nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn" href="tel:+61413820459">Call +61 413 820 459</a></header>
-<main id="top"><section class="hero"><p class="eyebrow">Tiling &amp; Renovations · Bassendean, Perth WA</p><h1>Tiles and renovations in Bassendean.</h1><p class="lead">Free in-home consultations and quotes: discuss your renovation goals, assess the space, and get a detailed, no-obligation quote.</p>
-<p><a class="btn" href="tel:+61413820459">Call now</a> <a class="btn secondary" href="mailto:terryfictiles@gmail.com">Email us</a></p></section>
-<section id="services"><h2>Services</h2><div class="grid"><article class="card"><h3>Bathroom renovations</h3><p>Advice on bathroom renovation ideas, tile options and functional designs.</p></article><article class="card"><h3>Tiling</h3><p>Tiling work for renovations around Perth.</p></article><article class="card"><h3>Free in-home quotation</h3><p>A consultation at your home with no pressure to book afterwards.</p></article></div></section>
-<section id="how"><h2>How it works</h2><div class="grid">
-<article class="card"><h3>01 Get in touch</h3><p>Call or email and describe what you need.</p></article>
-<article class="card"><h3>02 Discuss the details</h3><p>Confirm scope, timing and next steps directly with the business.</p></article>
-<article class="card"><h3>03 Booked in</h3><p>Agree a time that works for you.</p></article></div></section>
-<section id="contact"><h2>Contact</h2><p>Terryfic Tiles and Renovations · Bassendean, Perth WA</p><p>Phone: <a href="tel:+61413820459">+61 413 820 459</a><br>Email: <a href="mailto:terryfictiles@gmail.com">terryfictiles@gmail.com</a></p>
-<p><a class="btn" href="tel:+61413820459">Call now</a> <a class="btn secondary" href="mailto:terryfictiles@gmail.com">Email us</a></p></section></main>
-<footer>Terryfic Tiles and Renovations · Bassendean, Perth WA · +61 413 820 459 · terryfictiles@gmail.com<br>© 2026 Demo Project · Demo only — not the official website</footer>
-<script>addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>40))</script>
-</body></html>
+  <header id="hdr">
+    <a href="#" class="brand">Terryfic Tiles and Renovations</a>
+    <nav>
+      <a href="#simulador">Simulador</a>
+      <a href="#processo">Método</a>
+      <a href="#garantias">Garantias</a>
+      <a href="#simulador" class="btn btn-bronze" style="padding:0.65rem 1.3rem;font-size:0.78rem;">Solicitar orçamento</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./hero.jpg" alt="Arquiteto com planta avaliando ilha de travertino em cozinha recém-reformada" id="heroBg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="eyebrow">Reformas residenciais · Gestão chave na mão</span>
+        <h1>Obra limpa, <em>prazo</em> assinado e acabamento de galeria.</h1>
+        <p>Integramos projeto executivo, engenharia, marcenaria e acompanhamento semanal para entregar sua reforma sem surpresas no orçamento.</p>
+        <div class="hero-actions">
+          <a href="#simulador" class="btn btn-bronze">Simular reforma</a>
+          <a href="#processo" class="btn btn-line">Conhecer as 5 etapas</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>98%</strong><span>entregas no prazo</span></div>
+          <div><strong>5 anos</strong><span>garantia estrutural</span></div>
+          <div><strong>1 gestor</strong><span>dedicado por obra</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador">
+      <div class="container">
+        <span class="eyebrow" style="color:var(--bronze);">Transparência antes de quebrar uma parede</span>
+        <h2 class="sec-title reveal">Simule o escopo e o cronograma da sua obra.</h2>
+        <p class="sec-sub reveal">Selecione o ambiente principal e o padrão de acabamento para estimar faixa de investimento e duração média.</p>
+
+        <div class="scope-wrap reveal">
+          <div class="scope-controls">
+            <div>
+              <span class="lbl">1. Qual espaço você quer reformar?</span>
+              <div class="opt-grid" id="spaceGrid">
+                <button type="button" class="opt-btn active" data-space="cozinha">Cozinha integrada</button>
+                <button type="button" class="opt-btn" data-space="banheiro">Banheiro / suíte master</button>
+                <button type="button" class="opt-btn" data-space="apartamento">Apartamento completo</button>
+                <button type="button" class="opt-btn" data-space="gourmet">Área gourmet / terraço</button>
+              </div>
+            </div>
+            <div>
+              <span class="lbl">2. Padrão de materiais e acabamento</span>
+              <div class="tier-row" id="tierGrid">
+                <button type="button" class="opt-btn" data-tier="essencial">Essencial</button>
+                <button type="button" class="opt-btn active" data-tier="arquitetural">Arquitetural</button>
+                <button type="button" class="opt-btn" data-tier="assinado">Alto Padrão</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="quote-card">
+            <span class="eyebrow" style="margin-bottom:0.4rem;">Faixa estimada de execução</span>
+            <div class="quote-price" id="quotePrice">R$ 58.000 a R$ 82.000</div>
+            <div class="quote-meta" id="quoteMeta">Cronograma médio: 6 a 8 semanas</div>
+            <ul class="quote-list" id="quoteList"></ul>
+            <a id="waReforma" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-bronze" style="width:100%;">Agendar avaliação técnica</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo" class="dark-section">
+      <div class="container">
+        <span class="eyebrow">Como conduzimos sua obra</span>
+        <h2 class="sec-title reveal" style="color:#FAF8F4;">Cinco etapas claras do croqui às chaves.</h2>
+
+        <div class="phase-rail reveal" id="phaseRail">
+          <button type="button" class="phase-btn active" data-phase="0">01. Briefing</button>
+          <button type="button" class="phase-btn" data-phase="1">02. Demolição</button>
+          <button type="button" class="phase-btn" data-phase="2">03. Infraestrutura</button>
+          <button type="button" class="phase-btn" data-phase="3">04. Acabamentos</button>
+          <button type="button" class="phase-btn" data-phase="4">05. Entrega</button>
+        </div>
+
+        <div class="phase-detail reveal" id="phaseDetail">
+          <div>
+            <div class="phase-week" id="phaseWeek">Sem. 1 a 2</div>
+            <span class="eyebrow" style="color:#9D968C;">Previsibilidade documentada</span>
+          </div>
+          <div>
+            <h3 id="phaseTitle">Levantamento e orçamento fechado</h3>
+            <p id="phaseDesc">Visita de engenharia, medições a laser, definição de memorial descritivo e cronograma físico-financeiro aprovado antes do início.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="garantias">
+      <div class="container">
+        <span class="eyebrow" style="color:var(--bronze);">Por que clientes nos indicam</span>
+        <h2 class="sec-title reveal">Engenharia discreta e respeito absoluto ao prazo.</h2>
+        <div class="guarantees reveal">
+          <div class="g-item">
+            <h3>Contrato com prazo fechado</h3>
+            <p>Marcos semanais claros com acompanhamento fotográfico toda sexta-feira direto no seu celular.</p>
+          </div>
+          <div class="g-item">
+            <h3>Obra protegida e organizada</h3>
+            <p>Proteção de elevadores, áreas comuns e pisos existentes com descarte legalizado de resíduos.</p>
+          </div>
+          <div class="g-item">
+            <h3>Garantia de 5 anos</h3>
+            <p>Cobertura documentada sobre instalações hidráulicas, elétricas e serviços estruturais executados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="font-family:var(--font-display);font-size:1.4rem;color:#FAF8F4;">Terryfic Tiles and Renovations</strong> · Reformas e Remodelação</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      brandName: "Terryfic Tiles and Renovations",
+      whatsappNumber: "61413820459",
+      spaces: {
+        cozinha: { name: "Cozinha integrada", low: 45000, high: 64000, weeks: "6 a 8 semanas", items: ["Revisão elétrica e hidráulica completa", "Revestimentos, iluminação e forro", "Bancada em pedra natural ou quartzo", "Coordenação de marcenaria e eletros"] },
+        banheiro: { name: "Banheiro / suíte master", low: 24000, high: 36000, weeks: "3 a 5 semanas", items: ["Impermeabilização certificada", "Troca de registros e tubulações", "Porcelanatos de grande formato", "Instalação de box, louças e metais"] },
+        apartamento: { name: "Apartamento completo", low: 145000, high: 215000, weeks: "12 a 16 semanas", items: ["Integração de ambientes e gesso", "Infraestrutura elétrica, rede e climatização", "Pisos, portas, pintura e iluminação", "Gestão integral de fornecedores"] },
+        gourmet: { name: "Área gourmet / terraço", low: 52000, high: 76000, weeks: "5 a 7 semanas", items: ["Bancada com cuba e infraestrutura de gás", "Revestimentos externos antiderrapantes", "Iluminação cênica e proteção climática", "Limpeza técnica fina na entrega"] }
+      },
+      tierMult: { essencial: 0.85, arquitetural: 1.0, assinado: 1.38 }
+    };
+
+    const PHASES = [
+      { week: "Sem. 1 a 2", title: "Levantamento e orçamento fechado", desc: "Visita de engenharia, medições a laser, definição de memorial descritivo e cronograma físico-financeiro aprovado antes do início." },
+      { week: "Sem. 3", title: "Proteção e demolição controlada", desc: "Proteção integral de áreas vizinhas, desmontagem cuidadosa e retirada certificada de entulho." },
+      { week: "Sem. 4 a 5", title: "Infraestrutura oculta", desc: "Elétrica, hidráulica, pontos de ar-condicionado, impermeabilização e testes de pressão antes do fechamento." },
+      { week: "Sem. 6 a 7", title: "Revestimentos e marcenaria", desc: "Assentamento preciso, pedras naturais, iluminação arquitetônica e montagem acompanhada pelo gestor da obra." },
+      { week: "Entrega", title: "Vistoria fina e garantia", desc: "Checklist de qualidade ponto a ponto, limpeza pós-obra profissional e entrega das chaves com manual técnico." }
+    ];
+
+    const state = { space: "cozinha", tier: "arquitetural" };
+    const fmt = (v) => "R$ " + (Math.round(v / 1000) * 1000).toLocaleString("pt-BR");
+
+    function updateQuote() {
+      const s = SITE_CONFIG.spaces[state.space];
+      const m = SITE_CONFIG.tierMult[state.tier];
+      const low = s.low * m;
+      const high = s.high * m;
+      document.getElementById("quotePrice").textContent = `${fmt(low)} a ${fmt(high)}`;
+      document.getElementById("quoteMeta").textContent = `Cronograma médio: ${s.weeks} · Padrão ${state.tier}`;
+      document.getElementById("quoteList").innerHTML = s.items.map(i => `<li>· ${i}</li>`).join("");
+      const msg = `Olá, ${SITE_CONFIG.brandName}! Simulei uma reforma de "${s.name}" no padrão ${state.tier} (${fmt(low)} a ${fmt(high)}). Quero agendar uma avaliação técnica.`;
+      document.getElementById("waReforma").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll("#spaceGrid .opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#spaceGrid .opt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.space = btn.dataset.space;
+        updateQuote();
+      });
+    });
+    document.querySelectorAll("#tierGrid .opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tierGrid .opt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tier = btn.dataset.tier;
+        updateQuote();
+      });
+    });
+
+    document.querySelectorAll(".phase-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".phase-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const detail = document.getElementById("phaseDetail");
+        const p = PHASES[Number(btn.dataset.phase)];
+        detail.classList.add("fading");
+        setTimeout(() => {
+          document.getElementById("phaseWeek").textContent = p.week;
+          document.getElementById("phaseTitle").textContent = p.title;
+          document.getElementById("phaseDesc").textContent = p.desc;
+          detail.classList.remove("fading");
+        }, 160);
+      });
+    });
+
+    const hdr = document.getElementById("hdr");
+    const heroBg = document.getElementById("heroBg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroBg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.12}px)`;
+    }, { passive: true });
+
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    updateQuote();
+  </script>
+  <script>window.__DEMO_LANG="en";window.__DEMO_DICT_SLUG="demo-reformas";window.__DEMO_CLIENT_REPLACEMENTS=[["Ateliê Obra", "Terryfic Tiles and Renovations"], ["São Paulo", "Bassendean (Perth), WA"], ["São Paulo", "Bassendean (Perth)"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>

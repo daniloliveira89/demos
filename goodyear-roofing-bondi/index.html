@@ -1,220 +1,233 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Goodyear Roofing | Roofing in Bondi, Sydney NSW (Demo)</title>
-<meta name="description" content="Demo website prepared for Goodyear Roofing, roofing in Bondi, Sydney NSW. Example layout — everything can be changed.">
-<style>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Goodyear Roofing | Bondi (Sydney), NSW (Demo)</title>
+  <meta name="description" content="Demonstração de site de alta credibilidade para empresas de telhados e roofing com inspeção técnica, materiais e garantia de estanqueidade." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
     :root {
-      --bg: #FFFFFF;
-      --card: #FFFFFF;
-      --ink: #1B2430;
-      --muted: #556070;
-      --cobalt: #1B2430;
-      --amber: #8A8F98;
-      --line: rgba(27, 36, 48, 0.12);
+      --bg: #F4F3F1;
+      --dark: #1A1D21;
+      --slate: #2B3139;
+      --rust: #B55432;
+      --ink: #1A1D21;
+      --muted: #58606A;
+      --line: rgba(26,29,33,0.13);
       --font-display: 'Space Grotesk', system-ui, sans-serif;
       --font-body: 'Inter', system-ui, sans-serif;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
     body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
-
-    .demo-bar { background: var(--ink); color: #DDE3EB; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; letter-spacing: 0.04em; }
+    .demo-bar { background: #101215; color: #BAC2CC; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
     header {
-      position: fixed;
-      top: 29px;
-      left: 0;
-      right: 0;
-      z-index: 80;
-      padding: 1rem 5vw;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease;
-      border-bottom: 1px solid transparent;
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.1rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
     }
-    header.scrolled { top: 0; background: rgba(246,245,241,0.95); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
-    .brand { font-family: var(--font-display); font-size: 1.38rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
-    .brand-mark { width: 14px; height: 14px; background: var(--amber); border-radius: 3px; display: inline-block; transform: rotate(45deg); }
+    header.scrolled { top: 0; background: rgba(26,29,33,0.95); backdrop-filter: blur(10px); border-bottom-color: rgba(255,255,255,0.1); }
+    .brand { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .brand span { color: var(--rust); }
     nav { display: flex; gap: 1.8rem; align-items: center; }
-    nav a { text-decoration: none; color: var(--ink); font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
-    nav a:hover { color: var(--cobalt); }
+    nav a { color: #DCE1E8; text-decoration: none; font-size: 0.88rem; transition: color 0.2s ease; }
+    nav a:hover { color: #E48C6C; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.85rem 1.55rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+      padding: 0.85rem 1.65rem; font-weight: 600; font-size: 0.9rem;
       text-decoration: none; border: 1px solid transparent; cursor: pointer;
-      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      transition: transform 0.25s ease, background-color 0.25s ease;
     }
-    .btn-primary { background: var(--cobalt); color: #fff; }
-    .btn-primary:hover { background: #20466A; transform: translateY(-2px); }
-    .btn-outline { border-color: var(--line); color: var(--ink); background: var(--card); }
-    .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); transform: translateY(-2px); }
+    .btn-rust { background: var(--rust); color: #fff; }
+    .btn-rust:hover { background: #964224; transform: translateY(-2px); }
+    .btn-line { border-color: rgba(255,255,255,0.35); color: #fff; background: transparent; }
+    .btn-line:hover { background: rgba(255,255,255,0.08); }
 
-    /* Hero */
     .hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding: 7.5rem 5vw 4.5rem;
-      overflow: hidden;
+      position: relative; min-height: 94vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; background: var(--dark); overflow: hidden;
     }
     .hero img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center right;
-      will-change: transform;
-      animation: settle 14s ease-out forwards;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: heroZoom 16s ease-out forwards; will-change: transform;
     }
-    @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    @keyframes heroZoom { from { transform: scale(1.07); } to { transform: scale(1.0); } }
     .hero-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(92deg, rgba(246,245,241,0.97) 0%, rgba(246,245,241,0.9) 42%, rgba(246,245,241,0.2) 72%, rgba(246,245,241,0.02) 100%);
+      background: linear-gradient(92deg, rgba(20,23,27,0.95) 0%, rgba(20,23,27,0.72) 46%, rgba(20,23,27,0.18) 100%);
     }
-    .hero-inner { position: relative; z-index: 2; max-width: 560px; }
-    .eyebrow {
-      display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.14em; color: var(--cobalt); margin-bottom: 1rem;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.55rem, 5vw, 4.15rem);
-      font-weight: 700; line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 1.2rem;
-    }
-    .hero p { font-size: 1.06rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.2rem; }
-    .trust-row { display: flex; gap: 1.8rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); font-weight: 500; }
-    .trust-row span::before { content: "✓ "; color: var(--amber); font-weight: 700; }
+    .hero-inner { position: relative; z-index: 2; max-width: 610px; color: #fff; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #E48C6C; display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.55rem, 5.1vw, 4.3rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 1.2rem; }
+    .hero p { font-size: 1.05rem; color: #CFD5DD; max-width: 490px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
 
-    section { padding: 5.2rem 5vw; }
+    section { padding: 5.5rem 5vw; }
     .container { max-width: 1180px; margin: 0 auto; }
-    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
-    .sec-head h2 {
-      font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.8rem);
-      font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.7rem;
-    }
+    .sec-head { max-width: 660px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.95rem, 3.5vw, 2.9rem); line-height: 1.1; margin-bottom: 0.7rem; }
     .sec-head p { color: var(--muted); }
 
-    /* Interactive Job Basket */
-    .basket-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
-      align-items: start;
+    /* Interactive Roof Type Matrix */
+    .roof-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .roof-tab {
+      padding: 0.75rem 1.3rem; border: 1px solid var(--line); background: #fff;
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .tasks-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
+    .roof-tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .roof-panel {
+      background: #fff; border: 1px solid var(--line); padding: 2.4rem;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.4rem; align-items: center;
+      transition: opacity 0.25s ease;
     }
-    .task-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.25rem;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      text-align: left;
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
-    }
-    .task-card:hover { transform: translateY(-2px); border-color: var(--cobalt); }
-    .task-card.selected {
-      border-color: var(--cobalt);
-      background: rgba(45, 92, 136, 0.06);
-      box-shadow: inset 0 0 0 1px var(--cobalt);
-    }
-    .task-top { display: flex; justify-content: space-between; align-items: center; }
-    .task-card strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); }
-    .task-badge {
-      font-size: 0.75rem; font-weight: 700; color: var(--cobalt);
-      background: rgba(45,92,136,0.1); padding: 0.2rem 0.55rem; border-radius: 999px;
-    }
-    .task-card span.meta { font-size: 0.84rem; color: var(--muted); }
+    .roof-panel.fading { opacity: 0.25; }
+    .roof-panel h3 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .roof-stats { display: grid; gap: 1rem; border-left: 2px solid var(--rust); padding-left: 1.6rem; }
+    .roof-stats small { display: block; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .roof-stats strong { font-family: var(--font-display); font-size: 1.35rem; }
 
-    .summary-card {
-      background: var(--ink);
-      color: #F2F5F8;
-      border-radius: 14px;
-      padding: 2rem;
-      position: sticky;
-      top: 92px;
-    }
-    .summary-card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem; }
-    .selected-list {
-      list-style: none; min-height: 90px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 1rem 0; margin-bottom: 1.4rem;
-      display: grid; gap: 0.6rem; font-size: 0.9rem;
-    }
-    .selected-list li { display: flex; justify-content: space-between; color: #DCE3EB; }
-    .selected-list li.empty { color: #8E9BAE; justify-content: center; }
-    .sum-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
-    .sum-total strong { font-family: var(--font-display); font-size: 2rem; color: #F5B873; }
-    .sum-time { font-size: 0.85rem; color: #AEB8C6; margin-bottom: 1.5rem; }
+    .dark-band { background: var(--dark); color: #F2F4F7; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .step { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.4rem; }
+    .step span { font-family: var(--font-display); color: #E48C6C; font-weight: 700; display: block; margin-bottom: 0.4rem; }
+    .step h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.45rem; }
+    .step p { color: #B8C1CC; font-size: 0.93rem; }
 
-    /* Process */
-    .alt { background: #EBEAE4; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .step-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.8rem;
-      transition: transform 0.25s ease;
-    }
-    .step-card:hover { transform: translateY(-4px); }
-    .step-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--amber); margin-bottom: 0.6rem; display: block; }
-    .step-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .step-card p { font-size: 0.92rem; color: var(--muted); }
-
-    footer { background: var(--ink); color: #BCC6D2; padding: 2.8rem 5vw; font-size: 0.86rem; }
+    footer { background: #101215; color: #9DA6B2; padding: 2.8rem 5vw; font-size: 0.85rem; }
     .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
-      .basket-grid, .steps { grid-template-columns: 1fr; }
-      .tasks-grid { grid-template-columns: 1fr; }
+      .roof-panel, .grid-3 { grid-template-columns: 1fr; }
+      .roof-stats { border-left: none; border-top: 2px solid var(--rust); padding-left: 0; padding-top: 1.2rem; }
       nav a:not(.btn) { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero img { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
-  
-.hero{padding:9rem 5vw 4rem;max-width:1100px;margin:auto}
-.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--muted);font-weight:600}
-h1{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.6rem 0 1rem}
-.lead{font-size:1.15rem;color:var(--muted);max-width:42rem}
-.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
-.btn.primary{background:var(--ink);color:#fff}.btn.ghost{border:1px solid var(--line);color:var(--ink)}
-section{padding:3.5rem 5vw;max-width:1100px;margin:auto}
-h2{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
-.card h3{font-family:var(--font-display);margin-bottom:.5rem}.card p{color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.num{font-family:var(--font-display);font-size:2rem;color:var(--muted)}
-.contact{background:var(--ink);color:#fff;border-radius:18px;padding:2.2rem}
-.contact p{color:#DDE3EB}.contact a{color:#fff}
-footer{padding:2rem 5vw;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
-.rating{font-weight:600;margin-top:1rem}
-@media(max-width:700px){nav{display:none}}
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Preview prepared for <strong>Goodyear Roofing</strong> · Bondi (Sydney), NSW · Sample copy, photos and pricing, fully editable</div>
+  <header id="hdr">
+    <a href="#" class="brand">Cobertura<span>Firme</span></a>
+    <nav>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#inspecao">Inspeção</a>
+      <a href="#sistemas" class="btn btn-rust" style="padding:0.6rem 1.2rem;font-size:0.84rem;">Agendar vistoria</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1600&q=85" alt="Telhado residencial estruturado e impermeabilizado" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Proteção estrutural · Estanqueidade garantida</span>
+        <h1>Seu telhado preparado para qualquer tempestade.</h1>
+        <p>Troca de telhas, rufos, calhas sob medida, subcobertura térmica e reparo de infiltrações com laudo fotográfico completo antes e depois.</p>
+        <div class="hero-actions">
+          <a href="#sistemas" class="btn btn-rust">Explorar coberturas</a>
+          <a href="#inspecao" class="btn btn-line">Como funciona a inspeção</a>
+        </div>
+      </div>
+    </section>
 
-:root{--accent:#1D4ED8}
-</style></head><body>
-<div class="demo-banner">Demo prepared for Goodyear Roofing · Bondi, Sydney NSW · Example layout — everything can be changed to your taste. This is a demo, not the business's official website.</div>
-<header><a class="brand" href="#top">Goodyear Roofing</a><nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn" href="tel:+61401380002">Call +61 401 380 002</a></header>
-<main id="top"><section class="hero"><p class="eyebrow">Roofing · Bondi, Sydney NSW</p><h1>Good year, good roof.</h1><p class="lead">Local roofing business based in Bondi, in Sydney&#x27;s Eastern Suburbs — roof restoration, repairs and maintenance, gutter guard, new gutters and downpipes, and gutter cleaning.</p>
-<p><a class="btn" href="tel:+61401380002">Call now</a> <a class="btn secondary" href="mailto:goodyearroofing1@outlook.com">Email us</a></p></section>
-<section id="services"><h2>Services</h2><div class="grid"><article class="card"><h3>Roof inspections</h3><p>Thorough inspections to assess your roof and identify maintenance needs.</p></article><article class="card"><h3>Roof repairs</h3><p>Minor repairs through to major restoration.</p></article><article class="card"><h3>Gutter services</h3><p>Gutter guard installation, new gutters and downpipes, and gutter cleaning.</p></article></div></section>
-<section id="how"><h2>How it works</h2><div class="grid">
-<article class="card"><h3>01 Get in touch</h3><p>Call or email and describe what you need.</p></article>
-<article class="card"><h3>02 Discuss the details</h3><p>Confirm scope, timing and next steps directly with the business.</p></article>
-<article class="card"><h3>03 Booked in</h3><p>Agree a time that works for you.</p></article></div></section>
-<section id="contact"><h2>Contact</h2><p>Goodyear Roofing · Bondi, Sydney NSW</p><p>Phone: <a href="tel:+61401380002">+61 401 380 002</a><br>Email: <a href="mailto:goodyearroofing1@outlook.com">goodyearroofing1@outlook.com</a></p>
-<p><a class="btn" href="tel:+61401380002">Call now</a> <a class="btn secondary" href="mailto:goodyearroofing1@outlook.com">Email us</a></p></section></main>
-<footer>Goodyear Roofing · Bondi, Sydney NSW · +61 401 380 002 · goodyearroofing1@outlook.com<br>© 2026 Demo Project · Demo only — not the official website</footer>
-<script>addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>40))</script>
-</body></html>
+    <section id="sistemas">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" style="color:var(--rust);">Engenharia de cobertura</span>
+          <h2>Compare soluções por durabilidade e desempenho térmico.</h2>
+        </div>
+        <div class="roof-tabs reveal" id="roofTabs">
+          <button type="button" class="roof-tab active" data-k="ceramica">Telha Cerâmica</button>
+          <button type="button" class="roof-tab" data-k="metalica">Termoacústica Metálica</button>
+          <button type="button" class="roof-tab" data-k="shingle">Telha Shingle</button>
+          <button type="button" class="roof-tab" data-k="laje">Impermeabilização de Laje</button>
+        </div>
+        <div class="roof-panel reveal" id="roofPanel">
+          <div>
+            <h3 id="rTitle">Telha Cerâmica com Subcobertura</h3>
+            <p id="rDesc" style="color:var(--muted);margin-bottom:1.4rem;">Revisão completa de madeiramento, manta térmica refletiva e rufos de vedação para eliminar goteiras e reduzir o calor nos quartos.</p>
+            <a id="waRoof" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-rust">Solicitar vistoria gratuita</a>
+          </div>
+          <div class="roof-stats">
+            <div><small>Vida útil média</small><strong id="rLife">35+ anos</strong></div>
+            <div><small>Garantia de serviço</small><strong id="rGar">10 anos</strong></div>
+            <div><small>Destaque técnico</small><strong id="rFeat">Conforto térmico natural</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inspecao" class="dark-band">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Segurança total</span>
+          <h2 style="color:#fff;">Diagnóstico honesto sem você precisar subir na escada.</h2>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="step"><span>01</span><h3>Inspeção com drone e fotos</h3><p>Mapeamos fissuras, calhas entupidas e vedação de rufos com relatório visual claro.</p></div>
+          <div class="step"><span>02</span><h3>Orçamento detalhado</h3><p>Você recebe exatamente o que precisa ser reparado ou trocado, sem empurrar obra desnecessária.</p></div>
+          <div class="step"><span>03</span><h3>Execução segurada</h3><p>Equipe com EPI completo, linha de vida e garantia registrada em contrato.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);">Goodyear Roofing</strong> · Telhados e Impermeabilização</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "Goodyear Roofing", whatsappNumber: "61401380002" };
+    const ROOFS = {
+      ceramica: { title: "Telha Cerâmica com Subcobertura", desc: "Revisão completa de madeiramento, manta térmica refletiva e rufos de vedação para eliminar goteiras e reduzir o calor nos quartos.", life: "35+ anos", gar: "10 anos", feat: "Conforto térmico natural" },
+      metalica: { title: "Telha Termoacústica (Sanduíche)", desc: "Ideal para coberturas modernas de baixa inclinação, com núcleo isolante que reduz drasticamente ruído de chuva e calor.", life: "30+ anos", gar: "10 anos", feat: "Leveza e zero infiltração" },
+      shingle: { title: "Sistema Asfáltico Shingle", desc: "Visual arquitetônico contínuo de alto padrão, excelente vedação contra ventos fortes e manutenção simplificada.", life: "25 a 35 anos", gar: "12 anos", feat: "Estética contemporânea" },
+      laje: { title: "Impermeabilização de Laje", desc: "Aplicação de manta asfáltica aluminizada ou membrana líquida elastomérica com teste de lâmina d'água de 72 horas.", life: "15+ anos", gar: "5 anos", feat: "Teste de estanqueidade" }
+    };
+    function showRoof(k) {
+      const p = document.getElementById("roofPanel");
+      const r = ROOFS[k];
+      p.classList.add("fading");
+      setTimeout(() => {
+        document.getElementById("rTitle").textContent = r.title;
+        document.getElementById("rDesc").textContent = r.desc;
+        document.getElementById("rLife").textContent = r.life;
+        document.getElementById("rGar").textContent = r.gar;
+        document.getElementById("rFeat").textContent = r.feat;
+        document.getElementById("waRoof").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Olá, Goodyear Roofing! Quero uma vistoria para: " + r.title)}`;
+        p.classList.remove("fading");
+      }, 150);
+    }
+    document.querySelectorAll(".roof-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".roof-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        showRoof(tab.dataset.k);
+      });
+    });
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    showRoof("ceramica");
+  </script>
+  <script>window.__DEMO_LANG="en";window.__DEMO_DICT_SLUG="demo-roofing";window.__DEMO_CLIENT_REPLACEMENTS=[["Cobertura Firme", "Goodyear Roofing"], ["São Paulo", "Bondi (Sydney), NSW"], ["São Paulo", "Bondi (Sydney)"]];</script>
+  <script src="../_i18n/i18n.js" defer></script>
+</body>
+</html>
