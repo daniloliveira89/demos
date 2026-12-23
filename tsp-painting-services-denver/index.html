@@ -1,46 +1,255 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-default-lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>TSP Painting Services — Painting services in Denver</title>
-<meta name="description" content="Website demo for TSP Painting Services, painting services in Denver, CO. Example services and copy.">
-<meta property="og:title" content="TSP Painting Services — Painting services in Denver">
-<meta property="og:description" content="Website demo for TSP Painting Services, painting services in Denver, CO. Example services and copy.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-body{color:#1f2937;line-height:1.6}
-.demo-bar{background:#111827;color:#fbbf24;text-align:center;padding:.6rem 1rem;font-size:.85rem}
-header{background:#7c2d12;color:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
-header .brand{font-weight:800;font-size:1.15rem}
-header a{color:#fff;text-decoration:none;font-weight:600}
-.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1600&q=80') center/cover;color:#fff;text-align:center;padding:5rem 1.5rem}
-.hero h1{font-size:2.4rem;margin-bottom:.5rem}
-.hero p{font-size:1.15rem;opacity:.95}
-.badge{display:inline-block;background:#f59e0b;color:#111827;font-weight:700;padding:.25rem .8rem;border-radius:999px;margin-top:1rem}
-.btn{display:inline-block;background:#7c2d12;color:#fff;padding:.9rem 2rem;border-radius:999px;text-decoration:none;font-weight:700;margin-top:1.5rem;font-size:1.05rem}
-section{max-width:960px;margin:0 auto;padding:3rem 1.5rem}
-h2{font-size:1.7rem;margin-bottom:1.2rem;color:#7c2d12}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:1.4rem;text-align:center}
-.card h3{font-size:1.02rem}
-.contact{text-align:center;background:#f8fafc;border-radius:16px}
-footer{background:#111827;color:#d1d5db;text-align:center;padding:1.5rem;font-size:.9rem}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>TSP Painting Services | Pintura Residencial e Comercial em Denver, CO (Demonstração)</title>
+  <meta property="og:title" content="TSP Painting Services | Pintura Residencial e Comercial em Denver, CO (Demonstração)" />
+  <meta property="og:description" content="Demonstração de site preparada para TSP Painting Services, pintura residencial e comercial em Denver, CO. Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente." />
+  <meta property="og:type" content="website" />
+  <meta name="description" content="Demonstração de site preparada para TSP Painting Services, pintura residencial e comercial em Denver, CO. Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F2EC;
+      --swatch: #8FA395;
+      --ink: #1F1E1B;
+      --muted: #5C574F;
+      --clay: #B86B4B;
+      --line: rgba(31,30,27,0.13);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; overflow-x: clip; }
+    .demo-bar { background: var(--ink); color: #E2DDD4; font-size: 0.76rem; text-align: center; padding: 0.45rem 1rem; }
+    header {
+      position: fixed; top: 29px; left: 0; right: 0; z-index: 80;
+      padding: 1.05rem 5vw; display: flex; justify-content: space-between; align-items: center;
+      transition: background-color 0.3s ease, top 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent;
+    }
+    header.scrolled { top: 0; background: rgba(246,242,236,0.95); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+    .brand { font-family: var(--font-display); font-size: 1.55rem; color: var(--ink); text-decoration: none; }
+    nav { display: flex; gap: 1.8rem; align-items: center; }
+    nav a { color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
+    nav a:hover { color: var(--clay); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--clay); transform: translateY(-2px); }
+    .btn-line { border-color: var(--line); color: var(--ink); background: rgba(255,255,255,0.6); }
+    .btn-line:hover { border-color: var(--ink); }
+
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      padding: 7.5rem 5vw 4.5rem; overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: drift 16s ease-out forwards; will-change: transform;
+    }
+    @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1.0); } }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(92deg, rgba(246,242,236,0.97) 0%, rgba(246,242,236,0.88) 44%, rgba(246,242,236,0.18) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 570px; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--clay); display: block; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 5.4vw, 4.5rem); font-weight: 400; line-height: 1.03; margin-bottom: 1.2rem; }
+    .hero h1 em { font-style: italic; color: var(--clay); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 470px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+
+    section { padding: 5.5rem 5vw; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .sec-head { max-width: 650px; margin-bottom: 2.8rem; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.2rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+
+    /* Interactive Color Swatch Studio */
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; align-items: stretch; }
+    .wall-preview {
+      border-radius: 18px; min-height: 360px; padding: 2.4rem;
+      background-color: var(--swatch);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; overflow: hidden;
+      transition: background-color 0.55s ease;
+    }
+    .wall-tag {
+      background: rgba(255,255,255,0.92); color: var(--ink);
+      padding: 1rem 1.3rem; border-radius: 12px; max-width: 300px;
+    }
+    .wall-tag strong { font-family: var(--font-display); font-size: 1.35rem; display: block; font-weight: 400; }
+    .wall-tag span { font-size: 0.84rem; color: var(--muted); }
+
+    .controls-box {
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 18px; padding: 2.2rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.6rem;
+    }
+    .swatches { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .swatch-btn {
+      width: 48px; height: 48px; border-radius: 50%; border: 3px solid transparent;
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.08); }
+    .swatch-btn.active { border-color: var(--ink); transform: scale(1.08); }
+    .est-row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+    .est-row strong { font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .card-rule { border-top: 2px solid var(--ink); padding-top: 1.3rem; }
+    .card-rule h3 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .card-rule p { font-size: 0.94rem; color: var(--muted); }
+
+    footer { background: var(--ink); color: #C9C3B8; padding: 2.8rem 5vw; font-size: 0.86rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .studio-grid, .grid-3 { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="demo-bar">⚠️ Demo: this is a sample page created for presentation. Services, photos and copy are examples and can be changed to the client&#x27;s taste.</div>
-<header><span class="mono" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#111827;font-weight:800;margin-right:.6rem;vertical-align:middle">TP</span><span class="brand">TSP Painting Services</span><a href="tel:+13039093349">+1 303-909-3349</a></header>
-<div class="hero">
-<h1>TSP Painting Services</h1>
-<p>Painting services — Denver, CO</p>
-<span class="badge">★ 4.5 (35 reviews) </span><br>
-<a class="btn" href="tel:+13039093349">Call now</a>
-</div>
-<section><h2>Services</h2><div class="grid"><div class="card"><h3>Interior painting</h3></div><div class="card"><h3>Exterior painting</h3></div><div class="card"><h3>Drywall repair</h3></div><div class="card"><h3>Free quote by phone</h3></div></div></section>
-<section><h2>About</h2><p>TSP Painting Services serves Denver, CO with painting services. This page shows how your own website can present your services and make it easy for customers to call you directly.</p></section>
-<section><div class="contact" style="padding:2rem"><h2>Contact</h2><p>TSP Painting Services · Denver, CO</p><p><a href="tel:+13039093349">+1 303-909-3349</a></p><a class="btn" href="tel:+13039093349">Call now</a></div></section>
-<footer>TSP Painting Services · Denver, CO · +1 303-909-3349</footer>
+  <div style="background:#11161C;color:#F5EFE4;font-size:.78rem;text-align:center;padding:.5rem 1rem;letter-spacing:.03em;font-family:system-ui,sans-serif;position:relative;z-index:200;">Demonstração preparada para TSP Painting Services · Denver, CO · ★ 4.5 no Google (35 avaliações) · Serviços, fotos e valores de exemplo, alteráveis ao gosto do cliente</div>
+  <div class="demo-bar">Demonstração de portfólio para Pintura Residencial e Comercial · Marca fictícia</div>
+  <header id="hdr">
+    <a href="#" class="brand">TSP Painting Services</a>
+    <nav>
+      <a href="#atelier">Paleta & Orçamento</a>
+      <a href="#padrao">Acabamento</a>
+      <a href="#atelier" class="btn btn-dark" style="padding:0.6rem 1.25rem;font-size:0.84rem;">Pedir orçamento</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=85" alt="Ambiente em acabamento de pintura residencial moderna" id="heroImg" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Pintura fina · Interiores e fachadas</span>
+        <h1>Paredes aveludadas, <em>linhas</em> limpas e zero respingo.</h1>
+        <p>Preparação cuidadosa de superfície, lixamento sem poeira, tintas premium laváveis e proteção integral de móveis, pisos e rodapés.</p>
+        <div class="hero-actions">
+          <a href="#atelier" class="btn btn-dark">Testar paleta e estimar</a>
+          <a href="#padrao" class="btn btn-line">Nosso processo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="atelier">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Estúdio de cor</span>
+          <h2>Visualize o tom e estime sua pintura por área.</h2>
+          <p>Clique nas amostras minerais abaixo e ajuste a metragem aproximada para receber a prévia no WhatsApp.</p>
+        </div>
+
+        <div class="studio-grid reveal">
+          <div class="wall-preview" id="wallPreview">
+            <div class="wall-tag">
+              <strong id="swatchName">Sálvia Mineral</strong>
+              <span id="swatchNote">Acabamento fosco aveludado · Ideal para salas e quartos</span>
+            </div>
+          </div>
+          <div class="controls-box">
+            <div>
+              <strong style="display:block;margin-bottom:0.8rem;font-size:0.9rem;">Escolha uma paleta de tendência</strong>
+              <div class="swatches" id="swatchRow">
+                <button type="button" class="swatch-btn active" style="background:#8FA395;" data-hex="#8FA395" data-name="Sálvia Mineral" data-note="Acabamento fosco aveludado · Ideal para salas e quartos" aria-label="Sálvia Mineral"></button>
+                <button type="button" class="swatch-btn" style="background:#C89A7B;" data-hex="#C89A7B" data-name="Argila Suave" data-note="Tom quente acolhedor · Perfeito para áreas de jantar" aria-label="Argila Suave"></button>
+                <button type="button" class="swatch-btn" style="background:#DDD5C7;" data-hex="#DDD5C7" data-name="Linho Natural" data-note="Luminosidade atemporal · Amplia qualquer ambiente" aria-label="Linho Natural"></button>
+                <button type="button" class="swatch-btn" style="background:#556B7A;" data-hex="#556B7A" data-name="Ardósia Azul" data-note="Profundidade elegante · Destaque para escritórios" aria-label="Ardósia Azul"></button>
+                <button type="button" class="swatch-btn" style="background:#B86B4B;" data-hex="#B86B4B" data-name="Terracota Fosca" data-note="Assinatura marcante · Ótima para parede de destaque" aria-label="Terracota Fosca"></button>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:600;margin-bottom:0.5rem;">
+                <span>Área aproximada do imóvel</span><span id="m2Val">75 m²</span>
+              </div>
+              <input type="range" id="m2Range" min="30" max="240" step="5" value="75" style="width:100%;accent-color:var(--clay);" />
+            </div>
+            <div>
+              <div class="est-row">
+                <span style="color:var(--muted);font-size:0.9rem;">Estimativa mão de obra</span>
+                <strong id="paintEst">R$ 2.850</strong>
+              </div>
+              <a id="waPaint" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="width:100%;margin-top:1.1rem;">Agendar visita de medição</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="padrao" style="background:#EDE7DE;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Cuidado em cada camada</span>
+          <h2>O segredo de uma pintura durável está na preparação.</h2>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="card-rule"><h3>Proteção integral</h3><p>Lonas respiráveis, fita de baixa adesão e isolamento de tomadas, rodapés e esquadrias antes da primeira demão.</p></div>
+          <div class="card-rule"><h3>Lixamento sem poeira</h3><p>Correção de microfissuras e nivelamento com aspiração acoplada para manter sua casa limpa.</p></div>
+          <div class="card-rule"><h3>Cores fiéis à luz</h3><p>Testamos amostras reais na sua parede pela manhã e no fim da tarde antes de fechar a tinta definitiva.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;font-family:var(--font-display);font-size:1.3rem;">TSP Painting Services</strong> · Pintura Arquitetônica</div>
+      <div>© 2026 Projeto Demo · Sem vínculo comercial real</div>
+    </div>
+  </footer>
+  <script>
+    const SITE_CONFIG = { brandName: "TSP Painting Services", whatsappNumber: "13039093349" };
+    let colorName = "Sálvia Mineral";
+    const m2Range = document.getElementById("m2Range");
+    function updatePaint() {
+      const m2 = Number(m2Range.value);
+      const price = Math.round(m2 * 38);
+      document.getElementById("m2Val").textContent = `${m2} m²`;
+      document.getElementById("paintEst").textContent = "R$ " + price.toLocaleString("pt-BR");
+      document.getElementById("waPaint").href = `sms:+${SITE_CONFIG.whatsappNumber}?&body=${encodeURIComponent(`Olá, TSP Painting Services! Gostei do tom "${colorName}" e simulei ${m2} m² (~R$ ${price.toLocaleString("pt-BR")}). Quero agendar medição.`)}`;
+    }
+    document.querySelectorAll(".swatch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        colorName = btn.dataset.name;
+        document.getElementById("wallPreview").style.backgroundColor = btn.dataset.hex;
+        document.getElementById("swatchName").textContent = btn.dataset.name;
+        document.getElementById("swatchNote").textContent = btn.dataset.note;
+        updatePaint();
+      });
+    });
+    m2Range.addEventListener("input", updatePaint);
+    const hdr = document.getElementById("hdr");
+    const heroImg = document.getElementById("heroImg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      hdr.classList.toggle("scrolled", y > 40);
+      if (y < window.innerHeight) heroImg.style.transform = `scale(${1 + y * 0.00014}) translateY(${y * 0.1}px)`;
+    }, { passive: true });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }), { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    updatePaint();
+  </script>
+  <script src="../_i18n/i18n.js" defer></script>
+<div style="background:#11161C;color:#F5EFE4;text-align:center;padding:1rem;font-family:system-ui,sans-serif;font-size:.9rem;">TSP Painting Services · Denver, CO · +1 303-909-3349 · <a href="tel:+13039093349" style="color:#F5C97B;font-weight:700;text-decoration:none;">Ligar agora</a></div>
 </body>
 </html>
